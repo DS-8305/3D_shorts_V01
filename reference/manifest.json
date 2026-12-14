@@ -1,0 +1,205 @@
+{
+  "archive": {
+    "name": "MacBook-M6-Pro-V2-Source.zip",
+    "sha256": "a4aec34f4d898e2e99573ffa8dc464fb3b9c08ed5d89c79c5d18c5ad71a9b73b"
+  },
+  "plan": {
+    "name": "3d-ad-studio-plan-2026-12-14.zip",
+    "sha256": "162a6e0225d0719dd012b48f53bb0e0f2dda01be176d0926a9194921206da7ec",
+    "matched": 17
+  },
+  "files": [
+    {
+      "path": "src/desktop.js",
+      "sha256": "b6b4be691589d406b5f2046e983c162ce2d0a75959306e551b62bd8a87427ed7",
+      "bytes": 5991
+    },
+    {
+      "path": "src/drawing.js",
+      "sha256": "53f87f7e01b33acb8381d6b297fd3494d2ef8458cbc2b52c517dffce68bc6c14",
+      "bytes": 2540
+    },
+    {
+      "path": "src/geometry.js",
+      "sha256": "8370315cdb262fbb33e1a0040833c2e05d6bba6ef286cf285eac50b570670c34",
+      "bytes": 4215
+    },
+    {
+      "path": "src/keyboard.js",
+      "sha256": "26511212e6a875dc174e21654e49194ddc87650797469a775bb9da4dbb234ecc",
+      "bytes": 4919
+    },
+    {
+      "path": "src/machine.js",
+      "sha256": "059febe241e2c3999d5a73d506a603c43a24b0b3c1c86e9c1af6875f57c2f495",
+      "bytes": 3978
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "4ff2026e39f2ad1d7c5b4688089662b98c4bcc11e23fbcac62ee3154c3cc3678",
+      "bytes": 6360
+    },
+    {
+      "path": "src/optics.js",
+      "sha256": "16d0134af2088955d3d838ed56eda5613450382bd9040b5e44f5da858fc34c3e",
+      "bytes": 3253
+    },
+    {
+      "path": "src/page.html",
+      "sha256": "57ded1a84c692a4fbb4772c6ba6e92027efd1bfd6dfdd461ebbb9e3af74a5e21",
+      "bytes": 3867
+    },
+    {
+      "path": "src/screen.js",
+      "sha256": "7e95d1b0a14c85ba9b990b8f2742ce35ab7dd6854a88ef3d0f0fb8b3437ea88e",
+      "bytes": 10346
+    },
+    {
+      "path": "src/sound.js",
+      "sha256": "73e8088f9fc6c42e87553476b28069633d3789ea9b0580d4f6e08d9cf2a7f95d",
+      "bytes": 5761
+    },
+    {
+      "path": "src/studio.js",
+      "sha256": "575692a0069d2431b0f5e837ea1f25513364660c4df52f88399b3de4411cdf7e",
+      "bytes": 7758
+    },
+    {
+      "path": "src/surface.js",
+      "sha256": "6cca4c335ed6734efe24085bb985348db700692160d93646d040c812c31fb613",
+      "bytes": 10966
+    },
+    {
+      "path": "src/timeline.js",
+      "sha256": "4afa2ced3d14f51f5af4d17b5383467be0e917746a4586ebbb29b5b40a557814",
+      "bytes": 3607
+    },
+    {
+      "path": "compare/build.mjs",
+      "sha256": "63e0d6ad3239cb251c7c7e4a10bbf93948b6500d3a57903f6431bb5c44d91aee",
+      "bytes": 1027
+    },
+    {
+      "path": "compare/viewer.html",
+      "sha256": "adf92ec430c9ca7cf775933e9a91dcc675d085bcf337e4430ce0279036177cc0",
+      "bytes": 12316
+    },
+    {
+      "path": "compare/viewer.js",
+      "sha256": "617b1916fec0fb0c284b1acbb22811ebd667fedca7768c7202c281813407c9e6",
+      "bytes": 8214
+    },
+    {
+      "path": "compare/v1/desktop.js",
+      "sha256": "b6b4be691589d406b5f2046e983c162ce2d0a75959306e551b62bd8a87427ed7",
+      "bytes": 5991
+    },
+    {
+      "path": "compare/v1/drawing.js",
+      "sha256": "53f87f7e01b33acb8381d6b297fd3494d2ef8458cbc2b52c517dffce68bc6c14",
+      "bytes": 2540
+    },
+    {
+      "path": "compare/v1/geometry.js",
+      "sha256": "487b63a19f2d6a2ad80fa327c52b38bce8ce2cb80d2ce3d154ae7143ed483b11",
+      "bytes": 3358
+    },
+    {
+      "path": "compare/v1/keyboard.js",
+      "sha256": "74ec459d43ad16e8214dcaf3a4d659b2e2bab5ed8f512260188420fc1bca10b9",
+      "bytes": 4813
+    },
+    {
+      "path": "compare/v1/machine.js",
+      "sha256": "15b1f69167284cded5c085aab708ebe18d78090633e42cad9b53fdba2ab42945",
+      "bytes": 3710
+    },
+    {
+      "path": "compare/v1/screen.js",
+      "sha256": "2c2cda6ef767fdad2b44555bbf8bd4ac20fe11347fbe20ba71beb9491299a1f2",
+      "bytes": 8791
+    },
+    {
+      "path": "compare/v1/sound.js",
+      "sha256": "65e119ef6e7c4fc8467b2221cd6eb685ca1a89f182c3da159349c7835098f90f",
+      "bytes": 4066
+    },
+    {
+      "path": "compare/v1/studio.js",
+      "sha256": "d290bb1933725f7957a76206272518c396d451759712b87691d49b65ed64f4c2",
+      "bytes": 5365
+    },
+    {
+      "path": "compare/v1/surface.js",
+      "sha256": "2d750825ee6947de12d970a9d6c39547e5aedcd597294b76a307cf7b1ed05194",
+      "bytes": 5593
+    },
+    {
+      "path": "compare/v1/timeline.js",
+      "sha256": "0cf4e993d71abbcd42fa586454fd9b13e187fc465349961ed382b11cb5a2c116",
+      "bytes": 2547
+    },
+    {
+      "path": "test/browser.mjs",
+      "sha256": "fa0c80f363a4861fba76da3bffd5bd9b8d18685219d2d441efb74f7decba66c3",
+      "bytes": 4169
+    },
+    {
+      "path": "test/compare.mjs",
+      "sha256": "30554c93a7ba5e3f88e6eb38b562eb97f59f9431a1fb755b3dd786c07ffd8d92",
+      "bytes": 3353
+    },
+    {
+      "path": "test/film.test.mjs",
+      "sha256": "5ce3c86484ef4783d43e388f92b2ed4cc083ec669cc8e31ea268ba5bda49cf97",
+      "bytes": 5830
+    },
+    {
+      "path": "README.md",
+      "sha256": "707f96061ca6bb81b404eb54f4fa471985e62e65a54e7dd83c95d2b60fd460f1",
+      "bytes": 7604
+    },
+    {
+      "path": "package.json",
+      "sha256": "5a314ea9d60587676ce0929cea816426249e4efc6c49e584b43790e391f56a3a",
+      "bytes": 461
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "64efacf16c28245cbc0ca4ce3ca4483fbfcb3c47a617ae44daafa80becf7c2f0",
+      "bytes": 15324
+    },
+    {
+      "path": "build.mjs",
+      "sha256": "47549024cdc802bfacbc8e4f815f4fab8416884ba889ebd39e7b761cf5b8805a",
+      "bytes": 692
+    },
+    {
+      "path": "render.mjs",
+      "sha256": "7b773a714bd081a4845051959e0d7cdbec3ac8a0a21cbc17e1037aa91f95d14a",
+      "bytes": 3153
+    },
+    {
+      "path": "delivery.mjs",
+      "sha256": "634f931885f685cbc447144bb886b881fe3b38419683b7710fee32bcb66dd510",
+      "bytes": 2959
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".gitignore",
+      "sha256": "e31a3c26d3c14f3d9d10def1de109575443f70bef115f596f67d4dbee65bc66d",
+      "bytes": 107
+    },
+    {
+      "path": "MacBook-M6-Pro-V2.html",
+      "sha256": "28a64298f2ad44f1af141f24d2d283f38455582464a4d5f33a19c03f5ddeea87",
+      "bytes": 578210
+    },
+    {
+      "path": "MacBook-M6-Pro-Compare.html",
+      "sha256": "03455790e7a0a9dbe25994701c3bf561df43e628037d8171bde18c94484dc36e",
+      "bytes": 627101
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "m6-studio-film",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs", "check:browser": "node test/browser.mjs", "movie": "node render.mjs --movie", "delivery": "node delivery.mjs", "compare": "node compare/build.mjs", "check:compare": "node test/compare.mjs" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.12", "playwright-core": "1.61.1" }
+}

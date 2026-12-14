@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030405">
+<title>MacBook Pro · M6 Pro — Studio Film V2</title>
+<!--THREE-LICENSE-->
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;place-items:center;background:#020305;color:white;font-family:system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:min(100vw,177.777778dvh);height:min(56.25vw,100dvh);touch-action:manipulation}
+body.idle{cursor:none}
+[hidden],svg[hidden]{display:none!important}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),min(3.3vh,34px));display:flex;align-items:center;gap:6px;width:min(92vw,640px);padding:6px 12px;border:1px solid #f7fbff26;border-radius:40px;background:#13171de6;box-shadow:0 8px 36px #0005;backdrop-filter:blur(24px);transition:opacity .4s;user-select:none}
+.idle nav{opacity:0;pointer-events:none}
+button{padding:0;display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:50%;color:#eff4fa;background:none;cursor:pointer}
+button:hover{background:#ffffff1e}button:focus-visible,input:focus-visible{outline:2px solid #85d8ff;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+output{font:500 12px/1.1 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#cbd0d8}
+input{appearance:none;flex:1;min-width:36px;cursor:pointer;height:32px;padding:0 1px;margin:0 6px;background:linear-gradient(90deg,#f6f8ff var(--progress,0%),#ffffff42 0) center/100% 3px no-repeat;border:none}
+input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 2px #0006}
+input::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:none}
+#notice{font-size:15px;line-height:1.8;padding:32px;max-width:36em;text-align:center;position:absolute;color:#dce0e7}
+@media(max-width:520px){nav{width:96vw;gap:1px;padding:4px 6px}#total{display:none}button{width:33px}output{font-size:11px}}
+@media(max-height:445px){nav{bottom:8px;padding:2px 8px}}
+</style>
+</head>
+<body>
+<canvas id="film" aria-label="MacBook Pro M6 Pro 콘셉트 필름"></canvas>
+<div id="notice" hidden role="alert">WebGL 2를 시작할 수 없습니다. Chrome 또는 Edge에서 그래픽 가속을 켜고 다시 열어 주세요.</div>
+<nav aria-label="필름 재생" hidden>
+ <button id="play" type="button" aria-label="일시 정지" title="일시 정지 (Space)">
+  <svg viewBox="0 0 24 24"><path id="pauseIcon" fill="currentColor" d="M6 4h3v16H6zm9 0h3v16h-3Z"/><path id="playIcon" hidden fill="currentColor" d="M6 4l13 8-13 8Z"/></svg></button>
+ <button id="replay" type="button" aria-label="처음부터 재생" title="처음부터 재생 (R)">
+  <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6.1M4 4.5V10h5.4"/></svg></button>
+ <output id="elapsed" aria-live="off">0:00</output>
+ <input id="seek" type="range" min="0" step="any" value="0" aria-label="재생 위치">
+ <output id="total">0:21</output>
+ <button id="audio" type="button" aria-label="소리 켜기" title="소리 켜기 (M)">
+  <svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z" fill="currentColor"/><path id="mutedIcon" d="m16 9 6 6m0-6-6 6"/><path id="soundIcon" hidden d="M16 8.7a5.2 5.2 0 0 1 0 6.6m3-9.8a9.7 9.7 0 0 1 0 13"/></svg></button>
+ <button id="expand" type="button" aria-label="전체 화면" title="전체 화면 (F)">
+  <svg viewBox="0 0 24 24"><path id="fullIcon" d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><path id="exitIcon" hidden d="M9 4v5H3m18 0h-6V4m0 16v-5h6m-18 0h6v5"/></svg></button>
+</nav>
+<noscript>JavaScript를 켜고 다시 열어 주세요.</noscript>
+<!--FILM-->
+</body>
+</html>

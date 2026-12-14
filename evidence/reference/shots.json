@@ -1,0 +1,124 @@
+{
+  "archive": "a4aec34f4d898e2e99573ffa8dc464fb3b9c08ed5d89c79c5d18c5ad71a9b73b",
+  "width": 1920,
+  "height": 1080,
+  "fps": 120,
+  "frameCount": 2492,
+  "channel": "chrome",
+  "browser": "158.0.8127.108",
+  "format": "JPEG 0.972",
+  "capturedAt": "2026-12-14T06:02:25.444Z",
+  "frames": [
+    {
+      "seconds": 0.88,
+      "frame": 106,
+      "name": "satin",
+      "extra": false,
+      "path": "evidence/reference/frames/0106-satin.jpg",
+      "sha256": "0c94b2a37be3743dd117d7d71ae430c34a4159ecfa8e91868c903fa0f8f459fb",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 2.38,
+      "frame": 286,
+      "name": "inlay",
+      "extra": false,
+      "path": "evidence/reference/frames/0286-inlay.jpg",
+      "sha256": "7bbda6e3c3cc230b574c330672eefff31d3722616409b76e38b82fd90971ffe0",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 3.25,
+      "frame": 390,
+      "name": "ports",
+      "extra": false,
+      "path": "evidence/reference/frames/0390-ports.jpg",
+      "sha256": "95dbc30ee8c55543878a8b1cc8237eb2f2c2e6a4b61bb43565ac62d456cda7a8",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 5.06,
+      "frame": 607,
+      "name": "unfold",
+      "extra": false,
+      "path": "evidence/reference/frames/0607-unfold.jpg",
+      "sha256": "6d79d69b62aedb7f5425add287c6aede54626f9fe6158503ea33746f192697d7",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 6.61,
+      "frame": 793,
+      "name": "unfold",
+      "extra": false,
+      "path": "evidence/reference/frames/0793-unfold.jpg",
+      "sha256": "0c731e56c16515279ce461c0d5a62db3c8d1e1cd941625c0c4cbc24f2d80fa07",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 8.42,
+      "frame": 1010,
+      "name": "keys",
+      "extra": false,
+      "path": "evidence/reference/frames/1010-keys.jpg",
+      "sha256": "312b3207e906f71d679c1dd556005164987e20832b33d5a311c7e06e3e5e4cea",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 11.75,
+      "frame": 1410,
+      "name": "desktop",
+      "extra": false,
+      "path": "evidence/reference/frames/1410-desktop.jpg",
+      "sha256": "d3ed7b0c6852a157090a2086281d7b4f4c817106e5fdc399e6a0126c53e76418",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 13.23,
+      "frame": 1588,
+      "name": "spill",
+      "extra": false,
+      "path": "evidence/reference/frames/1588-spill.jpg",
+      "sha256": "678ac0e56424535604cab398eb3d757972b5ad00c51740b2c3b0adeedeeaa8f2",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 14,
+      "frame": 1680,
+      "name": "orbit",
+      "extra": true,
+      "path": "evidence/reference/frames/1680-orbit.jpg",
+      "sha256": "fa036ffe3a8b3581c6958c2092b63dc5c509a8ccab5fc6361e00d9057e8cdd4f",
+      "changedPixels": 0,
+      "maxDelta": 0
+    },
+    {
+      "seconds": 16.25,
+      "frame": 1950,
+      "name": "hero",
+      "extra": false,
+      "path": "evidence/reference/frames/1950-hero.jpg",
+      "sha256": "4fd947eb0b47299efb430416c5f0baa898a4a05045bfeb95f76cb0ab85c564e2",
+      "changedPixels": 411,
+      "maxDelta": 3
+    },
+    {
+      "seconds": 19.14,
+      "frame": 2297,
+      "name": "close",
+      "extra": false,
+      "path": "evidence/reference/frames/2297-close.jpg",
+      "sha256": "b3fcacb78fde26e041e65e5e36411492bf144dec04ee9939fdbd363a44f6d871",
+      "changedPixels": 0,
+      "maxDelta": 0
+    }
+  ],
+  "fonts": "system-ui, sans-serif"
+}

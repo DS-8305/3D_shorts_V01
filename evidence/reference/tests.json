@@ -1,0 +1,66 @@
+{
+  "archive": "a4aec34f4d898e2e99573ffa8dc464fb3b9c08ed5d89c79c5d18c5ad71a9b73b",
+  "checkedAt": "2026-12-14T06:01:16.372Z",
+  "tools": {
+    "platform": "win32 10.0.26300 x64",
+    "node": "v22.23.2",
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "webgl2": true,
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "ffmpeg": "8.0.1-essentials_build-www.gyan.dev",
+    "ffprobe": "8.0.1-essentials_build-www.gyan.dev",
+    "checks": {
+      "node": true,
+      "lock": true,
+      "browser": true,
+      "webgl2": true,
+      "ffmpeg": true,
+      "ffprobe": true,
+      "h264": true,
+      "aac": true
+    },
+    "html": true,
+    "mp4": true,
+    "issues": []
+  },
+  "steps": [
+    {
+      "command": "npm ci --offline --no-audit --no-fund",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run compare",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run check:browser",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run check:compare",
+      "exitCode": 0
+    }
+  ],
+  "builds": {
+    "MacBook-M6-Pro-V2.html": "28a64298f2ad44f1af141f24d2d283f38455582464a4d5f33a19c03f5ddeea87",
+    "MacBook-M6-Pro-Compare.html": "03455790e7a0a9dbe25994701c3bf561df43e628037d8171bde18c94484dc36e"
+  },
+  "passed": true,
+  "film": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0
+  }
+}

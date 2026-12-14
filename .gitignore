@@ -1,0 +1,11 @@
+node_modules/
+.work/
+checks/
+dist/
+*.zip
+*.mp4
+*.f32
+.env*
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,182 @@
+# 진행 기록 · 이 파일이 최신 상태의 기준
+
+[계획](MASTER_PLAN.md) · [교대 방법](HANDOFF.md) · [규칙](RULES.md) · [검증 기준](TESTS.md)
+
+## 지금 이어받을 내용
+
+| 항목 | 현재 기록 |
+| --- | --- |
+| 기록 기준 | 2026-12-14 KST · 계획 1.0 |
+| 사용자 지시 | **계획 수립만 완료. 개발 시작 허가 전** |
+| 완료 | **0/100** · 완료한 구현 없음 |
+| 진행 중 / 차단 | 없음 / 없음 |
+| 다음 후보 | [S001 · 원본을 보존할 작업 공간 분리](docs/superpowers/plans/01-baseline.md#s001) |
+| 다음 한 가지 | 사용자가 개발을 요청한 다음, 제공된 V2 소스 ZIP의 SHA-256과 내부 파일 목록부터 읽기 전용으로 대조한다. |
+| 마지막으로 확인한 사실 | 원본 소스 ZIP 38개 항목과 V2 폴더의 동명 파일 38개가 작성일 기준으로 일치. [식별 정보](ARCHITECTURE.md#v2) |
+| 작업 사본 / 기준 커밋 | 새 구현 폴더 미생성 · 개발용 저장소와 커밋 미지정 |
+| 변경 파일 / 미완료 변경 | 계획 문서만 작성 · 구현 변경 없음 |
+| 구현 시험 | 미실행. 문서와 소스 목록 검토만 진행 |
+| 현재 담당 / 다음 제안 | 없음 / S001–S010 Codex 예시. 실제 담당은 사용자가 선택 |
+| 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
+
+## 기록하는 법
+
+- 세션을 넘기기 전 위 표를 **현재 상태**로 교체한다. 다음 한 가지에는 파일·구체적 행동·기대 결과를 한 문장에 적는다.
+- 아래 체크 한 개는 검증까지 끝낸 카드 한 개다. 합계는 체크 수와 같아야 한다. 시작만 하거나 일부만 했을 때는 빈칸을 유지한다.
+- 지난 기록은 아래 회차 일지에 남긴다. 코드의 기준 커밋 또는 파일 해시, 저장되지 않은 차이, 마지막 통과 검사와 미실행 검사를 구분한다. 오래된 기록과 실제 파일이 다르면 먼저 원인을 확인한다.
+- 모델 교대 시점에는 현재 카드의 중간 지점도 넘길 수 있다. 담당 모델 변경은 새 단계 시작이나 완료를 의미하지 않는다. 완료 후 결함이 발견되면 해당 체크를 다시 열고 영향받는 단계를 일지에 표시한다.
+
+## 작업별 완료표
+
+### 01 · 기준 영상과 프로젝트 규격
+
+- [ ] [S001](docs/superpowers/plans/01-baseline.md#s001) 원본을 보존할 작업 공간 분리
+- [ ] [S002](docs/superpowers/plans/01-baseline.md#s002) Windows 제작 환경 점검
+- [ ] [S003](docs/superpowers/plans/01-baseline.md#s003) 기존 V2 검증을 재현
+- [ ] [S004](docs/superpowers/plans/01-baseline.md#s004) 10개 컷의 비교 기준 고정
+- [ ] [S005](docs/superpowers/plans/01-baseline.md#s005) 프로젝트 설정의 입력 규칙
+- [ ] [S006](docs/superpowers/plans/01-baseline.md#s006) 비율·해상도·재생 시간 표준화
+- [ ] [S007](docs/superpowers/plans/01-baseline.md#s007) 프레임 시간과 난수 고정
+- [ ] [S008](docs/superpowers/plans/01-baseline.md#s008) 설정 저장과 이전 형식 복구
+- [ ] [S009](docs/superpowers/plans/01-baseline.md#s009) 브랜드와 문구 표시 규칙
+- [ ] [S010](docs/superpowers/plans/01-baseline.md#s010) 첫 구간 검수와 재현 예제
+
+### 02 · 공통 렌더러와 맥북 이식
+
+- [ ] [S011](docs/superpowers/plans/02-renderer.md#s011) 렌더링 상태를 인스턴스별로 분리
+- [ ] [S012](docs/superpowers/plans/02-renderer.md#s012) 제품 등록 규격 확정
+- [ ] [S013](docs/superpowers/plans/02-renderer.md#s013) 공통 형상 도구 분리
+- [ ] [S014](docs/superpowers/plans/02-renderer.md#s014) 맥북 본체와 힌지 이식
+- [ ] [S015](docs/superpowers/plans/02-renderer.md#s015) 부팅과 화면 반사 복원
+- [ ] [S016](docs/superpowers/plans/02-renderer.md#s016) 화면 비율과 제품 구도 맞춤
+- [ ] [S017](docs/superpowers/plans/02-renderer.md#s017) 스튜디오 조명과 접지감
+- [ ] [S018](docs/superpowers/plans/02-renderer.md#s018) 피사계 심도와 모션 블러
+- [ ] [S019](docs/superpowers/plans/02-renderer.md#s019) 미리보기·출력의 공통 그리기 경로
+- [ ] [S020](docs/superpowers/plans/02-renderer.md#s020) 맥북 V2와 동등성 검수
+
+### 03 · 자동 연출과 카메라
+
+- [ ] [S021](docs/superpowers/plans/03-direction.md#s021) 제품별 촬영 지점과 대체 컷
+- [ ] [S022](docs/superpowers/plans/03-direction.md#s022) 길이별 컷 자동 배분
+- [ ] [S023](docs/superpowers/plans/03-direction.md#s023) 카메라 이동과 초점 보간
+- [ ] [S024](docs/superpowers/plans/03-direction.md#s024) 회전·접사·줌 연출
+- [ ] [S025](docs/superpowers/plans/03-direction.md#s025) 제품 동작과 분해 연출
+- [ ] [S026](docs/superpowers/plans/03-direction.md#s026) 스타일과 배경 프리셋
+- [ ] [S027](docs/superpowers/plans/03-direction.md#s027) 비율별 제목과 엔드카드
+- [ ] [S028](docs/superpowers/plans/03-direction.md#s028) 자동 연출과 수동 편집 결합
+- [ ] [S029](docs/superpowers/plans/03-direction.md#s029) 초보자용 광고 레시피 세 가지
+- [ ] [S030](docs/superpowers/plans/03-direction.md#s030) 연출 검수용 장면표
+
+### 04 · 음향과 초보자용 편집기
+
+- [ ] [S031](docs/superpowers/plans/04-editor.md#s031) 코드로 만드는 배경음 선택
+- [ ] [S032](docs/superpowers/plans/04-editor.md#s032) 화면 동작과 효과음 연결
+- [ ] [S033](docs/superpowers/plans/04-editor.md#s033) 재생·정지·탐색의 소리 동기화
+- [ ] [S034](docs/superpowers/plans/04-editor.md#s034) 로컬 편집기 시작과 종료
+- [ ] [S035](docs/superpowers/plans/04-editor.md#s035) 제품·문구·스타일 편집 화면
+- [ ] [S036](docs/superpowers/plans/04-editor.md#s036) 미리보기 부하와 안전 여백 표시
+- [ ] [S037](docs/superpowers/plans/04-editor.md#s037) 장면 막대와 오디오 조작
+- [ ] [S038](docs/superpowers/plans/04-editor.md#s038) 카메라 키프레임 직접 편집
+- [ ] [S039](docs/superpowers/plans/04-editor.md#s039) 실행 취소·저장·재열기
+- [ ] [S040](docs/superpowers/plans/04-editor.md#s040) 편집 흐름 첫 사용자 검수
+
+### 05 · 첫 광고 파일 내보내기
+
+- [ ] [S041](docs/superpowers/plans/05-export.md#s041) 작업별 저장 공간과 파일 이름
+- [ ] [S042](docs/superpowers/plans/05-export.md#s042) 오프라인 단일 HTML 묶기
+- [ ] [S043](docs/superpowers/plans/05-export.md#s043) 정확한 프레임 단위 캡처
+- [ ] [S044](docs/superpowers/plans/05-export.md#s044) MP4 인코딩과 스테레오 합치기
+- [ ] [S045](docs/superpowers/plans/05-export.md#s045) 포스터 프레임 저장
+- [ ] [S046](docs/superpowers/plans/05-export.md#s046) 미디어 실제 규격과 시각 검사
+- [ ] [S047](docs/superpowers/plans/05-export.md#s047) 진행률·취소·완료 처리
+- [ ] [S048](docs/superpowers/plans/05-export.md#s048) 편집기에 내보내기 연결
+- [ ] [S049](docs/superpowers/plans/05-export.md#s049) 고해상도 성능 사전 측정
+- [ ] [S050](docs/superpowers/plans/05-export.md#s050) 맥북 첫 광고 종단 검수
+
+### 06 · 스마트폰·향수·화장품·음료 캔
+
+- [ ] [S051](docs/superpowers/plans/06-everyday.md#s051) 스마트폰 프레임과 렌즈
+- [ ] [S052](docs/superpowers/plans/06-everyday.md#s052) 스마트폰 화면 켜짐과 뒤집기
+- [ ] [S053](docs/superpowers/plans/06-everyday.md#s053) 향수병 유리와 내용물
+- [ ] [S054](docs/superpowers/plans/06-everyday.md#s054) 향수 라벨과 캡 공개 연출
+- [ ] [S055](docs/superpowers/plans/06-everyday.md#s055) 화장품 용기와 재질 선택
+- [ ] [S056](docs/superpowers/plans/06-everyday.md#s056) 화장품 뚜껑 회전과 표면 접사
+- [ ] [S057](docs/superpowers/plans/06-everyday.md#s057) 음료 캔 곡면과 손잡이
+- [ ] [S058](docs/superpowers/plans/06-everyday.md#s058) 캔 인쇄면과 미세 물방울
+- [ ] [S059](docs/superpowers/plans/06-everyday.md#s059) 제품 전환용 공통 옵션 화면
+- [ ] [S060](docs/superpowers/plans/06-everyday.md#s060) 누적 다섯 제품 검수
+
+### 07 · 스마트워치·이어버드·아날로그 시계
+
+- [ ] [S061](docs/superpowers/plans/07-wearables.md#s061) 스마트워치 본체와 스트랩
+- [ ] [S062](docs/superpowers/plans/07-wearables.md#s062) 스마트워치 문자판과 화면 전환
+- [ ] [S063](docs/superpowers/plans/07-wearables.md#s063) 이어버드 좌우 형상
+- [ ] [S064](docs/superpowers/plans/07-wearables.md#s064) 충전 케이스와 덮개 궤적
+- [ ] [S065](docs/superpowers/plans/07-wearables.md#s065) 이어버드 순차 공개 연출
+- [ ] [S066](docs/superpowers/plans/07-wearables.md#s066) 아날로그 시계 케이스와 눈금
+- [ ] [S067](docs/superpowers/plans/07-wearables.md#s067) 아날로그 시침·분침·초침
+- [ ] [S068](docs/superpowers/plans/07-wearables.md#s068) 금속 링크와 가죽 밴드
+- [ ] [S069](docs/superpowers/plans/07-wearables.md#s069) 세 제품 옵션과 추천 컷 등록
+- [ ] [S070](docs/superpowers/plans/07-wearables.md#s070) 누적 여덟 제품 동작 검수
+
+### 08 · 스니커즈·자동차와 10종 통합
+
+- [ ] [S071](docs/superpowers/plans/08-complex.md#s071) 스니커즈 밑창 윤곽
+- [ ] [S072](docs/superpowers/plans/08-complex.md#s072) 스니커즈 갑피와 안감
+- [ ] [S073](docs/superpowers/plans/08-complex.md#s073) 신발끈과 직물·고무 표현
+- [ ] [S074](docs/superpowers/plans/08-complex.md#s074) 신발 한 켤레 배치와 공개
+- [ ] [S075](docs/superpowers/plans/08-complex.md#s075) 자동차 비례와 차체 곡면
+- [ ] [S076](docs/superpowers/plans/08-complex.md#s076) 자동차 유리와 패널·조명
+- [ ] [S077](docs/superpowers/plans/08-complex.md#s077) 타이어와 차륜 움직임
+- [ ] [S078](docs/superpowers/plans/08-complex.md#s078) 차량 공개와 반사광 이동
+- [ ] [S079](docs/superpowers/plans/08-complex.md#s079) 열 제품의 카탈로그 통합
+- [ ] [S080](docs/superpowers/plans/08-complex.md#s080) 열 제품 통합 품질 검수
+
+### 09 · 여러 버전 일괄 생성
+
+- [ ] [S081](docs/superpowers/plans/09-batch.md#s081) 일괄 제작 목록 입력
+- [ ] [S082](docs/superpowers/plans/09-batch.md#s082) 버전 조합과 중복 제거
+- [ ] [S083](docs/superpowers/plans/09-batch.md#s083) 시작 전 수량·용량·파일명 확인
+- [ ] [S084](docs/superpowers/plans/09-batch.md#s084) 한 번에 한 작업씩 처리
+- [ ] [S085](docs/superpowers/plans/09-batch.md#s085) 진행 기록 저장과 재시작 복구
+- [ ] [S086](docs/superpowers/plans/09-batch.md#s086) 일시 정지·취소·선택 재시도
+- [ ] [S087](docs/superpowers/plans/09-batch.md#s087) 편집기에 대기열 화면 연결
+- [ ] [S088](docs/superpowers/plans/09-batch.md#s088) 브랜드와 제작 설정 재사용
+- [ ] [S089](docs/superpowers/plans/09-batch.md#s089) 결과 목록과 재현 기록
+- [ ] [S090](docs/superpowers/plans/09-batch.md#s090) 일괄 제작 중단 복구 실전 검수
+
+### 10 · 화질·호환성 검수와 사용 안내
+
+- [ ] [S091](docs/superpowers/plans/10-release.md#s091) 자동 검사 대상과 실제 출력 표본 확정
+- [ ] [S092](docs/superpowers/plans/10-release.md#s092) 프레임·색·음향 실제 파일 검사
+- [ ] [S093](docs/superpowers/plans/10-release.md#s093) 렌더링 반복성과 역방향 검증
+- [ ] [S094](docs/superpowers/plans/10-release.md#s094) 제품별 광고 품질 최종 검토
+- [ ] [S095](docs/superpowers/plans/10-release.md#s095) 성능과 장시간 자원 안정성
+- [ ] [S096](docs/superpowers/plans/10-release.md#s096) 오프라인과 예외 상황 검증
+- [ ] [S097](docs/superpowers/plans/10-release.md#s097) Windows 실행과 환경 안내
+- [ ] [S098](docs/superpowers/plans/10-release.md#s098) 초보자용 첫 광고 안내서
+- [ ] [S099](docs/superpowers/plans/10-release.md#s099) 로컬 전달본과 의존성 정리
+- [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
+
+## 회차 일지
+
+현재 구현 회차는 없다. 아래 양식을 복사해 최신 기록을 위에 추가한다. 자동 생성한 예시를 실제 실행 결과로 기록하지 않는다.
+
+```text
+날짜·시간대 / 회차 / 담당 모델 / 작업 ID
+사용자가 허용한 이번 범위
+시작 버전 → 종료 버전 (커밋 또는 자료 식별값)
+상태 (진행 중·검증 대기·차단·완료 중 하나)
+오늘 한 일과 선택 이유
+변경한 상대 경로 / 아직 반영하지 않은 차이
+실제 실행한 검사·환경·결과·증거 경로
+실패·미실행·막힌 이유 / 다시 시도할 조건
+다음 한 가지 (대상 파일 + 행동 + 기대 결과)
+다음 담당자에게 보낼 최소 파일 목록
+```
+
+## 설계 변경 기록
+
+| 날짜 | 영향받는 번호 | 기존안과 변경안 | 사유·결정 주체 | 다시 검사할 범위 |
+| --- | --- | --- | --- | --- |
+| 2026-12-14 | S001–S100 | 최초 계획안 작성 | 사용자 요청에 따른 계획 수립, 구현 전 | 해당 없음 |

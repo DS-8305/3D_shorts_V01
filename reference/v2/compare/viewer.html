@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<title>MacBook Pro · 두 버전 비교</title>
+<style>
+:root{color-scheme:dark;--white:#f4f5f8;--gray:#9b9fa9;--line:#ffffff20;--cool:#9bdaff;--highlight:#b0deff;--cut:50%;font:14px/1.45 "Segoe UI","Malgun Gothic",system-ui,sans-serif;background:#090a0d;color:var(--white)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 20% 0,#171c25 0,transparent 62%),#090a0d;display:grid;align-content:center}
+main{width:min(94vw,2000px);margin:0 auto;padding:clamp(14px,3.5vh,54px) 0}
+button,input,select{font:inherit;color:inherit;outline-offset:4px}
+button{background:transparent;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.56em;border-radius:8px;white-space:nowrap}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cool)}
+button:hover{color:white;background-color:#ffffff0c}
+button:disabled{opacity:.4;cursor:default}
+header,nav,.brand,.info,.row,.toolbar,.segment,.history{display:flex;align-items:center}
+header,.row,.toolbar{justify-content:space-between}
+header{margin-bottom:clamp(14px,2.55vh,30px);gap:14px}
+.brand{gap:.46em;font-size:clamp(20px,1.8vw,34px);font-weight:600;letter-spacing:-.044em;white-space:nowrap}
+.brand canvas{width:1.02em;height:1.02em}
+.brand span{font-size:.82em;letter-spacing:-.05em;color:#aaaeb8;font-weight:500;border-left:1px solid var(--line);padding-left:.68em;margin-left:.1em}
+.brand span b{font-weight:550;background:linear-gradient(115deg,#92d9ff,#dee4ff 45%,#ffca9c);background-clip:text;color:transparent}
+.segment{padding:4px;gap:3px;border-radius:12px;background:#ffffff08;border:1px solid var(--line)}
+nav button{color:#a4acb8;height:33px;min-width:49px;font-weight:600;font-size:13px;padding:0 14px}
+nav button[aria-pressed=true]{background:#343941;color:white;box-shadow:0 1px 3px #0004}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav svg{width:16px;height:16px}
+#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,1.2vw,22px);position:relative;margin:auto}
+article{position:relative;overflow:hidden;border-radius:16px;background:#040508;box-shadow:0 12px 30px #0003;isolation:isolate}
+article:after,#stage[data-mode="wipe"]:after{content:"";border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;position:absolute;inset:0;pointer-events:none}
+article canvas{width:100%;aspect-ratio:16/9;height:auto;display:block;cursor:pointer}
+.tag{display:flex;align-items:center;gap:.62em;padding:5px 10px;font-size:12px;position:absolute;left:15px;top:14px;border-radius:8px;background:#0f131ba1;border:1px solid #ffffff17;color:#b3bac6;pointer-events:none;backdrop-filter:blur(9px);font-variant-numeric:tabular-nums}
+.tag strong{font-weight:650;color:#d9e0ec;font-size:13px}.tag i{width:1px;height:11px;background:#ffffff38}
+#new .tag strong{color:var(--cool)}
+#stage:not([data-mode="pair"]){width:min(100%,max(58vw,calc((100dvh - 265px)*1.77778)));grid-template-columns:1fr;aspect-ratio:16/9}
+#stage[data-mode="one"] #new,#stage[data-mode="two"] #old{display:none}
+#stage[data-mode="wipe"]{border-radius:16px;overflow:hidden}
+#stage[data-mode="wipe"] article{position:absolute;inset:0;border-radius:0;box-shadow:none}
+#stage[data-mode="wipe"] article:after{display:none}
+#stage[data-mode="wipe"] #new{clip-path:inset(0 0 0 var(--cut))}
+#stage[data-mode="wipe"] #new .tag{left:auto;right:15px}
+#stage:not([data-mode="wipe"]) #divider{display:none}
+#divider{position:absolute;left:var(--cut);top:0;bottom:0;width:34px;transform:translateX(-50%);z-index:3;cursor:ew-resize;touch-action:none}
+#divider:before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 7px #0006}
+#divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;display:grid;place-items:center;background:white;color:#151820;border-radius:50%;box-shadow:0 2px 10px #0008}
+#divider:focus-visible span{outline:2px solid var(--cool);outline-offset:2px}
+#console{margin-top:clamp(10px,1.9vh,23px)}
+.track{height:26px;position:relative;display:flex;align-items:center}
+#seek{-webkit-appearance:none;appearance:none;flex:1;margin:0;width:100%;height:26px;background:linear-gradient(90deg,var(--cool) var(--elapsed,0%),#30343c var(--elapsed,0%)) left center/100% 4px no-repeat;cursor:pointer;z-index:1}
+#seek::-webkit-slider-thumb{appearance:none;background:#fff;border-radius:50%;box-shadow:0 0 6px #0009;width:12px;height:12px}
+#seek::-moz-range-thumb{border:none;background:white;width:12px;height:12px;border-radius:50%}
+.track i{width:2px;height:6px;background:#0b0c0f;top:10px;position:absolute;pointer-events:none;z-index:2}
+.toolbar,.row{gap:clamp(5px,1vw,17px)}
+.toolbar button{width:34px;height:36px;color:#ccd1da}
+.toolbar button#play{width:40px;height:40px;border-radius:50%;background:#f1f5fa;color:#090b10}
+#play svg{width:18px;height:18px;fill:currentColor}
+button#play:hover{background:var(--cool)}
+#play .start,body.paused #play .stop{display:none}body.paused #play .start{display:block}
+time{font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.025em;font-size:13px;color:#e1e6ec}time small{color:#8b919d;font-size:inherit}
+select{border-radius:8px;border:1px solid var(--line);background:#17191f;padding:7px 10px;outline-offset:2px;cursor:pointer;font-size:13px}
+select#audio{min-width:97px}select#rate{min-width:76px}
+#shots{margin-top:clamp(15px,3.1vh,36px);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(7px,1.03vw,21px)}
+#shots button{display:block;min-width:0;text-align:left}
+#shots canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;outline:1px solid var(--line);outline-offset:-1px}
+#shots button:hover canvas{outline-color:#ffffff8f}
+#shots button[aria-current=true] canvas{outline:2px solid var(--cool);outline-offset:2px}
+#shots span{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 1px;gap:3px;color:#adb5c2;letter-spacing:-.03em;font-size:clamp(12px,1vw,16px);font-weight:500}
+#shots button[aria-current=true] span{color:var(--cool)}
+#shots small{font-size:clamp(10px,.87vw,14px);letter-spacing:.01em;font-weight:400;color:#969eaa;font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:#99a2ae;margin-top:24px;line-height:1.65;text-align:center}
+#message{position:fixed;inset:30% 3% auto;background:#17191e;border-radius:12px;border:1px solid var(--line);text-align:center;padding:35px;z-index:4}
+@media (min-width:901px) and (max-height:780px){footer{display:none}#shots{margin-top:16px}main{padding:14px 0}header{margin-bottom:16px}}
+@media (max-width:1250px){#shots small{display:none}#shots span{justify-content:center}}
+@media(max-width:850px){
+ main{width:95vw;padding:12px 0}header{flex-wrap:wrap;justify-content:center}.brand{font-size:20px}nav button{padding:0 10px;font-size:12px;height:29px}
+ #shots{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}#shots span{margin:6px 1px 0}
+ #stage:not([data-mode="pair"]){width:100%}.tag{font-size:10px;left:9px;top:9px;padding:3px 6px}.tag strong{font-size:11px}
+}
+@media(max-width:660px){
+ header{gap:10px}.brand{width:100%;justify-content:center}
+ #stage{grid-template-columns:1fr}#stage[data-mode="pair"]{width:min(100%,58dvh)}
+ .toolbar{justify-content:center;flex-wrap:wrap;gap:7px}article,#stage[data-mode="wipe"]{border-radius:10px}
+ .row{gap:6px}.row:nth-child(2){margin-left:auto}.toolbar button#play{width:33px;height:33px}
+ #restart{display:none}#total{display:none}select{font-size:12px;height:32px;padding:3px}select#audio,select#rate{min-width:0}
+ .toolbar button{width:23px}time{font-size:12px}.toolbar svg{height:17px;width:17px}footer{display:none}
+}
+@media(max-width:380px){.step{display:none}nav button{padding:0 8px;min-width:37px}}
+@media(orientation:landscape) and (max-height:600px){#shots,footer{display:none}#stage:not([data-mode="pair"]){width:min(100%,calc((100dvh - 145px)*1.77778))}.brand{display:none}header{justify-content:center;margin-bottom:10px}}
+@media(min-width:851px) and (min-height:601px){
+ main{width:min(94vw,2000px,calc(290dvh - 596px))}
+ main:has(#stage:not([data-mode="pair"])){padding:12px 0}
+ main:has(#stage:not([data-mode="pair"])) header{margin-bottom:13px}
+ #stage:not([data-mode="pair"]){width:min(100%,calc((100dvh - 225px - min(5.21vw,110px))*1.7777778))}
+ #stage:not([data-mode="pair"])~#console{margin-top:10px}
+ #stage:not([data-mode="pair"])~#shots{margin-top:15px}
+ #stage:not([data-mode="pair"])~footer{display:none}
+}
+@media (min-width:851px) and (max-height:685px){main{width:min(94vw,calc(280dvh - 579px))}}
+@media(max-width:395px){#shots span{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><canvas width="96" height="96" aria-hidden="true" id="logo"></canvas>MacBook Pro<span><b>M6 Pro</b></span></div>
+ <nav class="segment" aria-label="비교 방법">
+  <button data-view="pair" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="8" height="14" rx="1.6"/><rect x="14" y="5" width="8" height="14" rx="1.6"/></svg>나란히</button>
+  <button data-view="wipe" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5M9 12l-2 -2M9 12l-2 2M15 12l2 -2M15 12l2 2"/></svg>겹쳐 보기</button>
+  <button data-view="one" aria-pressed="false">V1</button>
+  <button data-view="two" aria-pressed="false">V2</button>
+ </nav>
+</header>
+<section id="stage" data-mode="pair" aria-label="같은 시간의 두 장면">
+ <article id="old"><canvas id="a" aria-label="기존 광고"></canvas><div class="tag"><strong>V1</strong><i></i>60 fps</div></article>
+ <article id="new"><canvas id="b" aria-label="개선한 광고"></canvas><div class="tag"><strong>V2</strong><i></i>120 fps</div></article>
+ <div id="divider" role="slider" tabindex="0" aria-label="좌우 비교선" aria-valuemin="1" aria-valuemax="99" aria-valuenow="50">
+  <span><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg></span>
+ </div>
+</section>
+<section id="console" aria-label="공통 재생 조작">
+ <div class="track"><input id="seek" type="range" step="1" min="0" max="2491" value="0" aria-label="두 버전 재생 위치"></div>
+ <div class="toolbar">
+  <div class="row">
+   <button id="play" title="재생 또는 정지 (Space)" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path class="start" d="M6 4l13 8-13 8Z"/><path class="stop" d="M6 4h3.5v16H6zm8.5 0H18v16h-3.5z"/></svg></button>
+   <button id="restart" title="처음부터 (R)" aria-label="처음부터"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .7 6.1M4 4.5V10h5.4"/></svg></button>
+   <button id="prev" class="step" title="이전 프레임 (←)" aria-label="이전 프레임"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg></button>
+   <button id="next" class="step" title="다음 프레임 (→)" aria-label="다음 프레임"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7L5 19Z"/></svg></button>
+   <time><span id="stamp">0:00.00</span><small id="total"> &nbsp;/&nbsp; 0:20.77</small></time>
+  </div>
+  <div class="row">
+   <select id="rate" aria-label="재생 속도"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+   <select id="audio" aria-label="음향 선택"><option value="mute">음소거</option><option value="v1">V1 음향</option><option value="v2">V2 음향</option></select>
+   <button id="full" title="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+  </div>
+ </div>
+</section>
+<div id="shots" role="group" aria-label="장면별 비교"></div>
+<footer>장면을 선택하면 두 버전이 같은 시점에서 멈춥니다. 방향키로 한 프레임씩 이동하고 스페이스바로 재생하세요.</footer>
+</main>
+<div id="message" role="alert" hidden>WebGL 2를 시작하지 못했습니다. 그래픽 가속을 켠 Chrome 또는 Edge에서 열어 주세요.</div>
+<!--BUNDLE-->
+</body>
+</html>
