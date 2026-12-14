@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 0,
+  "product": {
+    "id": "macbook",
+    "options": {
+      "widthMm": 320,
+      "depthMm": 222,
+      "heightMm": 17.25,
+      "color": "#444852"
+    }
+  },
+  "brand": {
+    "name": "Studio",
+    "productName": "MacBook Pro",
+    "tagline": "빛으로 만나는 새로운 작업 공간",
+    "wordmark": "M6 Pro",
+    "color": "#8DD4FF"
+  },
+  "direction": {
+    "duration": 15,
+    "style": "minimal",
+    "background": "black",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "seed": 20261214,
+  "video": {
+    "aspect": "16:9",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  }
+}

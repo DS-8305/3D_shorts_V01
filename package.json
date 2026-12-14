@@ -9,7 +9,9 @@
     "preflight": "node tools/preflight.mjs",
     "check:reference": "node tools/check-reference.mjs",
     "reference:frames": "node tools/reference-frames.mjs",
-    "check:project": "node tools/check-project.mjs"
+    "check:project": "node tools/check-project.mjs",
+    "review": "node tools/build-review.mjs",
+    "check:review": "npm run review && node test/review.mjs"
   },
   "dependencies": { "three": "0.180.0" },
   "devDependencies": { "esbuild": "0.25.12", "playwright-core": "1.61.1" }

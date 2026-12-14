@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>3D Shorts · MacBook Pro</title>
+  <style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M16 0 31 8.5 16 17 1 8.5Z M1 11.5 14.6 19.3V36L1 28ZM31 11.5V28L17.4 36V19.3Z"/><path fill="#17181a" d="M21 21.2 27.5 21 21 28.5Z"/></svg>
+    3D Shorts
+  </div>
+  <span class="project">MacBook Pro <span> / </span> Concept Film</span>
+  <div class="actions">
+    <input hidden id="file" type="file" accept=".json,application/json">
+    <button id="open" aria-label="설정 열기"><svg viewBox="0 0 24 24"><path d="M3 16V5h6l2 2h9v3M2.5 19h17l2-8H5Z"/></svg><span>설정 열기</span></button>
+    <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>JSON 저장</button>
+  </div>
+</header>
+<main>
+  <section class="viewer" aria-label="미리보기">
+    <div class="toolbar">
+      <button class="tab" id="shotTab" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 10h4m12 0h4M2 15h4m12 0h4"/></svg>기준 장면</button>
+      <button class="tab" id="titleTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V5h18v3M12 5v14m-4 0h8"/></svg>타이틀 시안</button>
+      <button id="play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>V2 재생</button>
+      <button id="expand" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div id="stage">
+      <img id="frame" alt="">
+      <canvas hidden id="preview" aria-label="타이틀 배치 미리보기"></canvas>
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="count"></span>
+      <button id="next" aria-label="다음 장면"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span id="caption"></span>
+      <span id="position"></span>
+    </div>
+    <div id="strip" aria-label="기준 장면 11개"></div>
+    <p class="note" id="viewerNote"></p>
+  </section>
+  <aside>
+    <h1>프로젝트 설정</h1>
+    <div class="mode"><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
+    <fieldset id="profile">
+      <legend>화면비</legend>
+      <div id="ratios"></div>
+      <div class="grid thirds">
+        <label>해상도<select id="size"></select></label>
+        <label>재생 시간<select id="duration"></select></label>
+        <label>FPS<select id="fps"></select></label>
+      </div>
+    </fieldset>
+    <div id="spec"></div>
+    <div class="brandHeading"><h2>브랜드 문구</h2><label class="color"><input id="color" type="color"><span id="hex"></span></label></div>
+    <div class="grid">
+      <label>브랜드<input id="name" type="text"></label>
+      <label>문자 로고<input id="wordmark" type="text"></label>
+    </div>
+    <label>제품명<input id="productName" type="text"></label>
+    <label>광고 문구<textarea id="tagline" rows="2"></textarea></label>
+    <p hidden role="alert" id="errors"></p>
+    <p class="note" id="hint">문구를 선택하면 타이틀 시안이 열립니다.</p>
+  </aside>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

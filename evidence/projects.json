@@ -1,0 +1,58 @@
+{
+  "standard": {
+    "ok": true,
+    "mode": "standard",
+    "product": "macbook",
+    "seed": 20261214,
+    "profile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "frameCount": 900,
+      "duration": 15
+    }
+  },
+  "v2": {
+    "ok": true,
+    "mode": "v2",
+    "product": "macbook",
+    "seed": 20261214,
+    "profile": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 120,
+      "frameCount": 2492,
+      "duration": 20.766666666666666
+    },
+    "reference": {
+      "archive": "a4aec34f4d898e2e99573ffa8dc464fb3b9c08ed5d89c79c5d18c5ad71a9b73b",
+      "frames": [
+        "evidence/reference/frames/0106-satin.jpg",
+        "evidence/reference/frames/0286-inlay.jpg",
+        "evidence/reference/frames/0390-ports.jpg",
+        "evidence/reference/frames/0607-unfold.jpg",
+        "evidence/reference/frames/0793-unfold.jpg",
+        "evidence/reference/frames/1010-keys.jpg",
+        "evidence/reference/frames/1410-desktop.jpg",
+        "evidence/reference/frames/1588-spill.jpg",
+        "evidence/reference/frames/1680-orbit.jpg",
+        "evidence/reference/frames/1950-hero.jpg",
+        "evidence/reference/frames/2297-close.jpg"
+      ]
+    }
+  },
+  "differences": {
+    "fps": [
+      60,
+      120
+    ],
+    "frameCount": [
+      900,
+      2492
+    ],
+    "duration": [
+      15,
+      20.766666666666666
+    ]
+  }
+}

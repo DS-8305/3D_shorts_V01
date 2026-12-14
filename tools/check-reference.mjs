@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { inspectTools } from './preflight.mjs';
@@ -31,7 +31,7 @@ export async function checkReference(source, tools) {
   try {
     for (const file of source.files) {
       const target = resolve(dir, file.path);
-      if (!target.startsWith(dir + (process.platform === 'win32' ? '\\' : '/'))) {
+      if (!target.startsWith(dir + sep)) {
         throw new Error('잘못된 V2 경로');
       }
       mkdirSync(dirname(target), { recursive: true });

@@ -1,4 +1,6 @@
-# 검증 계획 · 아직 실행하지 않은 검사
+# 검증 계획과 실행 결과
+
+첫 구간의 [V2 재현 결과](evidence/reference/tests.json), [기준 장면](evidence/reference/shots.json), [프로젝트 비교](evidence/projects.json)를 저장했다. 재실행 순서와 실제 완료 범위는 [실행 안내](README.md)와 [진행 기록](PROGRESS.md)에 있다.
 
 [전체 계획](MASTER_PLAN.md) · [파일 구조와 규격](ARCHITECTURE.md) · [진행 기록](PROGRESS.md)
 

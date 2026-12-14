@@ -6,17 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-14 KST · 계획 1.0 |
-| 사용자 지시 | **계획 수립만 완료. 개발 시작 허가 전** |
-| 완료 | **0/100** · 완료한 구현 없음 |
-| 진행 중 / 차단 | 없음 / 없음 |
-| 다음 후보 | [S001 · 원본을 보존할 작업 공간 분리](docs/superpowers/plans/01-baseline.md#s001) |
-| 다음 한 가지 | 사용자가 개발을 요청한 다음, 제공된 V2 소스 ZIP의 SHA-256과 내부 파일 목록부터 읽기 전용으로 대조한다. |
-| 마지막으로 확인한 사실 | 원본 소스 ZIP 38개 항목과 V2 폴더의 동명 파일 38개가 작성일 기준으로 일치. [식별 정보](ARCHITECTURE.md#v2) |
-| 작업 사본 / 기준 커밋 | 새 구현 폴더 미생성 · 개발용 저장소와 커밋 미지정 |
-| 변경 파일 / 미완료 변경 | 계획 문서만 작성 · 구현 변경 없음 |
-| 구현 시험 | 미실행. 문서와 소스 목록 검토만 진행 |
-| 현재 담당 / 다음 제안 | 없음 / S001–S010 Codex 예시. 실제 담당은 사용자가 선택 |
+| 기록 기준 | 2026-12-14 KST · 0.1.0 · 첫 구간 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 기준 자료 커밋 `b042173` |
+| 완료 | **8/100** · S001–003, S005–009 |
+| 검증 대기 | **S004** 두 장면의 사람 검수 보류. **S010** 자동 검사는 통과했고 S004 확정 후 구간 검수 가능 |
+| 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004)에서 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)을 사람이 확인한 결과를 기록한다. |
+| 실제 검사 | 첫 구간 10/10, V2 단위 11/11, V2 브라우저 2/2, 오프라인 검수 화면의 데스크톱과 모바일 검사 통과 |
+| 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
+| 구현 범위 | 프로젝트 설정·규격·시드·저장·문구 배치, [검수 화면](preview/3D_shorts_V01.html). [예시 비교](evidence/projects.json) |
+| 이후 구간 | S011 공통 렌더러 분리부터 미착수. 기존 V2 재생과 새 광고 제작은 구분한다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -30,15 +28,15 @@
 
 ### 01 · 기준 영상과 프로젝트 규격
 
-- [ ] [S001](docs/superpowers/plans/01-baseline.md#s001) 원본을 보존할 작업 공간 분리
-- [ ] [S002](docs/superpowers/plans/01-baseline.md#s002) Windows 제작 환경 점검
-- [ ] [S003](docs/superpowers/plans/01-baseline.md#s003) 기존 V2 검증을 재현
+- [x] [S001](docs/superpowers/plans/01-baseline.md#s001) 원본을 보존할 작업 공간 분리
+- [x] [S002](docs/superpowers/plans/01-baseline.md#s002) Windows 제작 환경 점검
+- [x] [S003](docs/superpowers/plans/01-baseline.md#s003) 기존 V2 검증을 재현
 - [ ] [S004](docs/superpowers/plans/01-baseline.md#s004) 10개 컷의 비교 기준 고정
-- [ ] [S005](docs/superpowers/plans/01-baseline.md#s005) 프로젝트 설정의 입력 규칙
-- [ ] [S006](docs/superpowers/plans/01-baseline.md#s006) 비율·해상도·재생 시간 표준화
-- [ ] [S007](docs/superpowers/plans/01-baseline.md#s007) 프레임 시간과 난수 고정
-- [ ] [S008](docs/superpowers/plans/01-baseline.md#s008) 설정 저장과 이전 형식 복구
-- [ ] [S009](docs/superpowers/plans/01-baseline.md#s009) 브랜드와 문구 표시 규칙
+- [x] [S005](docs/superpowers/plans/01-baseline.md#s005) 프로젝트 설정의 입력 규칙
+- [x] [S006](docs/superpowers/plans/01-baseline.md#s006) 비율·해상도·재생 시간 표준화
+- [x] [S007](docs/superpowers/plans/01-baseline.md#s007) 프레임 시간과 난수 고정
+- [x] [S008](docs/superpowers/plans/01-baseline.md#s008) 설정 저장과 이전 형식 복구
+- [x] [S009](docs/superpowers/plans/01-baseline.md#s009) 브랜드와 문구 표시 규칙
 - [ ] [S010](docs/superpowers/plans/01-baseline.md#s010) 첫 구간 검수와 재현 예제
 
 ### 02 · 공통 렌더러와 맥북 이식
@@ -160,7 +158,17 @@
 
 ## 회차 일지
 
-현재 구현 회차는 없다. 아래 양식을 복사해 최신 기록을 위에 추가한다. 자동 생성한 예시를 실제 실행 결과로 기록하지 않는다.
+### 2026-12-14 KST · 회차 01 · S001–S010
+
+- 지정된 계획 폴더와 ZIP의 문서 17개를 대조한 뒤 새 작업 폴더에 옮겼다. 계획과 V2의 원래 위치에는 쓰지 않았다. 원본 ZIP의 식별값은 [대조표](reference/manifest.json)에 남겼다.
+- 별도 기준 사본과 검사 도구를 `b042173`에 보관했다. `npm run check:reference`에서 잠금 버전으로 설치하고 단독·비교 HTML을 빌드했다. 두 파일의 SHA-256은 ZIP과 일치했다. [명령별 결과와 환경](evidence/reference/tests.json)에서 브라우저 검사와 단위 검사를 확인할 수 있다.
+- Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630에서 WebGL 2를 사용했다. FFmpeg와 FFprobe 8.0.1은 실행 시 경로를 지정했다. libx264와 AAC를 감지했고 FFprobe 누락 시 MP4 검사 제한도 확인했다. 기존 MP4 세 편의 재검사와 새 MP4 인코딩은 수행하지 않았다.
+- `npm run reference:frames`로 1920×1080에서 두 번씩 11장을 캡처했다. 10장은 동일했다. 16.25초의 411픽셀에서 RGB 채널당 최대 3/255 차이가 있었다. [시각별 비교 기록](evidence/reference/shots.json)에 원본 초 단위 입력과 가장 가까운 프레임 번호를 함께 남겼다. AI가 두 핵심 장면을 확인했고 사용자 선택에 따라 사람 검수는 보류했다.
+- `src/project/`, `src/brand/`, `fixtures/projects/`와 `tools/check-project.mjs`를 추가했다. `npm test`의 10개 검사를 통과했다. 표준 160가지 규격은 계산으로 확인했다. `npm run check:project`에서 일반 예시 900장과 V2 비교 예시 2,492장을 대조했다.
+- `src/review/`의 HTML 검수 도구는 두 예시의 편집값을 분리한다. 한글 단어가 끊기던 동작과 긴 문구의 경고 대상을 수정했다. `npm run check:review`로 오프라인 원본 재생, 문구 출력, JSON 저장·재열기, 잘못된 버전 거부, 1440×900과 390×844 화면 폭을 확인했다. [검수 화면](evidence/review.jpg)
+- 다음 검토 자료는 이 문서, [첫 구간](docs/superpowers/plans/01-baseline.md#s004), 상단의 두 이미지와 [검증 기준](TESTS.md#reference)이다.
+
+### 새 회차 기록 양식
 
 ```text
 날짜·시간대 / 회차 / 담당 모델 / 작업 ID
@@ -180,3 +188,5 @@
 | 날짜 | 영향받는 번호 | 기존안과 변경안 | 사유·결정 주체 | 다시 검사할 범위 |
 | --- | --- | --- | --- | --- |
 | 2026-12-14 | S001–S100 | 최초 계획안 작성 | 사용자 요청에 따른 계획 수립, 구현 전 | 해당 없음 |
+| 2026-12-14 | S001–S010 | 개발 폴더를 `3D_shorts_V01`로 지정하고 V2 기준 소스와 비교 이미지를 포함 | 사용자 지정 폴더와 공개 범위에 맞춤 | 원본 해시, 타 PC용 검수 화면, 소스 재현 |
+| 2026-12-14 | S004·S010 | 자동 검사와 사람 확인을 별도로 기록 | 사용자 요청으로 사람 검수 연기 | 두 장면을 검토한 뒤 S010의 선행 조건 확인 |
