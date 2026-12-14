@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>3D Shorts · MacBook Pro</title>
+  <title>3D Shorts · 쇼핑 쇼츠 스튜디오</title>
   <style>/*STYLES*/</style>
 </head>
 <body>
@@ -13,7 +13,7 @@
     <svg viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M16 0 31 8.5 16 17 1 8.5Z M1 11.5 14.6 19.3V36L1 28ZM31 11.5V28L17.4 36V19.3Z"/><path fill="#17181a" d="M21 21.2 27.5 21 21 28.5Z"/></svg>
     3D Shorts
   </div>
-  <span class="project">MacBook Pro <span> / </span> Concept Film</span>
+  <span class="project">쇼핑 쇼츠 스튜디오</span>
   <div class="actions">
     <input hidden id="file" type="file" accept=".json,application/json">
     <button id="open" aria-label="설정 열기"><svg viewBox="0 0 24 24"><path d="M3 16V5h6l2 2h9v3M2.5 19h17l2-8H5Z"/></svg><span>설정 열기</span></button>
@@ -23,28 +23,45 @@
 <main>
   <section class="viewer" aria-label="미리보기">
     <div class="toolbar">
-      <button class="tab" id="shotTab" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 10h4m12 0h4M2 15h4m12 0h4"/></svg>기준 장면</button>
+      <button class="tab" id="liveTab" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg>3D 미리보기</button>
       <button class="tab" id="titleTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V5h18v3M12 5v14m-4 0h8"/></svg>타이틀 시안</button>
-      <button id="play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>V2 재생</button>
+      <button class="tab" id="shotTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg>V2 비교</button>
+      <button id="play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>원본 재생</button>
       <button id="expand" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
     </div>
     <div id="stage">
-      <img id="frame" alt="">
+      <canvas id="live" aria-label="상품 3D 미리보기"></canvas>
+      <img id="frame" hidden alt="">
+      <div id="split" hidden>
+        <span>V2 원본</span><span>새 렌더러</span>
+        <input id="wipe" type="range" min="0" max="100" value="50" aria-label="비교 경계">
+      </div>
+      <p id="renderError" role="alert" hidden></p>
       <canvas hidden id="preview" aria-label="타이틀 배치 미리보기"></canvas>
     </div>
-    <div class="controls">
+    <div class="controls" id="transport">
+      <button id="run" aria-label="재생"><svg viewBox="0 0 24 24"><path id="runIcon" fill="currentColor" d="M6 4 20 12 6 20Z"/></svg></button>
+      <button id="reset" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M4 5v14m15-14L8 12l11 7Z"/></svg></button>
+      <input id="seek" type="range" value="0" min="0" max="299" step="1" aria-label="프레임 이동">
+      <output id="clock"></output>
+    </div>
+    <div class="controls" id="compareBar" hidden>
       <button id="prev" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span id="count"></span>
       <button id="next" aria-label="다음 장면"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <span id="caption"></span>
       <span id="position"></span>
     </div>
-    <div id="strip" aria-label="기준 장면 11개"></div>
+    <div hidden id="strip" aria-label="기준 장면 11개"></div>
     <p class="note" id="viewerNote"></p>
   </section>
   <aside>
-    <h1>프로젝트 설정</h1>
-    <div class="mode"><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
+    <div class="productHeading">
+      <h1>상품 선택</h1>
+      <label class="color">제품 색상<input type="color" id="finish"></label>
+    </div>
+    <div id="products"></div>
+    <div class="mode" id="mode" hidden><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
     <fieldset id="profile">
       <legend>화면비</legend>
       <div id="ratios"></div>
@@ -63,7 +80,7 @@
     <label>제품명<input id="productName" type="text"></label>
     <label>광고 문구<textarea id="tagline" rows="2"></textarea></label>
     <p hidden role="alert" id="errors"></p>
-    <p class="note" id="hint">문구를 선택하면 타이틀 시안이 열립니다.</p>
+    <p class="note" id="hint">문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.</p>
   </aside>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>

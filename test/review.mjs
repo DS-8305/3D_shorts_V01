@@ -14,13 +14,44 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', req => { if (/^https?:/.test(req.url())) errors.push(req.url()); });
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   await page.goto(pathToFileURL(resolve(report)).href);
   const label = selector => page.locator(selector).innerText();
   const click = selector => page.locator(selector).click();
+  assert.equal(await page.isVisible('#live'), true);
+  assert.equal(await page.inputValue('#name'), 'LUMO');
+  assert.match(await label('#spec'), /1080 × 1920.*300/);
+  await page.screenshot({ path: 'evidence/review.jpg', quality: 92, fullPage: true });
+  await click('#run');
+  await page.waitForFunction(() => document.querySelector('#seek').valueAsNumber > 5);
+  await click('#run');
+  const paused = await page.inputValue('#seek');
+  await page.waitForTimeout(150);
+  assert.equal(await page.inputValue('#seek'), paused);
+  await page.fill('#name','새 브랜드');
+  await page.locator('#finish').fill('#38a875');
+  await page.waitForTimeout(550);
+  await page.locator('#stage').screenshot({path:'dist/rebrand.jpg'});
+  const canSave = page.waitForEvent('download');
+  await click('#save');
+  const canJson = JSON.parse(readFileSync(await (await canSave).path(), 'utf8'));
+  assert.equal(canJson.product.id, 'can');
+  assert.equal(canJson.product.options.color, '#38a875');
+  assert.equal(canJson.brand.name, '새 브랜드');
+  await click('[data-product="cosmetic"]');
+  assert.equal(await page.inputValue('#name'), 'SOLA');
+  await page.locator('#seek').fill('145');
+  assert.equal(await page.inputValue('#seek'), '145');
+  await click('[data-product="can"]');
+  assert.equal(await page.inputValue('#name'), '새 브랜드');
+  await click('[data-product="macbook"]');
+  await click('#shotTab');
+  assert.equal(await page.isVisible('#wipe'), true);
+  await page.locator('#wipe').fill('32');
+  await page.screenshot({ path: 'dist/comparison.jpg', quality: 91, fullPage: true });
   assert.equal(await page.locator('#strip button').count(), 11);
   assert.equal(await page.locator('#frame').evaluate(el => el.naturalWidth), 1920);
   assert.match(await label('#position'), /1950/);
-  await page.screenshot({ path: 'evidence/review.jpg', quality: 92, fullPage: true });
   if (await page.isVisible('#play')) {
     const playback = page.context().waitForEvent('page');
     await click('#play');
@@ -37,6 +68,12 @@ try {
   await click('#v2');
   assert.match(await label('#spec'), /2,492/);
   assert.equal(await page.isDisabled('#fps'), true);
+  await click('#run');
+  await page.waitForFunction(() => document.querySelector('#seek').valueAsNumber > 2350, null, { timeout: 35000 });
+  await page.waitForFunction(() => document.querySelector('#seek').valueAsNumber < 500);
+  await click('#run');
+  assert.equal(await page.getAttribute('#run', 'aria-label'), '재생');
+  console.log('PASS: V2 playback completed a full cycle');
   await page.fill('#name', '테스트 V2');
   await click('#standard');
   await click('#v2');
@@ -49,7 +86,7 @@ try {
   await page.fill('#productName', '<b>새로운 시작</b>');
   await page.fill('#tagline', '따옴표 "테스트"\n다음 줄');
   assert.equal(await page.locator('#errors').isVisible(), false);
-  assert.equal(await page.locator('canvas').evaluate(canvas => {
+  assert.equal(await page.locator('#preview').evaluate(canvas => {
     const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
     return data.some((v, i) => i % 4 === 0 && v > 230);
   }), true);
@@ -82,6 +119,8 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await page.locator('#strip button').last().click();
   assert.match(await label('#position'), /2297/);
+  await click('[data-product="cosmetic"]');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await page.screenshot({ path: 'dist/mobile.jpg', quality: 90, fullPage: true });
   assert.deepEqual(errors, []);
   console.log('PASS: offline frames, keyboard, profiles, canvas, JSON download/reopen, invalid input, mobile');

@@ -1,3 +1,7 @@
+import can from '../../fixtures/projects/can.json';
+import cosmetic from '../../fixtures/projects/cosmetic.json';
+import { catalog } from '../products/catalog.js';
+import * as transport from './transport.js';
 import standard from '../../fixtures/projects/mac-default.json';
 import reference from '../../fixtures/projects/mac-reference.json';
 import { decodeProject, encodeProject } from '../project/codec.js';
@@ -7,7 +11,7 @@ import { layoutBrand } from '../brand/layout.js';
 import { paintBrand, canvasMetrics } from '../brand/paint.js';
 
 const el = id => document.getElementById(id);
-const { frames, player } = JSON.parse(el('data').textContent);
+const { frames, player, icons } = JSON.parse(el('data').textContent);
 const captions = {
   satin: '알루미늄 표면', inlay: '상판 로고', ports: '포트 접사',
   unfold: '화면 열림', keys: '키보드 각인', desktop: '앱 실행', spill: '화면 반사광',
@@ -17,22 +21,32 @@ const number = n => n.toLocaleString('ko-KR');
 const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
 const canvas = el('preview');
 const ctx = canvas.getContext('2d');
-let project = structuredClone(standard);
-const drafts = { standard, v2: reference };
+let project = structuredClone(can);
+const drafts = { macbook: standard, v2: reference, can, cosmetic };
 let current = frames.findIndex(f => f.name === 'hero');
+let mode = 'live';
 
-function showTitle(on) {
-  pressed(el('shotTab'), !on);
-  pressed(el('titleTab'), on);
-  canvas.hidden = !on;
-  el('frame').hidden = on;
-  el('viewerNote').textContent = on
-    ? '선택한 화면비에 맞춰 문구 배치를 미리 봅니다. 좌우 키로 기준 장면을 열 수 있습니다.'
-    : 'V2 원본에서 캡처한 11개 장면입니다. 설정을 바꿔도 원본은 그대로 유지됩니다.';
+function selectView(view) {
+  mode = view;
+  const comparison = view === 'shot';
+  for (const tab of ['shot','title','live']) pressed(el(tab + 'Tab'), tab === view);
+  el('stage').dataset.mode = view;
+  el('transport').hidden = view !== 'live';
+  el('live').hidden = view === 'title';
+  canvas.hidden = view !== 'title';
+  for (const id of ['frame','split','compareBar','strip']) el(id).hidden = !comparison;
+  el('play').hidden = !comparison || !player;
+  el('viewerNote').textContent = {
+    live: '스페이스바로 재생하고 방향키로 한 프레임씩 이동하세요. 미리보기는 무음입니다.',
+    title: '선택한 화면비에 맞춰 문구와 색상을 확인하세요.',
+    shot: '경계선을 움직여 노트북 V2 원본과 새 렌더러의 동일 시점을 비교하세요.',
+  }[view];
+  if (view === 'title') transport.close();
+  if (view === 'live') refresh();
 }
 
 function showFrame(index) {
-  showTitle(false);
+  selectView('shot');
   current = (index + frames.length) % frames.length;
   const f = frames[current];
   const caption = f.name === 'unfold' ? (f.frame === 607 ? '키보드 반사' : '부팅 화면') : captions[f.name];
@@ -41,6 +55,7 @@ function showFrame(index) {
   el('count').textContent = String(current + 1).padStart(2, '0') + ' / ' + frames.length;
   el('frame').src = f.image;
   el('frame').alt = caption;
+  transport.render(reference, f.seconds);
   const strip = el('strip');
   for (const [i, button] of [...strip.children].entries()) pressed(button, i === current);
   const selected = strip.children[current];
@@ -56,21 +71,32 @@ frames.forEach((frame, index) => {
   button.onclick = () => showFrame(index);
   el('strip').append(button);
 });
-el('shotTab').onclick = () => showTitle(false);
-el('titleTab').onclick = () => showTitle(true);
+
+el('shotTab').onclick = () => showFrame(current);
+el('titleTab').onclick = () => selectView('title');
+el('liveTab').onclick = () => selectView('live');
 el('prev').onclick = () => showFrame(current - 1);
 el('next').onclick = () => showFrame(current + 1);
+el('wipe').oninput = () => el('stage').style.setProperty('--split', el('wipe').value + '%');
 document.addEventListener('keydown', event => {
   if (event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.code === 'Space' && mode === 'live' && !event.target.matches('button:focus-visible')) {
+    event.preventDefault();
+    transport.toggle();
+  }
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
-    showFrame(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    const delta = event.key === 'ArrowLeft' ? -1 : 1;
+    if (mode === 'shot') showFrame(current + delta);
+    if (mode === 'live') {
+      const seek = el('seek');
+      transport.jump(Math.max(0, Math.min(Number(seek.max), seek.valueAsNumber + delta)));
+    }
   }
 });
 el('expand').hidden = !document.fullscreenEnabled;
 el('expand').onclick = () => el('stage').requestFullscreen();
 if (player) {
-  el('play').hidden = false;
   const url = URL.createObjectURL(new Blob([player], { type: 'text/html' }));
   el('play').onclick = () => window.open(url, '_blank', 'noopener');
 }
@@ -81,12 +107,22 @@ function displayIssues(issues) {
   el('errors').textContent = issues.map(i => i.path + ' · ' + i.reason + ' ' + i.hint).join('\n');
 }
 
+
 function update() {
   const { output, direction, brand } = project;
   const v2 = direction.duration === 'v2';
   pressed(el('standard'), !v2);
   pressed(el('v2'), v2);
+  const id = project.product.id;
+  el('mode').hidden = id !== 'macbook';
   el('profile').disabled = v2;
+  el('finish').disabled = v2;
+  el('finish').value = project.product.options.color;
+  el('stage').dataset.product = id;
+  for (const button of el('products').children) pressed(button, button.dataset.product === id);
+  el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
+    : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
+    : '문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.';
   for (const button of el('ratios').children) pressed(button, button.value === output.aspect);
   el('size').value = output.size;
   el('fps').value = output.fps;
@@ -111,19 +147,46 @@ function update() {
   displayIssues(layout.issues);
 }
 
-function loadProject(next) {
-  drafts[project.direction.duration === 'v2' ? 'v2' : 'standard'] = project;
-  project = structuredClone(next);
-  for (const [key, value] of Object.entries(project.brand)) el(key).value = value;
+
+function refresh(delayed = false) {
   update();
+  if (mode !== 'live') return;
+  if (el('save').disabled) {
+    transport.close();
+    return;
+  }
+  const showWarnings = issues => { if (issues.length) displayIssues(issues); };
+  if (delayed) return transport.schedule(structuredClone(project), showWarnings);
+  showWarnings(transport.render(project));
 }
 
-el('v2').onclick = () => {
-  if (project.direction.duration === 'v2') return;
-  loadProject(drafts.v2);
-};
-el('standard').onclick = () => {
-  if (project.direction.duration === 'v2') loadProject(drafts.standard);
+function loadProject(next) {
+  const key = project.direction.duration === 'v2' ? 'v2' : project.product.id;
+  drafts[key] = project;
+  project = structuredClone(next);
+  for (const [field, value] of Object.entries(project.brand)) el(field).value = value;
+  selectView('live');
+}
+
+for (const [id, item] of Object.entries(catalog)) {
+  const button = document.createElement('button');
+  button.dataset.product = id;
+  const image = new Image();
+  image.alt = '';
+  image.src = icons[id];
+  button.append(image, item.name);
+  button.onclick = () => {
+    if (id === project.product.id && project.direction.duration !== 'v2') selectView('live');
+    else loadProject(drafts[id]);
+  };
+  el('products').append(button);
+}
+el('v2').onclick = () => { if (project.direction.duration !== 'v2') loadProject(drafts.v2); };
+el('standard').onclick = () => { if (project.direction.duration === 'v2') loadProject(drafts.macbook); };
+el('finish').oninput = () => {
+  project.product.options.color = el('finish').value;
+  if (mode === 'live') refresh(true);
+  else selectView('live');
 };
 for (const aspect of aspects) {
   const button = document.createElement('button');
@@ -134,8 +197,7 @@ for (const aspect of aspects) {
   button.value = aspect;
   button.onclick = () => {
     project.output.aspect = aspect;
-    update();
-    showTitle(true);
+    selectView('live');
   };
   el('ratios').append(button);
 }
@@ -146,16 +208,16 @@ const v2duration = new Option('20.767초', 'v2');
 v2duration.disabled = true;
 v2duration.hidden = true;
 el('duration').add(v2duration);
-el('duration').onchange = () => { project.direction.duration = Number(el('duration').value); update(); };
-el('size').onchange = () => { project.output.size = el('size').value; update(); };
-el('fps').onchange = () => { project.output.fps = Number(el('fps').value); update(); };
+
+el('duration').onchange = () => { project.direction.duration = Number(el('duration').value); selectView('live'); };
+el('size').onchange = () => { project.output.size = el('size').value; selectView('live'); };
+el('fps').onchange = () => { project.output.fps = Number(el('fps').value); selectView('live'); };
 for (const key of Object.keys(standard.brand)) {
   const input = el(key);
-  input.onfocus = () => showTitle(true);
   input.oninput = () => {
     project.brand[key] = input.value;
-    showTitle(true);
-    update();
+    if (mode === 'shot') selectView('title');
+    refresh(true);
   };
 }
 
@@ -168,7 +230,6 @@ el('file').onchange = async event => {
     const parsed = decodeProject(await file.text());
     if (Array.isArray(parsed)) return displayIssues(parsed);
     loadProject(parsed);
-    showTitle(true);
   } catch {
     displayIssues([{ path: 'JSON', reason: '파일을 읽을 수 없습니다.', hint: '다른 파일을 선택하세요.' }]);
   }
@@ -177,10 +238,10 @@ el('save').onclick = () => {
   const data = new Blob([encodeProject(project)], { type: 'application/json' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(data);
-  link.download = project.direction.duration === 'v2' ? 'mac-reference.json' : 'mac-project.json';
+  link.download = project.direction.duration === 'v2' ? 'mac-reference.json' : project.product.id + '-project.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 15000);
 };
 
-loadProject(standard);
-showFrame(current);
+
+loadProject(can);

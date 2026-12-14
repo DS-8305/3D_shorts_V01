@@ -1,5 +1,6 @@
 import { profileIssues } from './profile.js';
 import { isUint32 } from './seed.js';
+import { catalog } from '../products/catalog.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' && value.trim().length > 0;
@@ -30,7 +31,8 @@ export function parseProject(raw) {
   requireValue('schemaVersion', schemaVersion === 1, '버전 1의 설정을 사용하세요.');
   requireValue('seed', isUint32(seed), '0~4294967295 사이의 정수를 입력하세요.');
   if (fields('product', product, ['id', 'options'])) {
-    requireValue('product.id', product.id === 'macbook', '현재 제품은 macbook입니다.');
+    const allowed = direction?.duration === 'v2' ? ['macbook'] : Object.keys(catalog);
+    requireValue('product.id', allowed.includes(product.id), allowed.join(', ') + ' 중 하나를 선택하세요.');
     const dims = ['widthMm', 'depthMm', 'heightMm'];
     const options = product.options;
     if (fields('product.options', options, [...dims, 'color'])) {

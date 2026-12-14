@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-14 KST · 0.1.0 · 첫 구간 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 기준 자료 커밋 `b042173` |
-| 완료 | **8/100** · S001–003, S005–009 |
-| 검증 대기 | **S004** 두 장면의 사람 검수 보류. **S010** 자동 검사는 통과했고 S004 확정 후 구간 검수 가능 |
-| 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004)에서 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)을 사람이 확인한 결과를 기록한다. |
-| 실제 검사 | 첫 구간 10/10, V2 단위 11/11, V2 브라우저 2/2, 오프라인 검수 화면의 데스크톱과 모바일 검사 통과 |
+| 기록 기준 | 2026-12-14 KST · 0.2.0 · S020까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `8e2f452` |
+| 완료 | **17/100** · S001–003, S005–009, S011–019 |
+| 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. |
+| 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
+| 실제 검사 | S001–S020 테스트 21/21, V2 단위 11/11, V2 브라우저 2/2, [새 렌더러의 비교 및 재생](evidence/renderer/comparison.json), 오프라인 HTML의 데스크톱과 모바일 화면 검사 통과 |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | 프로젝트 설정·규격·시드·저장·문구 배치, [검수 화면](preview/3D_shorts_V01.html). [예시 비교](evidence/projects.json) |
-| 이후 구간 | S011 공통 렌더러 분리부터 미착수. 기존 V2 재생과 새 광고 제작은 구분한다. |
+| 구현 범위 | [쇼핑 쇼츠 스튜디오](preview/3D_shorts_V01.html) · 스파클링 캔, 크림 용기, 노트북의 3D 미리보기, 문구와 색상 편집, 설정 저장, [V2와 11장 비교](evidence/renderer/index.html) |
+| 이후 구간 | [S021부터 자동 연출](docs/superpowers/plans/03-direction.md#s021) 미착수. 신규 광고의 소리 합성과 MP4·PNG 출력은 후속 단계다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -41,15 +41,15 @@
 
 ### 02 · 공통 렌더러와 맥북 이식
 
-- [ ] [S011](docs/superpowers/plans/02-renderer.md#s011) 렌더링 상태를 인스턴스별로 분리
-- [ ] [S012](docs/superpowers/plans/02-renderer.md#s012) 제품 등록 규격 확정
-- [ ] [S013](docs/superpowers/plans/02-renderer.md#s013) 공통 형상 도구 분리
-- [ ] [S014](docs/superpowers/plans/02-renderer.md#s014) 맥북 본체와 힌지 이식
-- [ ] [S015](docs/superpowers/plans/02-renderer.md#s015) 부팅과 화면 반사 복원
-- [ ] [S016](docs/superpowers/plans/02-renderer.md#s016) 화면 비율과 제품 구도 맞춤
-- [ ] [S017](docs/superpowers/plans/02-renderer.md#s017) 스튜디오 조명과 접지감
-- [ ] [S018](docs/superpowers/plans/02-renderer.md#s018) 피사계 심도와 모션 블러
-- [ ] [S019](docs/superpowers/plans/02-renderer.md#s019) 미리보기·출력의 공통 그리기 경로
+- [x] [S011](docs/superpowers/plans/02-renderer.md#s011) 렌더링 상태를 인스턴스별로 분리
+- [x] [S012](docs/superpowers/plans/02-renderer.md#s012) 제품 등록 규격 확정
+- [x] [S013](docs/superpowers/plans/02-renderer.md#s013) 공통 형상 도구 분리
+- [x] [S014](docs/superpowers/plans/02-renderer.md#s014) 맥북 본체와 힌지 이식
+- [x] [S015](docs/superpowers/plans/02-renderer.md#s015) 부팅과 화면 반사 복원
+- [x] [S016](docs/superpowers/plans/02-renderer.md#s016) 화면 비율과 제품 구도 맞춤
+- [x] [S017](docs/superpowers/plans/02-renderer.md#s017) 스튜디오 조명과 접지감
+- [x] [S018](docs/superpowers/plans/02-renderer.md#s018) 피사계 심도와 모션 블러
+- [x] [S019](docs/superpowers/plans/02-renderer.md#s019) 미리보기·출력의 공통 그리기 경로
 - [ ] [S020](docs/superpowers/plans/02-renderer.md#s020) 맥북 V2와 동등성 검수
 
 ### 03 · 자동 연출과 카메라
@@ -158,6 +158,16 @@
 
 ## 회차 일지
 
+### 2026-12-14 KST · 회차 02 · S011–S020
+
+- `8e2f452`에서 시작해 사용자가 지정한 S020까지 진행했다. 배포용 [HTML](preview/3D_shorts_V01.html)의 SHA-256은 `71343b2da7b3a28ebb3c49b390da2c6857a1ac76082f9c6a69ab253c8ea36ce4`이다.
+- 목표는 여러 상품의 3D 쇼핑 쇼츠 제작이다. S012의 제품 교체를 검증할 두 예시로 음료 캔과 크림 용기를 만들었다. 첫 화면을 세로 9:16, 5초, 60fps의 스파클링 캔으로 설정했다. 이 예시로 후속 제품별 개발 및 출력 검수를 완료 처리하지 않았다.
+- `src/engine/`은 캔버스별 상태, 형상, 구도, 바닥, 광원, 렌즈와 제목을 공유한다. `src/products/`는 상품별 동작과 재질을 맡는다. [스튜디오 화면](evidence/review.jpg)에서 상품, 색상, 문구와 규격을 편집한다.
+- Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630의 WebGL 2에서 검사했다. `npm test`는 첫 구간 10개와 이번 구간 11개 모두 통과했다. 실패와 생략은 각각 0건이다.
+- `npm run check:renderer`가 480×270으로 2,492프레임 전체를 순서대로 그렸다. 10컷 순서와 9개 경계 앞뒤 18프레임의 역순 탐색을 확인했다. 1920×1080으로 별도 비교한 11장과 AI 시각 검토 결과는 [검증 기록](TESTS.md#s020)에 있다.
+- `npm run check:review`로 3D 재생과 반복, 상품 교체, 한글 문구와 색상, JSON 저장·복구, 잘못된 입력, 비교 화면과 원본 재생을 확인했다. 해상도 선택값은 파일 인코딩이나 실시간 FPS 보증을 의미하지 않는다.
+- S004 사람 검수와 그에 의존하는 S010·S020의 최종 판정은 보류했다. 다음 검토 자료는 이 문서 상단, [두 번째 구간](docs/superpowers/plans/02-renderer.md#s020), [11개 장면 비교](evidence/renderer/index.html)다.
+
 ### 2026-12-14 KST · 회차 01 · S001–S010
 
 - 지정된 계획 폴더와 ZIP의 문서 17개를 대조한 뒤 새 작업 폴더에 옮겼다. 계획과 V2의 원래 위치에는 쓰지 않았다. 원본 ZIP의 식별값은 [대조표](reference/manifest.json)에 남겼다.
@@ -190,3 +200,5 @@
 | 2026-12-14 | S001–S100 | 최초 계획안 작성 | 사용자 요청에 따른 계획 수립, 구현 전 | 해당 없음 |
 | 2026-12-14 | S001–S010 | 개발 폴더를 `3D_shorts_V01`로 지정하고 V2 기준 소스와 비교 이미지를 포함 | 사용자 지정 폴더와 공개 범위에 맞춤 | 원본 해시, 타 PC용 검수 화면, 소스 재현 |
 | 2026-12-14 | S004·S010 | 자동 검사와 사람 확인을 별도로 기록 | 사용자 요청으로 사람 검수 연기 | 두 장면을 검토한 뒤 S010의 선행 조건 확인 |
+| 2026-12-14 | S012·S019 | 상품 등록 예시를 캔과 크림 용기로 확장하고 세로 광고를 기본 화면으로 선택 | 여러 상품의 쇼핑 쇼츠를 만들려는 사용자 요구를 반영해 개발자가 두 예시 선정 | 문구·재질·회전·개폐·구도·저장과 복구 |
+| 2026-12-14 | S011–S020 | 선행 사람 검수 보류 중 공통 렌더러와 기술 검사를 진행 | 사용자 요청으로 S020까지 작업 | S004 검수 결과에 따라 S010과 S020의 판정 재검토 |

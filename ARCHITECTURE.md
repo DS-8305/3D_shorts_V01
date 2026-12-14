@@ -44,11 +44,20 @@
 
 `src/project/`는 설정 검증, 인코딩, 프레임 규격과 시드를 담당한다. `direction.duration`이 숫자일 때 일반 규격을 적용한다. 비교 전용 값 `"v2"`는 16:9, 120fps만 허용하고 정확히 2,492프레임을 사용한다. v0 시험 초안은 `video`를 v1의 `output`으로 옮긴다. 아직 수동 연출 데이터는 빈 배열만 받는다.
 
-`src/brand/`는 캔버스의 실제 글자 폭과 줄 높이로 문구를 배치한다. 한 항목이 세 줄을 넘거나 최소 글자 크기에서 상자를 벗어나면 그 항목의 경고를 표시한다. `src/review/`는 기준 이미지와 설정 검토를 위한 첫 구간 도구다. 캡처한 이미지는 비교할 때만 사용한다. V2 재생은 별도로 검증한 원본 HTML과 WebGL을 사용한다.
+`src/brand/`는 실제 글자 폭과 줄 높이로 문구를 배치한다. 한 항목이 세 줄을 넘거나 최소 글자 크기에서 상자를 벗어나면 경고한다. `src/review/`는 상품별 편집 상태, 시간 이동, 3D 미리보기, 타이틀과 V2 비교를 담당한다. 비교 화면의 왼쪽은 보관한 원본이고 오른쪽은 같은 시각에 그린 장면이다.
 
-## 제안하는 구조
+### 공통 렌더러와 상품 추가 방법
 
-아래 이름은 새 작업을 시작한 후의 제안이다. 이 계획 단계에서 해당 구현 폴더와 파일은 만들지 않는다.
+- `src/engine/studio.js`의 `createStudio(canvas, project, quality)`는 제품 ID로 인스턴스를 만든다. 각 캔버스가 장면, 셰이더 값, 렌즈와 반사 버퍼를 소유한다. `drawFrame(index)`와 `drawAt(seconds)`는 같은 장면 평가 경로를 사용한다. `resize`는 미리보기 크기를 조절하고 `output`에서는 설정 해상도를 유지한다. 교체 시 `dispose()`를 호출한다.
+- 치수 입력은 mm이며 세계 좌표 1단위는 1cm다. +X는 오른쪽, +Y는 위, +Z는 정면 카메라 쪽이다. 캔은 Y축을 중심으로 회전하고 노트북 힌지는 X축 음의 방향으로 열린다. 함께 움직이는 형상끼리만 병합한다.
+- `src/products/catalog.js`에 상품 ID, 이름, 기본 치수와 색을 넣는다. `src/products/index.js`에서 `{ id, defaults, validate, create }`를 등록한다. 등록 중복과 잘못된 옵션은 생성 전에 검사한다. [캔과 크림 용기](src/products/packaging/index.js)를 예시로 쓸 수 있다.
+- `create(context, options)`가 반환할 필수 항목은 `root`, `bounds`, `anchors.full`, `actions`, `apply`, `dispose`다. 재생 가능한 상품에는 `sequence`에 길이, 컷 경계, 시각별 상태 함수, 대표 시점과 표식(`duration, cuts, sample, hero, markers`)을 정의한다. 매 시각에 관절과 경계를 다시 계산해야 역순 이동도 일치한다.
+- 전체 컷의 `fitCamera`는 경계 상자의 여덟 모서리와 제목 여백을 기준으로 거리를 조정한다. 접사는 `detail`로 구분한다. `support`는 바닥 접점, `look`은 조명과 배경, `motion`은 셔터 구간 양쪽 자세를 제공한다. 부팅과 화면 반사 처리는 노트북 모듈에서만 생성한다.
+- 상품별 기본 JSON을 `fixtures/projects/`와 `src/review/app.js`의 편집 목록에 추가하고 선택 이미지 생성과 포함 경로를 `test/renderer-browser.js`, `tools/compare-reference.mjs`, `tools/build-review.mjs`에서 확인한다. 실제 렌더링과 프로젝트 저장·복구를 모두 검사한다.
+
+## 최초 기획의 폴더 구성
+
+아래는 최초 제안이다. 현재 개발 위치와 구현 상태는 위 설명 및 [진행 기록](PROGRESS.md)을 따른다.
 
 | 위치 | 용도 |
 | --- | --- |

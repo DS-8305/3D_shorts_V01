@@ -1,0 +1,234 @@
+{
+  "independent": true,
+  "cutEdges": 18,
+  "lids": [
+    0,
+    53,
+    106,
+    53,
+    0
+  ],
+  "anchorsFollow": true,
+  "reflectionToggle": true,
+  "genericScreenPasses": 0,
+  "qualityParity": true,
+  "disposed": true,
+  "resourcesReleased": true,
+  "contact": [
+    {
+      "height": 0,
+      "near": 66,
+      "outside": 108
+    },
+    {
+      "height": 3,
+      "near": 66,
+      "outside": 108
+    }
+  ],
+  "samples": {
+    "can": {
+      "path": "evidence/renderer/can.jpg",
+      "sha256": "3fe9787444de0ad800340cab6c21e932f1866f9e5948f18f4c4529c0f2e72723"
+    },
+    "can-tab": {
+      "path": "evidence/renderer/can-tab.jpg",
+      "sha256": "aaa5eabb308c931d09156905e6502d9e8dbfc39437b1c2d5c9402c7cff29958a"
+    },
+    "can-spin": {
+      "path": "evidence/renderer/can-spin.jpg",
+      "sha256": "32954e844e0c90f5054f53413852c2693319aa4361154b331aa0936602bac946"
+    },
+    "cream": {
+      "path": "evidence/renderer/cream.jpg",
+      "sha256": "4aecbb0980c0a2fb36e853954cb668cba65869b3a9d5b15b0bc88c350e858f6e"
+    },
+    "open": {
+      "path": "evidence/renderer/open.jpg",
+      "sha256": "00dbd301c44caea2a505f168a0ea24f0f9171825086541fa4205fbd61e5b33a8"
+    },
+    "frame-16x9": {
+      "path": "evidence/renderer/frame-16x9.jpg",
+      "sha256": "de6c9106fe74522efb21844d3405bac421fbe959251a4ff49e9775a2e72878f2"
+    },
+    "frame-9x16": {
+      "path": "evidence/renderer/frame-9x16.jpg",
+      "sha256": "24e885928a381322f3dfc4c4b6e6f991a5171a886d11c6edd1701ab066c88df4"
+    },
+    "frame-1x1": {
+      "path": "evidence/renderer/frame-1x1.jpg",
+      "sha256": "31aefe4d894c14529f469992b94dcede9449c2499c28533f2b0877273208c733"
+    },
+    "frame-4x5": {
+      "path": "evidence/renderer/frame-4x5.jpg",
+      "sha256": "f4f0e458dbcc04a11c551932ba0663f0addb33d53a8588c13a1776ec333a0b64"
+    },
+    "icon-can": {
+      "path": "evidence/renderer/icon-can.jpg",
+      "sha256": "e3c7dbc06865fad33223bad7f563422971b91e1bd0ddacf2e7fcba0d69ead5d3"
+    },
+    "icon-cream": {
+      "path": "evidence/renderer/icon-cream.jpg",
+      "sha256": "f3f95950b1ee5cf56dd18c7e3651304d9ea9a7c1851a82379419bc1ff94a75ca"
+    },
+    "icon-mac": {
+      "path": "evidence/renderer/icon-mac.jpg",
+      "sha256": "ed535f9d43ebd8dda8147be839aeb8cdc81249250a7c30870caccea1e15673ae"
+    }
+  },
+  "browser": "158.0.8127.108",
+  "archive": "a4aec34f4d898e2e99573ffa8dc464fb3b9c08ed5d89c79c5d18c5ad71a9b73b",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 120,
+    "frameCount": 2492,
+    "duration": 20.766666666666666
+  },
+  "frames": [
+    {
+      "seconds": 0.88,
+      "frame": 106,
+      "original": "evidence/reference/frames/0106-satin.jpg",
+      "name": "satin",
+      "changedPixels": 13,
+      "maxDelta": 1,
+      "mae": 0.00000626929012345679,
+      "path": "evidence/renderer/106-satin.jpg",
+      "sha256": "b442ebca6307cb8fa482b1360b24cd59ff79f7bcd93c01a3ce3ca19169406e03"
+    },
+    {
+      "seconds": 2.38,
+      "frame": 286,
+      "original": "evidence/reference/frames/0286-inlay.jpg",
+      "name": "inlay",
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "mae": 0,
+      "path": "evidence/renderer/286-inlay.jpg",
+      "sha256": "7bbda6e3c3cc230b574c330672eefff31d3722616409b76e38b82fd90971ffe0"
+    },
+    {
+      "seconds": 3.25,
+      "frame": 390,
+      "original": "evidence/reference/frames/0390-ports.jpg",
+      "name": "ports",
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "mae": 0,
+      "path": "evidence/renderer/390-ports.jpg",
+      "sha256": "95dbc30ee8c55543878a8b1cc8237eb2f2c2e6a4b61bb43565ac62d456cda7a8"
+    },
+    {
+      "seconds": 5.06,
+      "frame": 607,
+      "original": "evidence/reference/frames/0607-unfold.jpg",
+      "name": "unfold",
+      "changedPixels": 8139,
+      "maxDelta": 4,
+      "mae": 0.0029348315329218106,
+      "path": "evidence/renderer/607-unfold.jpg",
+      "sha256": "2b3d36f2ec414e8afad7aeac859333ce87ecc62b2db5e68f44f6ec36f8fc0b1b"
+    },
+    {
+      "seconds": 6.61,
+      "frame": 793,
+      "original": "evidence/reference/frames/0793-unfold.jpg",
+      "name": "unfold",
+      "changedPixels": 9,
+      "maxDelta": 1,
+      "mae": 0.000004340277777777778,
+      "path": "evidence/renderer/793-unfold.jpg",
+      "sha256": "17f5618fef5a94d993a45afcb6d676cba7dd23a1cde06af794c23f6e4281a0ac"
+    },
+    {
+      "seconds": 8.42,
+      "frame": 1010,
+      "original": "evidence/reference/frames/1010-keys.jpg",
+      "name": "keys",
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "mae": 0,
+      "path": "evidence/renderer/1010-keys.jpg",
+      "sha256": "312b3207e906f71d679c1dd556005164987e20832b33d5a311c7e06e3e5e4cea"
+    },
+    {
+      "seconds": 11.75,
+      "frame": 1410,
+      "original": "evidence/reference/frames/1410-desktop.jpg",
+      "name": "desktop",
+      "changedPixels": 83,
+      "maxDelta": 2,
+      "mae": 0.000030381944444444444,
+      "path": "evidence/renderer/1410-desktop.jpg",
+      "sha256": "56d8b26e34096fb6840bcaef603fc6861e8746c7168dd0e68201dca12062450a"
+    },
+    {
+      "seconds": 13.23,
+      "frame": 1588,
+      "original": "evidence/reference/frames/1588-spill.jpg",
+      "name": "spill",
+      "changedPixels": 0,
+      "maxDelta": 0,
+      "mae": 0,
+      "path": "evidence/renderer/1588-spill.jpg",
+      "sha256": "678ac0e56424535604cab398eb3d757972b5ad00c51740b2c3b0adeedeeaa8f2"
+    },
+    {
+      "seconds": 14,
+      "frame": 1680,
+      "original": "evidence/reference/frames/1680-orbit.jpg",
+      "name": "orbit",
+      "changedPixels": 17,
+      "maxDelta": 1,
+      "mae": 0.000008198302469135803,
+      "path": "evidence/renderer/1680-orbit.jpg",
+      "sha256": "678e5957b03d62867878243b2e3a9f8d235fc87663212cef71d7cd636af1f4e0"
+    },
+    {
+      "seconds": 16.25,
+      "frame": 1950,
+      "original": "evidence/reference/frames/1950-hero.jpg",
+      "name": "hero",
+      "changedPixels": 798,
+      "maxDelta": 6,
+      "mae": 0.0003997878086419753,
+      "path": "evidence/renderer/1950-hero.jpg",
+      "sha256": "543303e25d049fb4094896696cda82709347ae1b395a2ec11d61232a94513220"
+    },
+    {
+      "seconds": 19.14,
+      "frame": 2297,
+      "original": "evidence/reference/frames/2297-close.jpg",
+      "name": "close",
+      "changedPixels": 20082,
+      "maxDelta": 5,
+      "mae": 0.008419817386831275,
+      "path": "evidence/renderer/2297-close.jpg",
+      "sha256": "bc78c3d252720bab8ce090d2cb86ee6306ec70005e39d8fc8b83fba84bb25822"
+    }
+  ],
+  "display": [
+    5.06,
+    6.61,
+    11.75,
+    13.23
+  ],
+  "playback": {
+    "frames": 2492,
+    "cuts": [
+      "satin",
+      "inlay",
+      "ports",
+      "unfold",
+      "keys",
+      "desktop",
+      "spill",
+      "orbit",
+      "hero",
+      "close"
+    ],
+    "width": 480,
+    "height": 270
+  }
+}

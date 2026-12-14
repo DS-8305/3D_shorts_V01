@@ -2,9 +2,12 @@ import { build } from 'esbuild';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { verified, manifest } from './reference.mjs';
 
-const read = path => readFileSync(path, 'utf8');
+const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const shots = JSON.parse(read('evidence/reference/shots.json'));
+const { samples } = JSON.parse(read('evidence/renderer/comparison.json'));
 const data = {
+  icons: Object.fromEntries(Object.entries({ can: 'icon-can', cosmetic: 'icon-cream', macbook: 'icon-mac' })
+    .map(([id, key]) => [id, 'data:image/jpeg;base64,' + verified(samples[key], '.').toString('base64')])),
   frames: shots.frames.map(f => ({
     name: f.name, frame: f.frame, seconds: f.seconds,
     image: 'data:image/jpeg;base64,' + verified(f, '.').toString('base64'),
@@ -15,9 +18,10 @@ if (existsSync('dist/reference/' + player.path)) {
   data.player = verified(player, 'dist/reference').toString('utf8');
 }
 const bundle = await build({
-  entryPoints: ['src/review/app.js'], bundle: true, format: 'iife', target: 'es2022', write: false,
+  entryPoints: ['src/review/app.js'], bundle: true, format: 'iife', target: 'es2022', write: false, minify: true,
 });
 const output = read('src/review/index.html')
+  .replace('<head>', () => '<head>\n<!-- Three.js\n' + read('node_modules/three/LICENSE') + '\n-->')
   .replace('/*STYLES*/', () => read('src/review/style.css'))
   .replace('/*DATA*/', () => JSON.stringify(data).replaceAll('<', '\\u003c'))
   .replace('/*APP*/', () => bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'));
