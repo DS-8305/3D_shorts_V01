@@ -1,0 +1,188 @@
+[
+  {
+    "version": "0.9.0",
+    "total": 12,
+    "verified": 12,
+    "files": 12,
+    "interruptedState": [
+      "complete",
+      "running",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending",
+      "pending"
+    ],
+    "failedState": [
+      "complete",
+      "failed",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "reused": 11,
+    "repaired": 1,
+    "attempts": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "unchangedFiles": 11,
+    "firstUnchanged": true,
+    "repeatedWithoutWork": true,
+    "movedAndChecked": true,
+    "artifacts": []
+  },
+  {
+    "version": "0.9.0",
+    "total": 3,
+    "verified": 3,
+    "files": 6,
+    "interruptedState": [
+      "complete",
+      "running",
+      "pending"
+    ],
+    "failedState": [
+      "complete",
+      "failed",
+      "complete"
+    ],
+    "reused": 2,
+    "repaired": 1,
+    "attempts": [
+      1,
+      3,
+      2
+    ],
+    "unchangedFiles": 5,
+    "firstUnchanged": true,
+    "repeatedWithoutWork": true,
+    "movedAndChecked": true,
+    "artifacts": [
+      {
+        "id": "4d7a8f75c44bf1149ec863e62050762656132f24bd94494a45241ef5694b33c9",
+        "lines": [
+          1
+        ],
+        "seed": 20261214,
+        "file": "sunset.png",
+        "profile": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "6a010fa9e538c59fb870441a9d02d4c538fd587d9044109b043cf1d8a3de5f8d",
+        "bytes": 2592598
+      },
+      {
+        "id": "4d7a8f75c44bf1149ec863e62050762656132f24bd94494a45241ef5694b33c9",
+        "lines": [
+          1
+        ],
+        "seed": 20261214,
+        "file": "sunset.mp4",
+        "profile": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "5f57c15e9de8b8f7ed9c7ab2591aca9a79df2c369eb9995102ca1302d5aeb34b",
+        "bytes": 6539975
+      },
+      {
+        "id": "a7e9487151405378995310d3f1d0b0524935ae9718067a9ee9bf99a4b820af63",
+        "lines": [
+          2
+        ],
+        "seed": 20261214,
+        "file": "watch.png",
+        "profile": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "7a80935796b5029ceefab82c691076d7ed4ff226094075e65af33162dda7c309",
+        "bytes": 2591856
+      },
+      {
+        "id": "a7e9487151405378995310d3f1d0b0524935ae9718067a9ee9bf99a4b820af63",
+        "lines": [
+          2
+        ],
+        "seed": 20261214,
+        "file": "watch.mp4",
+        "profile": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "d6182d8b5af77e1ec0c21e501936dce8f28015766e408a99032f624dc01e1ea4",
+        "bytes": 6573482
+      },
+      {
+        "id": "31263cf4e06ef2654fecbc608d8a2524b6af8802566d09623cb092b17e0f0a19",
+        "lines": [
+          3
+        ],
+        "seed": 20261214,
+        "file": "blue.mp4",
+        "profile": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "f68e4187e93503d984d974785c73c3fb759130a2ae104366b40217c92abe6dcd",
+        "bytes": 6438038
+      },
+      {
+        "id": "31263cf4e06ef2654fecbc608d8a2524b6af8802566d09623cb092b17e0f0a19",
+        "lines": [
+          3
+        ],
+        "seed": 20261214,
+        "file": "blue.png",
+        "profile": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "frameCount": 150,
+          "duration": 5
+        },
+        "sha256": "3c34042c22c1effe2eab3a1b410dead492fbc1946da8aec74b7ebec749ae53ea",
+        "bytes": 2602585
+      }
+    ]
+  }
+]

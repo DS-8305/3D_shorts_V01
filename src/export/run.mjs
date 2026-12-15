@@ -38,7 +38,7 @@ export async function runExport(job,onProgress=()=>{},signal,options={}) {
     const cancelled=signal?.aborted || e.name==='AbortError';
     result={id,status:cancelled ? 'cancelled':'failed',files:[],
       error:cancelled ? '내보내기를 취소했습니다.' : e.code==='ENOSPC' ? '저장 공간이 부족합니다.' : e.message,
-      exitCode:e.exitCode,stderr:e.stderr};
+      code:e.code,exitCode:e.exitCode,stderr:e.stderr};
   } finally { await job.close(); }
   progress(result.status,result.status==='complete' ? 100 : 0);
   return result;

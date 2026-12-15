@@ -1,3 +1,5 @@
+import { bindLibrary } from './library.js';
+import { bindQueue } from './batch-panel.js';
 import { switchProduct } from './options.js';
 import { listTemplates,templateProject } from './gallery.js';
 import * as transport from './transport.js';
@@ -94,7 +96,7 @@ el('prev').onclick = () => showFrame(current - 1);
 el('next').onclick = () => showFrame(current + 1);
 el('wipe').oninput = () => el('stage').style.setProperty('--split', el('wipe').value + '%');
 document.addEventListener('keydown', event => {
-  if (el('boardDialog').open || el('exportDialog').open || event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (document.querySelector('dialog[open]') || event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.code === 'Space' && mode === 'live' && !event.target.matches('button:focus-visible')) {
     event.preventDefault();
     transport.toggle();
@@ -183,6 +185,7 @@ function update(group) {
 function refresh(group,at,returning=false) {
   update(group);
   if (mode !== 'live') return;
+  el('batch').disabled=el('presetSave').disabled=el('save').disabled;
   if (el('save').disabled) {
     if (returning) transport.render(state.current,undefined,el('seek').valueAsNumber);
     return transport.pause();
@@ -303,7 +306,7 @@ function restoreHistory(direction) {
 el('undo').onclick=()=>restoreHistory('undo');
 el('redo').onclick=()=>restoreHistory('redo');
 document.addEventListener('keydown',event=>{
-  if ((!event.ctrlKey && !event.metaKey) || el('boardDialog').open || el('exportDialog').open) return;
+  if ((!event.ctrlKey && !event.metaKey) || document.querySelector('dialog[open]')) return;
   if (event.target.matches('input[type=text],textarea,input[type=number]')) return;
   if (!['KeyZ','KeyY'].includes(event.code)) return;
   event.preventDefault();
@@ -319,5 +322,11 @@ const panel = createDirectionPanel({
 });
 
 attachStoryboard();
+const session={read:()=>state.current,pause:transport.pause,load(next) {
+  panel.forget(next.product.id);
+  loadProject(next);
+}};
+bindLibrary(session);
+bindQueue(session);
 bindExport({read:()=>state.current,pause:transport.pause,offlinePlayer,worker});
 loadProject(can);

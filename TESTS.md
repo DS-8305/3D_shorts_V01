@@ -2,6 +2,15 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S090
+
+2026-12-15 KST · 0.9.0 · [중단 전후 기록과 영상](evidence/batch/recovery.md) · [파일별 해시](evidence/batch/recovery.json)
+
+- `node --test test/plan/09-batch.test.mjs`는 S081–S090 10개를 실행한다. 원본 행, 12개 조합과 36개 파일, 충돌·공간 부족, 순차 실행, 손상과 잘못된 경로, 중복 요청, 선택 재시도, 서버 재시작, 설정 복사 및 상대 경로를 검사한다. `npm test`로 전체 91개를 확인했다.
+- `npm run check:batch`는 별도 폴더에서 모의 12건과 실제 3건의 두 번째 작업을 강제 종료하고 복구한다. 의도적으로 한 건 실패, 수동 재시도, 변경 없는 재실행, 한 파일 누락과 재생성, 폴더 이동 후 해시·검증 상태를 확인한다. 두 번째 작업의 시작 기록을 쓴 직후 종료한다. 인코더 프로세스가 실행 중일 때의 강제 전원 차단은 시험하지 않았다.
+- 같은 명령의 브라우저 검사는 설정 저장 및 적용, CSV 오류 수정, 5개 화면 너비, 이중 클릭, 일시 정지와 새로고침, 현재 항목 취소, 선택 재시도, 3건의 총 9파일과 설정 다시 열기를 검증한다. 이 흐름은 5초 24fps를 사용하고 별도 복구 실험은 5초 30fps를 사용한다. 20초 120fps 실파일은 [S070](evidence/products/watch-20s-120.mp4)에 있다.
+- `npm run check:review`는 단독 편집기와 V2, `npm run check:delivery`는 단일 내보내기의 가로·세로 영상과 소리, `npm run check:editor`는 카메라·오디오·새 세션 편집을 검사한다. 사람 판정은 기록하지 않았다.
+
 ## S080
 
 [상품별 영상·설정·40개 화면과 제한 사항](evidence/products/ten.md) · [전체 측정 기록](evidence/products/ten/report.json) · [편집기](evidence/products/ten/editor.jpg)

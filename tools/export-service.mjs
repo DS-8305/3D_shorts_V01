@@ -1,3 +1,4 @@
+import { serveBatch } from './batch-service.mjs';
 import { randomUUID } from 'node:crypto';
 import { lstat,mkdir,readFile,realpath } from 'node:fs/promises';
 import { join,resolve } from 'node:path';
@@ -18,7 +19,9 @@ export function createExportSession({root='exports',tools}={}) {
     async close() {
       session.closed=true;
       session.current?.cancel();
-      await session.current?.done;
+      await session.changing?.catch(()=>{});
+      if (session.batch?.busy) session.batch.cancel();
+      await Promise.all([session.current?.done,session.batch?.done]);
     },
   };
   return session;
@@ -67,6 +70,7 @@ function validate(input,requested) {
 
 export function submitExport(session,input,requested={},measure=false) {
   if (session.closed) throw new Error('종료된 편집기입니다.');
+  if (session.batch?.busy || session.changing) throw Error('일괄 제작이 멈춘 뒤 내보내세요.');
   if (session.current?.busy) return session.current;
   const {project,formats,folder,poster,name}=validate(input,requested);
   const controller=new AbortController();
@@ -123,6 +127,9 @@ export async function serveExport(session,req,res) {
   }
   try {
     const body=await payload(req);
+    if (req.url.startsWith('/api/batch/')) {
+      return await serveBatch(session,req.url.slice('/api/batch/'.length),body,res,json,availableFormats);
+    }
     if (req.url==='/api/info') return json(200,{root:session.root,missing:availableFormats(await session.tools())});
     if (req.url==='/api/export' || req.url==='/api/measure') {
       const handle=submitExport(session,body.project,body.requested,req.url==='/api/measure');

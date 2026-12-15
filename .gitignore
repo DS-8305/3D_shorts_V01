@@ -32,6 +32,9 @@ exports/
 !evidence/products/ten/sneaker.mp4
 !evidence/products/ten/car.mp4
 !evidence/products/ten/car-wide.mp4
+!evidence/batch/sunset.mp4
+!evidence/batch/watch.mp4
+!evidence/batch/blue.mp4
 *.f32
 .env*
 *.log

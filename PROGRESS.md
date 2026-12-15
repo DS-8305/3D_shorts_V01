@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.8.0 · S080까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `a9700d7` |
-| 완료 | **77/100** · S001–003, S005–009, S011–019, S021–080 · S040·S050·S060·S070·S080은 자동 시나리오와 실파일 검사 기준 |
+| 기록 기준 | 2026-12-15 KST · 0.9.0 · S090까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `8ac6e9f` |
+| 완료 | **87/100** · S001–003, S005–009, S011–019, S021–090 · S040·S050·S060·S070·S080·S090은 자동 시나리오와 실파일 검사 기준 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 81/81 통과 · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
+| 실제 검사 | 91/91 통과 · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
-| 이후 구간 | [S081–S090](docs/superpowers/plans/09-batch.md#s081) 미착수. 요청 범위는 S080까지다. |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
+| 이후 구간 | [S091–S100](docs/superpowers/plans/10-release.md#s091) 화질·호환성 검수와 사용 안내는 미착수다. |
 | 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -132,16 +132,16 @@
 
 ### 09 · 여러 버전 일괄 생성
 
-- [ ] [S081](docs/superpowers/plans/09-batch.md#s081) 일괄 제작 목록 입력
-- [ ] [S082](docs/superpowers/plans/09-batch.md#s082) 버전 조합과 중복 제거
-- [ ] [S083](docs/superpowers/plans/09-batch.md#s083) 시작 전 수량·용량·파일명 확인
-- [ ] [S084](docs/superpowers/plans/09-batch.md#s084) 한 번에 한 작업씩 처리
-- [ ] [S085](docs/superpowers/plans/09-batch.md#s085) 진행 기록 저장과 재시작 복구
-- [ ] [S086](docs/superpowers/plans/09-batch.md#s086) 일시 정지·취소·선택 재시도
-- [ ] [S087](docs/superpowers/plans/09-batch.md#s087) 편집기에 대기열 화면 연결
-- [ ] [S088](docs/superpowers/plans/09-batch.md#s088) 브랜드와 제작 설정 재사용
-- [ ] [S089](docs/superpowers/plans/09-batch.md#s089) 결과 목록과 재현 기록
-- [ ] [S090](docs/superpowers/plans/09-batch.md#s090) 일괄 제작 중단 복구 실전 검수
+- [x] [S081](docs/superpowers/plans/09-batch.md#s081) 일괄 제작 목록 입력
+- [x] [S082](docs/superpowers/plans/09-batch.md#s082) 버전 조합과 중복 제거
+- [x] [S083](docs/superpowers/plans/09-batch.md#s083) 시작 전 수량·용량·파일명 확인
+- [x] [S084](docs/superpowers/plans/09-batch.md#s084) 한 번에 한 작업씩 처리
+- [x] [S085](docs/superpowers/plans/09-batch.md#s085) 진행 기록 저장과 재시작 복구
+- [x] [S086](docs/superpowers/plans/09-batch.md#s086) 일시 정지·취소·선택 재시도
+- [x] [S087](docs/superpowers/plans/09-batch.md#s087) 편집기에 대기열 화면 연결
+- [x] [S088](docs/superpowers/plans/09-batch.md#s088) 브랜드와 제작 설정 재사용
+- [x] [S089](docs/superpowers/plans/09-batch.md#s089) 결과 목록과 재현 기록
+- [x] [S090](docs/superpowers/plans/09-batch.md#s090) 일괄 제작 중단 복구 실전 검수
 
 ### 10 · 화질·호환성 검수와 사용 안내
 
@@ -157,6 +157,15 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 09 · S081–S090
+
+- `8ac6e9f`에서 이어서 작업했다. [배포용 편집기](preview/3D_shorts_V01.html) 0.9.0의 SHA-256은 `165eff154e45e868204a32e38073902afcdd1d52ef1529eed20dc8748ebec423`이다.
+- [입력 예시](fixtures/batch/sample.json)로 행별 3건과 두 상품 × 세 색 × 두 화면비의 조합 12건을 구분했다. 세 형식의 예상 파일은 36개다. 한글 CSV의 원본 4행 오류, 파일명 충돌, 예상 용량과 도구 확인을 포함한다.
+- [복구 실험](evidence/batch/recovery.md)에서 실제 3건과 모의 12건의 두 번째 작업을 강제 종료했다. 한 번 실패한 작업만 재시도하고 누락한 포스터만 복구했다. 나머지 다섯 파일의 SHA-256과 수정 시각은 동일했다. 재실행만으로 추가된 작업은 없었다.
+- S081–S090의 10개와 전체 91개 검사가 통과했다. 편집기에서 다섯 화면 너비와 이중 시작, 일시 정지·새로고침·취소·선택 재시도, 3건 9파일, 다른 상품에 브랜드 적용 및 제작 설정 다시 열기를 확인했다. V2 기준 2,492프레임과 기존 10종 편집도 재검사했다.
+- Git에 추가한 소스만 임시 폴더에 설치해 전체 테스트, 프로젝트·V2·렌더러 검사, 두 상품 HTML과 PNG 출력, 편집과 일괄 제작 검사를 통과했다. 단독 편집기 재빌드의 SHA-256도 일치했다. 별도 단일 광고 내보내기 검사에서는 가로·세로 모두 효과음 시점 오차가 0프레임이었다.
+- 일괄 제작은 로컬 편집기의 일반 광고에서 사용한다. 시간·용량은 추정치다. 실제 정전과 모든 규격의 장시간 인코딩은 시험하지 않았다. S004·S010·S020의 사람 판정은 계속 보류한다. S091 이후는 미착수다.
 
 ### 2026-12-15 KST · 회차 08 · S071–S080
 
@@ -257,3 +266,4 @@
 | 2026-12-15 | S051–S060 | 상품 전환을 일반 편집 이력에 포함하고 전용 옵션과 카메라 키를 분리 | 상품별 모델과 문구 재사용 요구를 함께 반영 | 5종 전환·실행 취소·JSON·영상·V2 회귀 |
 | 2026-12-15 | S061–S070 | 공통 밴드 곡선과 프레임 기반 시각을 도입하고 20초 120fps FHD 예제 추가 | 상품 8종 지원 및 사용자가 문의한 출력 규격 확인 | 8종 순환·관절·시계·영상 7편·V2 회귀 |
 | 2026-12-15 | S071–S080 | 복수의 바닥 접점과 선택 시 설정을 여는 상품 목록을 도입하고 차량은 1:12로 렌더링 | 신발 두 짝의 그림자와 공통 카메라 범위에 맞춘 차량 촬영 | 10종·4비율·수동 카메라·MP4 11편·V2 회귀 |
+| 2026-12-15 | S081–S090 | 상품별 문구와 시드를 유지하고 색과 화면비를 조합하며 형식별로 복구 | 여러 상품의 광고 제작과 완료 파일 보존을 함께 지원 | 표·중복·중단·재시도·설정 재사용·실파일 검증 |

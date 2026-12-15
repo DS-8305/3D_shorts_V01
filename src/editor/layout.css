@@ -431,3 +431,105 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 }
 @media (max-width:390px) { #undo, #redo, #open, #save { padding:4px; } }
 @media (max-width:360px) { header {flex-wrap:wrap; padding-block:5px;} .logo svg { display:none; } .actions { gap:1px; } }
+
+/* Batch creation and reusable settings */
+#batch { border-color:#484d54; }
+#library { margin-top:12px; font-size:12px; color:#d5d9de; }
+#library select { width:auto; flex:1; min-width:85px; }
+#library summary,#batchDialog summary { cursor:pointer; }
+#library .batchBar { margin-top:9px; gap:4px; }
+#library .note { margin-top:5px; }
+#batchDialog,#resultDialog {
+  width:min(1010px,95vw); max-height:92dvh; padding:0; color:#f4f5f6;
+  background:#191b1f; border:1px solid #404449; border-radius:16px; box-shadow:0 15px 80px #0008;
+}
+#batchDialog::backdrop,#resultDialog::backdrop { background:#07090cd9; }
+#batchDialog .boardHead,#resultDialog .boardHead { padding:14px 24px; border-bottom:1px solid var(--border); z-index:2; }
+#batchDialog .boardHead h2 { margin-right:14px; }
+#batchDialog .boardHead .tab { font-size:14px; }
+#closeBatch,#closeResult { margin-left:auto; }
+#batchContent { padding:22px 24px; }
+.batchBar,#batchTypes { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.batchBar button:not(.primary) { padding:7px 10px; font-size:13px; background:#26292e; border-color:#3b3e46; }
+.batchBar button:not(.primary):hover:enabled { background:#353a41; }
+.batchBar button:disabled { opacity:.55; }
+#batchContent .note { margin:8px 0; }
+#batchDialog label { font-size:12px; color:#bec3cb; }
+#batchDialog input:not([type=checkbox]),#batchDialog textarea,#batchDialog select,#library select {
+  font-size:13px; border:1px solid #3a3f46; border-radius:6px; height:36px; padding:6px 8px; margin-top:4px;
+  display:block; background:#141619; color:#f3f5f7; width:100%; min-width:0;
+}
+#batchDialog textarea::placeholder,#batchDialog input::placeholder { color:#979ca6; }
+#batchDialog .batchBar label { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+#batchDialog .batchBar select,#library select { margin:0; width:auto; max-width:100%; }
+#batchDialog input[type=checkbox] { accent-color:var(--green); width:15px; height:15px; margin:0 5px 0 0; vertical-align:middle; }
+#batchTypes { margin-right:auto; margin-left:14px; }
+#batchRows,#batchJobs { max-height:39dvh; overflow:auto; margin:14px 0; }
+.batchRow,.batchJob {
+  display:grid; align-items:center; border:1px solid var(--border); border-radius:10px;
+  padding:11px 13px; background:#212429; gap:10px; margin-bottom:6px;
+}
+.batchRow { grid-template-columns:22px 1fr 120px 1.2fr 1.8fr 76px 32px; }
+.batchRow b { color:var(--green); font-size:13px; text-align:center; }
+.batchRow button { font-size:20px; padding:2px 6px; color:#b7bdc4; }
+.batchRow.invalid { border-color:#d88370; }
+.cell-color { position:relative; }
+#batchDialog .cell-color input[type=text] { padding-left:33px; }
+#batchDialog .cell-color input[type=color] { position:absolute; width:24px; height:28px; padding:0; border:0; left:5px; bottom:4px; cursor:pointer; }
+.cell-seed { grid-column:2/4; }
+.cell-name { grid-column:4/6; }
+#batchRows:not(.more) :is(.cell-seed,.cell-name) { display:none; }
+#checkBatch,#startBatch,#reportBatch { margin-left:auto; }
+.batchEnd { margin-top:18px; border-top:1px solid var(--border); padding-top:14px; justify-content:flex-end; }
+#batchPreview { margin-top:18px; }
+#batchPreview details { font-size:13px; color:#d4d8df; overflow-wrap:anywhere; max-height:21dvh; overflow:auto; }
+#batchPreview details p { margin-top:7px; }
+.batchMetrics { display:grid; grid-template-columns:repeat(4,1fr); background:#22292a; border-radius:10px; margin-bottom:12px; }
+.batchMetrics div { font-size:12px; padding:12px 16px; color:#bdc5c8; }
+.batchMetrics strong { font-size:20px; display:block; margin-top:5px; color:#f3f4f6; }
+.batchMetrics div:first-child strong,#batchState,#resultSave { color:var(--green); }
+.batchWarning,#batchError:not(:empty) { color:#ffae99; margin:8px 0 0; font-size:13px; overflow-wrap:anywhere; }
+#batchLive { margin-top:22px; }
+#batchProgress { width:100%; height:10px; accent-color:var(--green); margin-top:12px; }
+#batchTotals { color:#bac1c8; font-size:13px; margin-left:auto; }
+.batchJob { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; overflow-wrap:anywhere; }
+.batchJob small { display:block; color:var(--muted); margin-top:4px; }
+.batchJob .batchWarning { color:#ffae99; grid-column:1/-1; }
+#batchDialog .batchJob[data-status=complete] label { color:var(--green); }
+#resultDialog { width:min(820px,94vw); }
+#resultTitle,#batchPath { overflow-wrap:anywhere; }
+#resultSave { white-space:nowrap; }
+#resultView :is(video,img) { display:block; width:100%; max-height:70dvh; object-fit:contain; }
+@media (max-width:1080px) { .project { display:none; } }
+@media (max-width:820px) {
+  #batch span { display:none; }
+  .batchRow { grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 72px 28px; }
+  .batchRow button { grid-area:1/5; }
+  .cell-aspect { grid-area:1/4; }
+  .cell-productName,.cell-seed { grid-column:2/3; }
+  .cell-tagline,.cell-name { grid-column:3/5; }
+}
+@media (max-width:620px) {
+  #batchDialog .boardHead,#resultDialog .boardHead { padding:10px 12px; gap:10px; }
+  #batchDialog .boardHead h2 { font-size:15px; margin-right:0; }
+  #batchDialog .boardHead .tab,#closeBatch { padding:5px 1px; font-size:12px; }
+  #batchContent { padding:12px; }
+  #batchTypes { margin:0; }
+  .batchRow { padding:9px; gap:7px; grid-template-columns:16px minmax(0,1fr) minmax(0,1fr) 24px; }
+  .batchRow button { grid-area:1/4; }
+  .cell-aspect { grid-area:2/3; }
+  .cell-tagline,.cell-name { grid-column:2/4; }
+  .batchMetrics { grid-template-columns:1fr 1fr; }
+  .batchJob { grid-template-columns:minmax(0,1fr) auto; }
+  #batchJobs .batchBar { gap:6px; }
+  .batchJob .batchBar { grid-column:1/-1; }
+  #batchTotals { margin-left:0; }
+  #batchDialog .batchBar label { flex-wrap:wrap; }
+}
+@media (max-width:454px) {
+  .actions { gap:1px; }
+  .actions button { padding-inline:5px; }
+  #export span { display:none; }
+  #export svg { display:block; }
+}
+@media (max-width:380px) { .logo svg { display:none; } .actions button { padding-inline:3px; } }

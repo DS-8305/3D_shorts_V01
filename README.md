@@ -4,6 +4,21 @@
 
 ![유자 스파클링 세로 광고와 열 가지 상품 선택 화면](evidence/review.jpg)
 
+## 여러 상품의 광고를 한 번에 만들기
+
+1. [Start-3D-Shorts.cmd](Start-3D-Shorts.cmd)를 실행하고 표시된 주소를 Chrome이나 Edge에서 엽니다. 일반 광고의 길이·FPS·해상도와 브랜드를 정한 뒤 상단의 **일괄 제작**을 누릅니다. 따로 내려받은 편집기 HTML에서는 일괄 제작을 실행할 수 없습니다.
+2. **행 추가**로 상품·색상·문구·화면비를 입력하거나 **CSV · JSON 열기**에서 [예시 JSON](fixtures/batch/sample.json)을 선택합니다. 빈칸은 편집기의 값을 사용합니다. 다른 상품을 지정하면 해당 상품의 치수와 제품 색상을 기본으로 사용하고 카메라 키는 초기화합니다.
+3. **행별 지정**은 예시의 세 행을 각각 만듭니다. **모든 색상 × 화면비**는 상품명·문구·시드를 상품별로 유지하면서 두 상품에 세 색상과 두 화면비를 적용합니다. **수량 확인**을 누르면 중복을 제거한 광고 12건과 세 형식의 파일 36개, 파일명과 예상 시간·공간이 보입니다. 시간은 FHD 측정값으로 추정합니다.
+4. 형식을 고르고 수량을 다시 확인한 뒤 **일괄 제작 시작**을 누릅니다. 한 번에 한 광고를 만듭니다. **현재 작업 후 멈춤**, **현재 취소**, **전체 취소**를 구분해 사용하세요. 실패하거나 취소한 작업은 체크한 다음 **선택 재시도**를 누릅니다.
+5. 재시작했을 때는 **일괄 제작 → 진행 및 결과 → 저장 기록 → 기록 불러오기**에서 해당 목록을 선택하고 **남은 작업 재개**를 누릅니다. 확인된 파일은 보존하고 누락되거나 손상된 형식만 다시 출력합니다. 같은 목록을 다시 제출해도 검증한 결과는 유지됩니다.
+6. **진행 및 결과**에서 MP4와 PNG를 열거나 HTML을 내려받습니다. **편집**은 해당 광고의 제작 설정을 불러옵니다. 기본 저장 위치인 `exports/batch-…/`의 `index.html`과 `results.json`은 결과 폴더 전체를 함께 옮기면 다른 PC에서도 쓸 수 있습니다.
+
+**입력 표**는 UTF-8 CSV 또는 객체 배열 JSON입니다. CSV 첫 행에 `product,color,productName,tagline,aspect,seed,name` 또는 `제품,색상,제품명,문구,비율,시드,파일명`을 사용하세요. 필요한 열만 넣어도 됩니다. 제품은 [10가지 ID](fixtures/catalog/index.json), 색상은 `#RRGGBB`, 비율은 `9:16`, `16:9`, `1:1`, `4:5` 중에서 고릅니다. 시드는 0부터 4294967295까지의 정수입니다. 파일명에는 폴더와 확장자를 생략하세요. 모든 조합 모드에서는 파일명 뒤에 비율과 식별자가 붙습니다. [한글 CSV 예시](fixtures/batch/korean.csv)에는 오류 표시를 확인하도록 4행에 잘못된 상품 ID를 넣었습니다.
+
+**내 설정 · 브랜드 재사용**에서 브랜드 색상과 문구만 저장하거나 연출까지 넣어 JSON으로 저장할 수 있습니다. 다른 상품에 적용할 때는 해당 상품의 형상과 색상을 유지합니다. 제품별 카메라 키는 같은 상품에만 적용됩니다.
+
+[일괄 제작 화면과 복구 검증](evidence/batch/recovery.md) · [세로 캔 광고](evidence/batch/sunset.mp4) · [가로 시계 광고](evidence/batch/watch.mp4)
+
 ## 같은 브랜드로 만든 상품 10종
 
 [상품별 영상과 편집용 설정](evidence/products/ten.md) · [화면비 4종 비교 ①](evidence/products/ten/ratios-1.jpg) · [화면비 4종 비교 ②](evidence/products/ten/ratios-2.jpg) · [자동 구도와 카메라 편집 결과](evidence/products/ten/edits.jpg)
@@ -129,7 +144,7 @@ npm run export -- fixtures/projects/mac-vertical.json "exports/세로" --formats
 | [노트북 일반 광고](fixtures/projects/mac-default.json) | 화면 펼치기와 부팅 | 1920 × 1080 | 60 | 15초 | 900 |
 | [노트북 V2 기준](fixtures/projects/mac-reference.json) | 원래 10컷과 고정 타이틀 | 1920 × 1080 | 120 | 약 20.767초 | 2,492 |
 
-**0.8.0**에서는 열 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
+**0.9.0**에서는 열 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
 
 ## 기준 영상과 비교하기
 
@@ -155,7 +170,7 @@ npm run check:review
 
 - `npm start`로 편집기를 빌드한 뒤 터미널에 표시되는 로컬 주소를 여세요. 서버는 이 PC의 127.0.0.1에서 단일 HTML만 제공합니다. Ctrl+C로 종료합니다.
 - `npm run preflight`는 패키지 버전, 브라우저, WebGL 2, FFmpeg, FFprobe, libx264, AAC를 점검합니다. Edge만 쓰려면 `$env:BROWSER = 'msedge'`를 지정합니다. FFmpeg와 FFprobe가 PATH에 없으면 각각 `FFMPEG_PATH`와 `FFPROBE_PATH`로 실행 파일 위치를 지정할 수 있습니다. 이 두 도구 없이도 HTML 검수는 가능합니다.
-- `npm test`는 S001–S080의 테스트 81개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다. 열 상품에 이 규격을 적용해 총 1,600개 조합의 컷별 시작·중간·끝을 점검합니다.
+- `npm test`는 S001–S090의 테스트 91개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다. 열 상품에 이 규격을 적용해 총 1,600개 조합의 컷별 시작·중간·끝을 점검합니다.
 - `npm run check:project`는 노트북 일반 광고와 V2의 규격을 비교합니다. 다른 상품은 `npm run check:project -- fixtures/projects/can.json`처럼 개별 검사할 수 있습니다.
 - `npm run check:reference`는 [기준 소스](reference/manifest.json)의 해시를 확인한 뒤 임시 폴더에서 오프라인 설치와 빌드, V2 단위 검사 11개와 브라우저 검사 2종을 수행합니다. 성공하면 단독·비교용 HTML을 `dist/reference/`에 만들고 [검사 기록](evidence/reference/tests.json)을 갱신합니다.
 - `npm run check:renderer`는 WebGL 2에서 세 상품을 실제로 그리고 기준 11장, 전체 시간표, 컷 전환과 자원 해제를 검사합니다. `evidence/renderer/`의 이미지와 결과를 갱신합니다. 원본 기준 이미지를 다시 정할 때만 이 명령 전에 `npm run reference:frames`를 실행하세요.
@@ -164,6 +179,7 @@ npm run check:review
 - FFmpeg와 FFprobe는 PATH 또는 환경 변수로 지정합니다. 이 PC에서만 쓸 FFmpeg 절대 경로를 프로젝트의 `.work/ffmpeg-path.txt`에 한 줄로 적을 수도 있습니다. FFprobe는 같은 폴더에서 찾습니다. 이 파일과 개인 출력 폴더는 Git에서 제외됩니다.
 - `npm run check:export`는 캔과 크림의 실제 영상, 독립 HTML, 수동 포스터와 역탐색을 검사합니다. `npm run benchmark`는 노트북의 FHD 60과 4K 120 설정에서 장면별 12장씩 캡처하고 인코딩합니다.
 - `npm run check:delivery`는 로컬 편집기에서 중단·재시도·세로와 가로 광고 저장·새 폴더 재생을 검사합니다. 세 명령의 새 결과는 `dist/내보내기 검사`의 고유 폴더에 남습니다.
+- `npm run check:batch`는 [중단 복구와 브라우저 조작](evidence/batch/recovery.md)을 다시 검사합니다. 모의 12건과 실제 3건을 복구하고 별도 편집기에서 광고 3건을 제작합니다.
 - `npm run check:catalog -- --checked-in`은 상품 10종의 MP4 11편을 검사하고 네 가지 화면비로 구도를 비교합니다. `npm run check:catalog -- --stills`는 대표 이미지와 접사를, `npm run check:catalog`는 새 영상까지 `dist/catalog/`에 만듭니다.
 - `npm run check:wearables -- --checked-in`은 저장소에 있는 시계와 이어버드 MP4 7편의 프레임 시각과 장면, 효과음을 확인합니다. `npm run check:wearables`는 7편을 새로 출력하고 검사합니다. 결과는 `dist/wearables/`에 저장됩니다.
 - `npm run check:products`는 MP4 다섯 편과 대표 이미지 20장, 접사와 재질 비교를 `dist/products/`에 만듭니다. 사진만 다시 그리려면 `npm run check:products -- --stills`를 사용하세요. `npm run check:videos`는 저장소에 보관한 영상 다섯 편에서 총 25장면을 해독해 새 렌더와 비교합니다.
