@@ -6,14 +6,16 @@ import { attachStoryboard } from './storyboard.js';
 import { createDirectionPanel } from './direction.js';
 import standard from '../../fixtures/projects/mac-default.json';
 import reference from '../../fixtures/projects/mac-reference.json';
-import { decodeProject, encodeProject } from '../project/codec.js';
-import { parseProject } from '../project/schema.js';
+import { createEditorState } from './state.js';
+import { bindFiles } from './project-io.js';
+import { bindForm } from './form.js';
+import { bindAudio } from './audio-panel.js';
 import { aspects, sizes, rates, durations, resolveProfile } from '../project/profile.js';
 import { layoutBrand } from '../brand/layout.js';
 import { paintBrand, canvasMetrics } from '../brand/paint.js';
 
 const el = id => document.getElementById(id);
-const { frames, player, icons } = JSON.parse(el('data').textContent);
+const { frames, player, icons, worker } = JSON.parse(el('data').textContent);
 const captions = {
   satin: '알루미늄 표면', inlay: '상판 로고', ports: '포트 접사',
   unfold: '화면 열림', keys: '키보드 각인', desktop: '앱 실행', spill: '화면 반사광',
@@ -24,15 +26,22 @@ const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
 const canvas = el('preview');
 const ctx = canvas.getContext('2d');
 let project = structuredClone(can);
-const drafts = { macbook: standard, v2: reference, can, cosmetic };
+transport.initAudio(worker);
+const defaults = { macbook: standard, v2: reference, can, cosmetic };
+const states = Object.fromEntries(Object.entries(defaults).map(([k,p])=>[k,createEditorState(p)]));
+const keyOf = p=>p.direction.duration==='v2' ? 'v2' : p.product.id;
+let state=states.can;
 let current = frames.findIndex(f => f.name === 'hero');
 let mode = 'live';
 
-function selectView(view) {
+function selectView(view,at) {
+  const returning = mode !== 'live' && view === 'live';
   mode = view;
   const comparison = view === 'shot';
   for (const tab of ['shot','title','live']) pressed(el(tab + 'Tab'), tab === view);
   el('stage').dataset.mode = view;
+  el('viewOptions').hidden = view !== 'live';
+  el('safe').hidden = project.direction.duration==='v2';
   el('transport').hidden = view !== 'live';
   el('timeline').hidden = view !== 'live' || project.direction.duration==='v2';
   el('openBoard').hidden = el('timeline').hidden;
@@ -41,12 +50,13 @@ function selectView(view) {
   for (const id of ['frame','split','compareBar','strip']) el(id).hidden = !comparison;
   el('play').hidden = !comparison || !player;
   el('viewerNote').textContent = {
-    live: '스페이스바로 재생하고 방향키로 한 프레임씩 이동하세요. 미리보기는 무음입니다.',
+    live: '스페이스바로 재생하거나 멈추세요. 방향키로 한 프레임씩 이동할 수 있습니다.',
     title: '선택한 화면비에 맞춰 문구와 색상을 확인하세요.',
     shot: '경계선을 움직여 노트북 V2 원본과 새 렌더러의 동일 시점을 비교하세요.',
   }[view];
   if (view === 'title') transport.close();
-  if (view === 'live') refresh();
+  if (view === 'live') refresh(undefined,at,returning);
+  if (view === 'title') update();
 }
 
 function showFrame(index) {
@@ -92,10 +102,7 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     const delta = event.key === 'ArrowLeft' ? -1 : 1;
     if (mode === 'shot') showFrame(current + delta);
-    if (mode === 'live') {
-      const seek = el('seek');
-      transport.jump(Math.max(0, Math.min(Number(seek.max), seek.valueAsNumber + delta)));
-    }
+    if (mode === 'live') transport.step(delta);
   }
 });
 el('expand').hidden = !document.fullscreenEnabled;
@@ -106,13 +113,27 @@ if (player) {
 }
 
 function displayIssues(issues) {
+  form.validate(issues);
+  el('recover').hidden = !issues.length;
   el('errors').hidden = !issues.length;
   el('hint').hidden = Boolean(issues.length);
   el('errors').textContent = issues.map(i => i.path + ' · ' + i.reason + ' ' + i.hint).join('\n');
 }
 
 
-function update() {
+function historyButtons() {
+  el('undo').disabled=!state.canUndo;
+  el('redo').disabled=!state.canRedo;
+}
+
+function update(group) {
+  const issues=state.apply(project,group);
+  historyButtons();
+  el('save').disabled=Boolean(issues.length);
+  if (issues.length) {
+    displayIssues(issues);
+    return;
+  }
   const { output, direction, brand } = project;
   const v2 = direction.duration === 'v2';
   pressed(el('standard'), !v2);
@@ -121,6 +142,8 @@ function update() {
   el('mode').hidden = id !== 'macbook';
   el('profile').disabled = v2;
   panel.sync(project);
+  showAudio(project.audio);
+  el('dimensions').hidden=v2;
   el('finish').disabled = v2;
   el('finish').value = project.product.options.color;
   el('stage').dataset.product = id;
@@ -134,15 +157,12 @@ function update() {
   el('duration').value = direction.duration;
   el('hex').textContent = brand.color.toUpperCase();
   const p = resolveProfile(output, direction.duration);
-  el('spec').textContent = p.width + ' × ' + p.height + '  ·  ' + number(p.frameCount) + ' 프레임';
+  el('spec').textContent = '출력  ' + p.width + ' × ' + p.height + '  ·  ' + number(p.frameCount) + ' 프레임';
   const scale = 1080 / Math.min(p.width, p.height);
   canvas.width = Math.round(p.width * scale);
   canvas.height = Math.round(p.height * scale);
   ctx.fillStyle = '#0b0d11';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const checked = parseProject(project);
-  el('save').disabled = Array.isArray(checked);
-  if (Array.isArray(checked)) return displayIssues(checked);
   const box = {
     x: canvas.width * 0.08, y: canvas.height * 0.15,
     width: canvas.width * 0.84, height: canvas.height * 0.7,
@@ -153,27 +173,28 @@ function update() {
 }
 
 
-function refresh(delayed = false) {
-  update();
+function refresh(group,at,returning=false) {
+  update(group);
   if (mode !== 'live') return;
   if (el('save').disabled) {
-    transport.close();
-    return;
+    if (returning) transport.render(state.current,undefined,el('seek').valueAsNumber);
+    return transport.pause();
   }
-  const showWarnings = issues => {
+  const showWarnings=issues=>{
+    if (el('save').disabled) return;
     const warnings=issues.filter(i=>i.path.startsWith('brand.'));
     if (warnings.length) displayIssues(warnings);
   };
-  if (delayed) return transport.schedule(structuredClone(project), showWarnings);
-  showWarnings(transport.render(project));
+  if (group) return transport.schedule(()=>state.current,showWarnings);
+  showWarnings(transport.render(project,undefined,at));
 }
 
-function loadProject(next) {
-  const key = project.direction.duration === 'v2' ? 'v2' : project.product.id;
-  drafts[key] = project;
-  project = structuredClone(next);
-  for (const [field, value] of Object.entries(project.brand)) el(field).value = value;
-  selectView('live');
+function loadProject(next,at) {
+  state=states[keyOf(next)];
+  state.finish();
+  project=structuredClone(next);
+  form.fill();
+  selectView('live',at);
 }
 
 for (const [id, item] of Object.entries(catalog)) {
@@ -185,17 +206,12 @@ for (const [id, item] of Object.entries(catalog)) {
   button.append(image, item.name);
   button.onclick = () => {
     if (id === project.product.id && project.direction.duration !== 'v2') selectView('live');
-    else loadProject(drafts[id]);
+    else loadProject(states[id].current);
   };
   el('products').append(button);
 }
-el('v2').onclick = () => { if (project.direction.duration !== 'v2') loadProject(drafts.v2); };
-el('standard').onclick = () => { if (project.direction.duration === 'v2') loadProject(drafts.macbook); };
-el('finish').oninput = () => {
-  project.product.options.color = el('finish').value;
-  if (mode === 'live') refresh(true);
-  else selectView('live');
-};
+el('v2').onclick = () => { if (project.direction.duration !== 'v2') loadProject(states.v2.current); };
+el('standard').onclick = () => { if (project.direction.duration === 'v2') loadProject(states.macbook.current); };
 for (const aspect of aspects) {
   const button = document.createElement('button');
   const glyph = document.createElement('span');
@@ -220,45 +236,53 @@ el('duration').add(v2duration);
 el('duration').onchange = () => { project.direction.duration = Number(el('duration').value); selectView('live'); };
 el('size').onchange = () => { project.output.size = el('size').value; selectView('live'); };
 el('fps').onchange = () => { project.output.fps = Number(el('fps').value); selectView('live'); };
-for (const key of Object.keys(standard.brand)) {
-  const input = el(key);
-  input.oninput = () => {
-    project.brand[key] = input.value;
-    if (mode === 'shot') selectView('title');
-    refresh(true);
-  };
+const finish=()=>state.finish();
+const form=bindForm(()=>project,group=>{
+  if (mode==='shot' || !group) return selectView('live');
+  refresh(group);
+},finish);
+const showAudio=bindAudio(()=>project.audio,(next,group)=>{
+  const changed=next.track!==project.audio.track;
+  project.audio=next;
+  showAudio(next);
+  if (state.apply(project,group).length) return;
+  historyButtons();
+  transport.updateAudio(next,changed);
+},finish);
+
+bindFiles({
+  read:()=>state.current,
+  load(next) {
+    panel.forget(next.product.id);
+    loadProject(next);
+  },
+  errors:displayIssues,
+});
+el('recover').onclick=()=>loadProject(state.current,el('seek').valueAsNumber);
+el('new').onclick=()=>{
+  panel.forget(project.product.id);
+  loadProject(defaults[keyOf(project)]);
+};
+function restoreHistory(direction) {
+  if (el(direction).disabled) return;
+  state[direction]();
+  loadProject(state.current,el('seek').valueAsNumber);
 }
-
-el('open').onclick = () => el('file').click();
-el('file').onchange = async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  event.target.value = '';
-  try {
-    const parsed = decodeProject(await file.text());
-    if (Array.isArray(parsed)) return displayIssues(parsed);
-    panel.forget(parsed.product.id);
-    loadProject(parsed);
-  } catch {
-    displayIssues([{ path: 'JSON', reason: '파일을 읽을 수 없습니다.', hint: '다른 파일을 선택하세요.' }]);
-  }
-};
-el('save').onclick = () => {
-  const data = new Blob([encodeProject(project)], { type: 'application/json' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(data);
-  link.download = project.direction.duration === 'v2' ? 'mac-reference.json' : project.product.id + '-project.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 15000);
-};
-
+el('undo').onclick=()=>restoreHistory('undo');
+el('redo').onclick=()=>restoreHistory('redo');
+document.addEventListener('keydown',event=>{
+  if ((!event.ctrlKey && !event.metaKey) || el('boardDialog').open) return;
+  if (event.target.matches('input[type=text],textarea,input[type=number]')) return;
+  if (!['KeyZ','KeyY'].includes(event.code)) return;
+  event.preventDefault();
+  restoreHistory(event.shiftKey || event.code==='KeyY' ? 'redo' : 'undo');
+});
 
 const panel = createDirectionPanel({
   read:()=>project,
   change(next,frame) {
     project=next;
-    selectView('live');
-    if (frame!==undefined && !el('save').disabled) transport.jump(frame);
+    selectView('live',frame);
   },
 });
 

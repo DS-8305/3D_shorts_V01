@@ -2,6 +2,17 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S040
+
+[초보자 편집 시나리오](evidence/editor/walkthrough.md) · [실행 기록](evidence/editor/results.json) · [저장한 프로젝트](fixtures/projects/editor-example.json) · [마우스 편집](evidence/editor/camera.jpg)
+
+2026-12-15에 Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630에서 S001–S040 테스트 41개를 실행했다. 41개 통과, 실패와 생략 0개다.
+
+- `node --test test/plan/04-editor.test.mjs`의 10개 검사에서 음악의 길이와 결정성, 무음, 효과음 위치, 음량 상한, 재생과 탐색 시계, 로컬 서버, 카메라와 이력, 보관한 편집 결과를 확인했다. 60fps 기준 90번 프레임의 소리는 48kHz의 72,000번 표본에서 시작했다.
+- `npm run check:editor`는 실제 브라우저에서 세 상품을 사용하고 로컬 서버 외의 요청을 차단한다. 소리 출력 직전의 신호, 세 번의 탐색, 음소거와 트랙 교체, 드래그, 키 삭제와 복구, JSON 저장을 검사했다. 새 세션에서 색·문구·키·음향을 포함한 파일과 0·150·299번 프레임의 화면이 모두 일치했다. 탭 숨김과 WebGL 부재는 모의 조건이다.
+- `npm run check:review`는 외부 접속을 차단한 파일 실행, V2 한 바퀴, 장면표와 JSON, 390픽셀 화면을 검사한다. `npm run check:direction`의 재생 시간은 오디오 준비가 끝나 실제 재생이 시작된 뒤부터 측정한다.
+- 첫 편집 흐름은 자동화로 확인했다. 독립적인 신규 사용자 실험, 기존에 미룬 V2 사람 검수, 개별 광고의 MP4·PNG 제작과 검증은 수행하지 않았다.
+
 ## S030
 
 [검토 기록](evidence/direction/review.md) · [세 상품의 장면표](evidence/direction/index.html) · [시간표 경계](evidence/direction/profiles.json) · [장면과 재생 측정](evidence/direction/results.json)

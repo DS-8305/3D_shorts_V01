@@ -267,3 +267,96 @@ summary { cursor: pointer; padding: 6px 0; }
   #openBoard { font-size:12px; padding:5px; }
   #openBoard svg { display:none; }
 }
+
+/* Editing workspace */
+#undo, #redo { padding:8px; }
+#undo:disabled, #redo:disabled { color:#656972; }
+#new { color:#d7dbdf; }
+#example, #recover { font-size:12px; color:var(--green); padding:4px 7px; }
+#example { margin-right:auto; margin-left:8px; }
+[aria-invalid=true] { border-color:#fd9967; }
+aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
+#direction { margin-top:16px; }
+#dimensions .grid, #dimensions { gap:7px; }
+#guides { position:absolute; pointer-events:none; }
+#guides i { display:block; position:absolute; border:1px dashed #c5ff96e6; box-shadow:0 0 1px 1px #12131580; }
+#guides i + i { border-color:#f2f6ffcc; }
+#live.editing { cursor:grab; touch-action:none; }
+#live.editing:active { cursor:grabbing; }
+#live.editing[data-tool=focus] { cursor:crosshair; }
+#live.editing[data-tool=zoom] { cursor:ns-resize; }
+#viewOptions, #viewOptions label, #audioPanel, #audioPanel label, #tools {
+  display:flex; align-items:center; gap:9px; font-size:12px;
+}
+#viewOptions { margin-top:9px; color:var(--muted); }
+#viewOptions label, #audioPanel label { white-space:nowrap; }
+#viewOptions select, #audioPanel select { width:auto; margin:0; font-size:12px; padding:4px 6px; background:#212328; }
+#speed { margin-left:auto; font-variant-numeric:tabular-nums; }
+#safe, #tools button, #mute { font-size:12px; color:#c7cbd0; padding:5px 9px; border-color:#393b40; }
+#safe svg { width:15px; height:15px; }
+#loop[aria-pressed=true], #safe[aria-pressed=true], #tools [aria-pressed=true], #mute[aria-pressed=true] {
+  color:var(--green); background:#273021;
+}
+#transport { min-height:58px; gap:6px; }
+#transport button { flex-shrink:0; }
+#transport #reset { display:none; }
+#clock { font-size:13px; min-width:156px; text-align:right; }
+#timeline { margin-top:10px; }
+#cuts button, #cuts:has(button:nth-child(7)) button { position:relative; padding:5px; min-height:58px; gap:7px; min-width:90px; }
+#cuts button canvas { width:auto; height:46px; max-width:55%; border-radius:3px; object-fit:contain; }
+#cuts button[data-locked=true]::before { position:absolute; top:2px; right:4px; }
+#cuts:has(button:nth-child(5)) button { flex-direction:column; gap:1px; min-width:72px; }
+#cuts:has(button:nth-child(5)) canvas { max-width:94%; height:34px; }
+#audioPanel { padding:10px 0 11px; border-bottom:1px solid var(--border); gap:clamp(12px,2vw,32px); }
+#audioPanel label:has(input) { flex:1; }
+#audioPanel input { padding:0; margin:0; border:none; cursor:pointer; accent-color:var(--green); }
+#audioPanel output { min-width:35px; color:#ecf1f8; font:12px Consolas,monospace; text-align:right; }
+#tools { margin:10px 0 2px; flex-wrap:wrap; gap:6px; }
+#toolHint { color:var(--muted); margin-left:6px; }
+.editRow { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.editRow select { height:40px; }
+#keyEditor[open] { padding:12px 15px; border:1px solid var(--border); background:#191b1e; border-radius:10px; }
+@media (min-width:951px) {
+  main { padding-top:20px; gap:26px; }
+  header { min-height:64px; }
+  #stage[data-mode=live] { height:clamp(315px,calc(100dvh - 453px),795px); }
+  #stage[data-mode=live]:fullscreen { height:100vh; }
+  .toolbar { margin-bottom:10px; }
+  .viewer .note { margin-top:7px; }
+}
+@media (min-width:1150px) {
+  #transport #reset { display:inline-flex; }
+}
+@media (min-width:951px) and (max-width:1170px), (max-width:680px) {
+  #audioPanel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; }
+  #mute { grid-column:2; grid-row:1; justify-self:end; }
+  .editRow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #cuts button { flex-direction:column; gap:1px; min-width:75px; }
+}
+@media (max-width:620px) {
+  .actions { gap:3px; }
+  #new { font-size:0; padding:3px; }
+  #new::after { content:'+'; font-size:19px; }
+  #undo, #redo { padding:5px; }
+  #transport { gap:3px; min-height:49px; }
+  #clock { font-size:11px; min-width:0; }
+  #seek { margin:0 5px; }
+  #audioPanel label { gap:5px; }
+  #speed, #audioStatus { font-size:11px; }
+  #viewOptions { flex-wrap:wrap; gap:6px; }
+  #cuts button, #cuts:has(button:nth-child(7)) button { min-width:75px; }
+  #cutInfo { font-size:11px; }
+  #keyEditor[open] { padding:8px; }
+}
+@media (max-width:415px) {
+  .logo { font-size:16px; gap:5px; }
+  .logo svg { height:20px; }
+  #save svg { display:none; }
+  #open, #save { padding:7px; }
+  #audioPanel { gap:7px 12px; }
+  #audioPanel output { min-width:29px; font-size:11px; }
+  #clock { max-width:84px; }
+}
+@media (max-width:330px) {
+  .logo svg { display:none; }
+}

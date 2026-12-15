@@ -1,0 +1,62 @@
+{
+  "browser": "158.0.8127.108",
+  "files": [
+    {
+      "path": "fixtures/projects/editor-example.json",
+      "sha256": "8cd499865674033fe3dbf4642327e99460c3285a030f32b6f649d7a5e33c91cf"
+    },
+    {
+      "path": "evidence/editor/camera.jpg",
+      "sha256": "0a8e9b4d7f52dbe15b0085d5587124ef4681922267378e677a483e3a116326f9"
+    },
+    {
+      "path": "evidence/editor/mobile.jpg",
+      "sha256": "ae6c2e803169fbbaa24954cf5a9b05f18734c3a473531e6a76a7ef775146c16a"
+    },
+    {
+      "path": "evidence/editor/pulse.wav",
+      "sha256": "577041a04ca97090f79a5ccbf1e2664a344647170d8424778720ebabfba5a393"
+    },
+    {
+      "path": "evidence/editor/ambient.wav",
+      "sha256": "a9a9b6388eb61ebdbbb9889086859d968a109328454294899fb0f0576508642b"
+    }
+  ],
+  "guidesOutsideCanvas": true,
+  "invalidKept": true,
+  "timeline": true,
+  "seeks": [
+    {
+      "frame": 86,
+      "audioFrame": 86,
+      "errorFrames": 0
+    },
+    {
+      "frame": 177,
+      "audioFrame": 177,
+      "errorFrames": 0
+    },
+    {
+      "frame": 12,
+      "audioFrame": 12.000000000000004,
+      "errorFrames": 3.552713678800501e-15
+    }
+  ],
+  "audioRate": 48000,
+  "hiddenPaused": true,
+  "history": true,
+  "cameraDrag": true,
+  "maxActiveSources": 1,
+  "reopenedFrames": [
+    0,
+    150,
+    299
+  ],
+  "canvasHashes": [
+    "4dd5ff51df090de7a87d6e136a6f4410f0c70964c2a8a52832cbfe23df1133db",
+    "ef89af79ec9500037405ce6a648f3784cdc29e17f9b57000234bb39a6972f5b6",
+    "0861f4d6658dd7a75446a05e19bf9d317e9fb3a4da6913acff3c15c4959551cb"
+  ],
+  "webglMessage": true,
+  "externalRequests": 0
+}

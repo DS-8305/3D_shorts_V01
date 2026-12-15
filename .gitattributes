@@ -2,4 +2,5 @@
 reference/v2/** -text
 *.jpg binary
 *.png binary
+*.wav binary
 preview/*.html -text -diff linguist-generated=true

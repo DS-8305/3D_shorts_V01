@@ -24,9 +24,13 @@ export function sampleCamera(keys, frame, cut) {
   if (frame===a.frame || i<0) return { ...a, focus:[...a.focus] };
   const b=keys[i];
   const x=(frame-a.frame)/(b.frame-a.frame);
-  const t=x*x*(3-2*x);
+  const t=({linear:x,in:x*x,out:x*(2-x)})[a.easing] ?? x*x*(3-2*x);
   const pose={ frame, focus:a.focus.map((v,j) => blend(v,b.focus[j],t)) };
   for (const p of components) pose[p]=blend(a[p],b[p],t);
+  for (const [p,base] of Object.entries({panX:0,panY:0,zoom:1})) {
+    if (p in a || p in b) pose[p]=blend(a[p] ?? base,b[p] ?? base,t);
+  }
+  if (a.easing) pose.easing=a.easing;
   pose.yaw=a.yaw+arc(a.yaw,b.yaw)*t;
   return pose;
 }

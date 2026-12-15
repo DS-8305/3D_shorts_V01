@@ -62,8 +62,14 @@ async function playback(page,product,recipe,seconds) {
     const cuts=new Set();
     let last=-1,draws=0,largestGap=0;
     play.click();
-    const started=performance.now();
+    const request=performance.now();
+    let started;
     function tick() {
+      if (!started && play.dataset.playing!=='true') {
+        if (performance.now()-request>15000) return reject(Error('음향 준비 시간 초과'));
+        return requestAnimationFrame(tick);
+      }
+      started ??=performance.now();
       const ms=performance.now()-started;
       const frame=Number(seek.value);
       if (frame<last && last>Number(seek.max)*.88) {

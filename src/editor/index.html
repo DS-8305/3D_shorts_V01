@@ -15,6 +15,9 @@
   </div>
   <span class="project">쇼핑 쇼츠 스튜디오</span>
   <div class="actions">
+    <button id="new" aria-label="새로 만들기" title="선택한 상품을 처음 상태로 되돌립니다">새로 만들기</button>
+    <button id="undo" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소" disabled><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h11a6 6 0 0 1 5 9"/></svg></button>
+    <button id="redo" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행" disabled><svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H9a6 6 0 0 0-5 9"/></svg></button>
     <input hidden id="file" type="file" accept=".json,application/json">
     <button id="open" aria-label="설정 열기"><svg viewBox="0 0 24 24"><path d="M3 16V5h6l2 2h9v3M2.5 19h17l2-8H5Z"/></svg><span>설정 열기</span></button>
     <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>JSON 저장</button>
@@ -32,6 +35,7 @@
     </div>
     <div id="stage">
       <canvas id="live" aria-label="상품 3D 미리보기"></canvas>
+      <div id="guides" hidden aria-hidden="true"><i></i><i></i></div>
       <img id="frame" hidden alt="">
       <div id="split" hidden>
         <span>V2 원본</span><span>새 렌더러</span>
@@ -40,21 +44,52 @@
       <p id="renderError" role="alert" hidden></p>
       <canvas hidden id="preview" aria-label="타이틀 배치 미리보기"></canvas>
     </div>
+    <div id="viewOptions">
+      <label>미리보기<select id="quality"><option value="auto">자동</option><option value="high">고화질</option><option value="light">경량</option></select></label>
+      <button id="safe" aria-pressed="false" title="마무리 장면의 제목과 상품 영역 표시"><svg viewBox="0 0 24 24"><path d="M5 2v20M19 2v20M2 5h20M2 19h20"/></svg>안전선</button>
+      <span id="audioStatus" role="status"></span>
+      <output id="speed">정지</output>
+    </div>
     <div class="controls" id="transport">
       <button id="run" aria-label="재생"><svg viewBox="0 0 24 24"><path id="runIcon" fill="currentColor" d="M6 4 20 12 6 20Z"/></svg></button>
       <button id="reset" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M4 5v14m15-14L8 12l11 7Z"/></svg></button>
+      <button id="back" aria-label="이전 프레임" title="이전 프레임"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-13L9 12l9 6Z"/></svg></button>
+      <button id="forward" aria-label="다음 프레임" title="다음 프레임"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6Z"/></svg></button>
       <input id="seek" type="range" value="0" min="0" max="299" step="1" aria-label="프레임 이동">
       <output id="clock"></output>
+      <button id="loop" title="반복 재생" aria-label="반복 재생" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 12v-2q0-4 4-4h12m-4-4 4 4-4 4m4 2v2q0 4-4 4H4m4-4-4 4 4 4"/></svg></button>
     </div>
     <section id="timeline" aria-label="자동 연출" hidden>
       <div id="cuts"></div>
+      <div id="audioPanel">
+        <label>배경음악<select id="track"><option value="pulse">리듬</option><option value="ambient">잔잔한 곡</option><option value="none">음악 끄기</option></select></label>
+        <label>음악<input type="range" id="musicGain" min="0" max="100"><output id="musicGainValue"></output></label>
+        <label>효과음<input type="range" id="fxGain" min="0" max="100"><output id="fxGainValue"></output></label>
+        <button id="mute" aria-pressed="false">음소거</button>
+      </div>
       <details id="keyEditor">
         <summary>카메라 편집 <span id="cutInfo"></span></summary>
+        <div id="tools">
+          <button id="cutStart">컷 처음</button>
+          <button id="cutEnd">컷 끝</button>
+          <button data-tool="rotate" aria-pressed="true">회전</button>
+          <button data-tool="pan" aria-pressed="false">이동</button>
+          <button data-tool="zoom" aria-pressed="false">확대</button>
+          <button data-tool="focus" aria-pressed="false">초점 선택</button>
+          <span id="toolHint">화면을 드래그하면 현재 프레임에 저장됩니다.</span>
+        </div>
         <div class="editRow">
           <label>회전각 (°)<input type="number" id="yaw" step="any"></label>
           <label>높이각 (°)<input type="number" id="el" step="any"></label>
           <label>화각 (°)<input type="number" id="fov" step="any"></label>
           <label>초점 보정 (cm)<input type="number" id="focusOffset" step="any"></label>
+          <label>가로 이동<input type="number" id="panX" step="any"></label>
+          <label>세로 이동<input type="number" id="panY" step="any"></label>
+          <label>확대 배율<input type="number" id="zoom" step="any"></label>
+          <label>다음 키까지<select id="easing">
+            <option value="smooth">부드럽게</option><option value="linear">일정하게</option>
+            <option value="in">점점 빠르게</option><option value="out">점점 느리게</option>
+          </select></label>
           <button id="pinKey" class="primary">현재 키 잠금</button>
           <button id="unpin">컷 초기화</button>
         </div>
@@ -80,6 +115,21 @@
     </div>
     <div id="products"></div>
     <div class="mode" id="mode" hidden><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
+    <div class="brandHeading"><h2>브랜드 문구</h2><button id="example">문구 예시</button><label class="color"><input id="color" type="color"><span id="hex"></span></label></div>
+    <div class="grid">
+      <label>브랜드<input id="name" type="text"></label>
+      <label>문자 로고<input id="wordmark" type="text"></label>
+    </div>
+    <label>제품명<input id="productName" type="text"></label>
+    <label>광고 문구<textarea id="tagline" rows="2"></textarea></label>
+    <div class="grid thirds" id="dimensions">
+      <label>가로 (mm)<input id="widthMm" type="number" min="0" step="any"></label>
+      <label>깊이 (mm)<input id="depthMm" type="number" min="0" step="any"></label>
+      <label>높이 (mm)<input id="heightMm" type="number" min="0" step="any"></label>
+    </div>
+    <p hidden role="alert" id="errors"></p>
+    <button hidden id="recover">입력 복구</button>
+    <p class="note" id="hint">문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.</p>
     <section id="direction">
       <div class="recipeHeading">
         <h2>광고 레시피</h2>
@@ -101,15 +151,6 @@
       </div>
     </fieldset>
     <div id="spec"></div>
-    <div class="brandHeading"><h2>브랜드 문구</h2><label class="color"><input id="color" type="color"><span id="hex"></span></label></div>
-    <div class="grid">
-      <label>브랜드<input id="name" type="text"></label>
-      <label>문자 로고<input id="wordmark" type="text"></label>
-    </div>
-    <label>제품명<input id="productName" type="text"></label>
-    <label>광고 문구<textarea id="tagline" rows="2"></textarea></label>
-    <p hidden role="alert" id="errors"></p>
-    <p class="note" id="hint">문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.</p>
   </aside>
 </main>
 <dialog id="boardDialog" aria-labelledby="boardTitle">

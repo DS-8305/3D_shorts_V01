@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { fitCamera, safeFrame } from '../engine/framing.js';
+import { fitCamera, safeFrame, positionCamera } from '../engine/framing.js';
 import { zones } from './titles.js';
 
 export function boxFor(bounds) {
@@ -41,11 +41,27 @@ export function makeMove(kind, anchor, cut, bounds) {
   return [key(0),key(1)];
 }
 
-export function frameMove(pose, cut, profile) {
+function fitMove(pose, cut, profile) {
   if (cut.detail) return pose;
   // Fit the tightest focal length once for a zoom. Do not dolly while zooming.
   const fov = cut.move==='zoom' ? Math.min(...cut.keys.map(k=>k.fov)) : pose.fov;
   const safe = cut.id==='hero' ? zones(profile).safe : safeFrame(profile,false);
   const fit = fitCamera(boxFor(cut.bounds),{...pose,fov},profile,safe);
   return { ...fit, fov:pose.fov };
+}
+
+export function frameMove(pose,cut,profile) {
+  const fit=fitMove(pose,cut,profile);
+  const {panX=0,panY=0,zoom=1}=pose;
+  const shot={...fit,panX,panY,zoom,baseFov:pose.fov};
+  if (!panX && !panY && zoom===1) return shot;
+  const tangent=Math.tan(pose.fov*Math.PI/360)/zoom;
+  shot.fov=Math.atan(tangent)*360/Math.PI;
+  const camera=new T.PerspectiveCamera();
+  positionCamera(camera,shot);
+  // Translate along the lens axes so dragging right moves the subject right.
+  const offset=new T.Vector3(-panX*profile.width/profile.height,panY,0)
+    .multiplyScalar(2*shot.dist*tangent).applyQuaternion(camera.quaternion);
+  shot.focus=offset.add(new T.Vector3(...shot.focus)).toArray();
+  return shot;
 }

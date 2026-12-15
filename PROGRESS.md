@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.3.0 · S030까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `57ddcea` |
-| 완료 | **27/100** · S001–003, S005–009, S011–019, S021–030 |
-| 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. |
+| 기록 기준 | 2026-12-15 KST · 0.4.0 · S040까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `7d4d396` |
+| 완료 | **37/100** · S001–003, S005–009, S011–019, S021–040 · S040은 편집 시나리오 자동화 기준 |
+| 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 테스트 31/31, [시간표 480개](evidence/direction/profiles.json), [장면표 9개와 실제 재생](evidence/direction/review.md), [V2 기준 비교](evidence/renderer/comparison.json), 데스크톱과 모바일 화면 검사 통과 |
+| 실제 검사 | 테스트 41/41, [편집기 검사](evidence/editor/walkthrough.md), [세 상품의 480개 시간표](evidence/direction/profiles.json), [음향 포함 실시간 재생](evidence/direction/review.md), [V2 비교](evidence/renderer/comparison.json) 통과 |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [스튜디오](preview/3D_shorts_V01.html) · 세 상품에 광고 레시피, 자동 연출, 스타일과 배경, 한글 제목, 카메라 키, 장면표와 JSON 저장·복구 |
-| 이후 구간 | [S031부터 음향과 편집기](docs/superpowers/plans/04-editor.md#s031) 미착수. 새 광고의 소리 합성과 MP4·PNG 출력은 후속 단계다. |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 세 상품의 3D 연출, 브랜드와 치수, 마우스 카메라 편집, 합성 음악과 효과음, 실행 취소·복구, [프로젝트 저장과 재열기](fixtures/projects/editor-example.json) |
+| 이후 구간 | [S041–S050 · 광고 파일 내보내기](docs/superpowers/plans/05-export.md#s041) 미착수. 작업별 저장 경로와 파일 이름부터 정하고 개별 광고용 HTML·MP4·PNG로 이어진다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -67,16 +67,16 @@
 
 ### 04 · 음향과 초보자용 편집기
 
-- [ ] [S031](docs/superpowers/plans/04-editor.md#s031) 코드로 만드는 배경음 선택
-- [ ] [S032](docs/superpowers/plans/04-editor.md#s032) 화면 동작과 효과음 연결
-- [ ] [S033](docs/superpowers/plans/04-editor.md#s033) 재생·정지·탐색의 소리 동기화
-- [ ] [S034](docs/superpowers/plans/04-editor.md#s034) 로컬 편집기 시작과 종료
-- [ ] [S035](docs/superpowers/plans/04-editor.md#s035) 제품·문구·스타일 편집 화면
-- [ ] [S036](docs/superpowers/plans/04-editor.md#s036) 미리보기 부하와 안전 여백 표시
-- [ ] [S037](docs/superpowers/plans/04-editor.md#s037) 장면 막대와 오디오 조작
-- [ ] [S038](docs/superpowers/plans/04-editor.md#s038) 카메라 키프레임 직접 편집
-- [ ] [S039](docs/superpowers/plans/04-editor.md#s039) 실행 취소·저장·재열기
-- [ ] [S040](docs/superpowers/plans/04-editor.md#s040) 편집 흐름 첫 사용자 검수
+- [x] [S031](docs/superpowers/plans/04-editor.md#s031) 코드로 만드는 배경음 선택
+- [x] [S032](docs/superpowers/plans/04-editor.md#s032) 화면 동작과 효과음 연결
+- [x] [S033](docs/superpowers/plans/04-editor.md#s033) 재생·정지·탐색의 소리 동기화
+- [x] [S034](docs/superpowers/plans/04-editor.md#s034) 로컬 편집기 시작과 종료
+- [x] [S035](docs/superpowers/plans/04-editor.md#s035) 제품·문구·스타일 편집 화면
+- [x] [S036](docs/superpowers/plans/04-editor.md#s036) 미리보기 부하와 안전 여백 표시
+- [x] [S037](docs/superpowers/plans/04-editor.md#s037) 장면 막대와 오디오 조작
+- [x] [S038](docs/superpowers/plans/04-editor.md#s038) 카메라 키프레임 직접 편집
+- [x] [S039](docs/superpowers/plans/04-editor.md#s039) 실행 취소·저장·재열기
+- [x] [S040](docs/superpowers/plans/04-editor.md#s040) 편집 흐름 첫 사용자 검수
 
 ### 05 · 첫 광고 파일 내보내기
 
@@ -157,6 +157,15 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 04 · S031–S040
+
+- `7d4d396`에서 이어서 세 상품 공통의 음향과 편집기를 구현했다. [배포용 HTML](preview/3D_shorts_V01.html)의 SHA-256은 `9024454a84f2b54d015cb16e3fb5adfa95af753613c4c9ea2a514d829e30881b`다. 같은 파일을 직접 열거나 `npm start`로 로컬에서 실행할 수 있다.
+- `src/audio/`에서 시드와 프레임 기준으로 곡과 동작 소리를 합성한다. `src/player/`가 한 음원과 시계로 재생·탐색·반복을 제어한다. [캔의 리듬](evidence/editor/pulse.wav)과 [크림의 잔잔한 곡](evidence/editor/ambient.wav)은 각각 48kHz 스테레오 5초다.
+- `src/editor/`에 치수·문구·오류 복구, 안전선과 경량 모드, 장면 축소판, 두 음량, 마우스 카메라와 초점, 상품별 이력과 JSON 저장을 통합했다. 잘못된 치수를 입력하고 탭을 바꿨을 때 화면이 비던 문제를 수정했다.
+- Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630에서 `npm test` 41개가 통과했다. 실패·생략은 0개다. `npm run check:editor`에서 음원은 최대 1개, 세 번의 탐색 오차는 각 한 프레임 미만이었다. 새 세션의 JSON과 0·150·299번 프레임이 일치했다. [검증 순서](evidence/editor/walkthrough.md)와 [결과](evidence/editor/results.json)를 남겼다.
+- `npm run check:direction`으로 480개 시간표와 9개 장면표를 확인했다. 오디오 시각과 화면 표시 간격을 보정한 뒤 5초 캔에서는 300장, 30초 크림에서는 1,794장이 관측됐다. [실시간 재생 기록](evidence/direction/review.md)에 건너뛴 6장을 표시했다. 원본 V2의 단위 검사 11개, 브라우저 검사 두 가지, 렌더러와 편집기 회귀 검사도 수행했다.
+- S040은 초보자 흐름을 브라우저에서 자동 재현한 결과다. 별도 사용자의 평가와 S004·S010·S020 판정은 보류했다. 이번 구간에서는 개별 광고의 파일 출력과 인코딩을 하지 않았다. 다음 개발 항목은 [S041](docs/superpowers/plans/05-export.md#s041)이다.
 
 ### 2026-12-15 KST · 회차 03 · S021–S030
 

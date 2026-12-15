@@ -62,14 +62,14 @@ export function createStudio(canvas, project, quality = 'preview') {
     return draw(s,sequence.sample(other),sign);
   }
 
-  function drawFrame(frame) {
+  function drawFrame(frame, timeline = film) {
     if (closed) throw new Error('종료한 스튜디오입니다.');
     const seconds = timeAt(frame,profile);
     if (reference) return drawAt(seconds);
-    const s = sampleFilm(film,frame);
-    const { startFrame:start, endFrame:end } = film.cuts[s.part];
+    const s = sampleFilm(timeline,frame);
+    const { startFrame:start, endFrame:end } = timeline.cuts[s.part];
     const { other, sign } = shutterRange({t:frame},{start,end},exposure);
-    return draw(s,sampleFilm(film,other),sign);
+    return draw(s,sampleFilm(timeline,other),sign);
   }
 
   function draw(s,adjacent,sign) {

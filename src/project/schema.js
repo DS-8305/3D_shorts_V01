@@ -58,7 +58,7 @@ export function parseProject(raw) {
     issues.push(...overrideIssues(direction.overrides,direction.duration==='v2'));
   }
   if (fields('audio', audio, ['track', 'musicGain', 'fxGain', 'muted'])) {
-    requireValue('audio.track', ['pulse', 'ambient'].includes(audio.track), 'pulse 또는 ambient를 선택하세요.');
+    requireValue('audio.track', ['pulse', 'ambient', 'none'].includes(audio.track), 'pulse, ambient, none 중 하나를 선택하세요.');
     for (const key of ['musicGain', 'fxGain']) {
       requireValue('audio.' + key, gain(audio[key]), '0~1 사이의 음량을 입력하세요.');
     }

@@ -1,6 +1,8 @@
 import { applyRecipe, recipes } from '../presets/recipes.js';
 import { styles, backgrounds } from '../direction/looks.js';
 import { keyLimits } from '../direction/overrides.js';
+import { editCamera,retimeStyle } from './camera-panel.js';
+import { bindGizmo } from './gizmo.js';
 import { onFrame, jump, pause } from './transport.js';
 
 const el = id=>document.getElementById(id);
@@ -43,6 +45,7 @@ export function createDirectionPanel({read,change}) {
     for (const [value,item] of Object.entries(values)) el(id).add(new Option(item.name ?? item,value));
     el(id).onchange=()=>{
       const p=structuredClone(read());
+      if (id==='style') return change(retimeStyle(p,el(id).value));
       p.direction[id]=el(id).value;
       change(p);
     };
@@ -51,6 +54,7 @@ export function createDirectionPanel({read,change}) {
   function sync(project) {
     const v2=project.direction.duration==='v2';
     el('direction').hidden=v2;
+    el('live').classList.toggle('editing',!v2 && el('keyEditor').open);
     if (v2) return;
     const config=settings(project);
     el('style').value=config.style;
@@ -62,11 +66,24 @@ export function createDirectionPanel({read,change}) {
   }
 
   const overrides=()=>read().direction.overrides;
-  function replace(edits) {
-    const p=structuredClone(read());
-    p.direction.overrides=edits;
-    change(p,pose.frame);
+  const edit=key=>editCamera(read(),cut.id,key);
+  function commit(next) {
+    if (Array.isArray(next)) {
+      el('keyError').textContent=next[0].hint;
+      el('keyError').hidden=false;
+      return;
+    }
+    change(next,pose.frame);
   }
+  const value=name=>name==='fov' ? pose.baseFov : pose[name];
+  bindGizmo({
+    snapshot() {
+      const key={frame:pose.frame-cut.startFrame,easing:el('easing').value};
+      for (const field of fields) key[field]=round(value(field));
+      return {key,profile:film.profile,dist:pose.dist};
+    },
+    edit,commit,
+  });
   function drawCuts() {
     const list=el('cuts');
     list.replaceChildren();
@@ -88,7 +105,7 @@ export function createDirectionPanel({read,change}) {
       list.append(button);
     }
     el('keyList').replaceChildren();
-    for (const [i,key] of overrides().entries()) {
+    for (const key of overrides()) {
       const c=film.cuts.find(c=>c.id===key.cutId);
       const item=document.createElement('div');
       const button=document.createElement('button');
@@ -99,7 +116,7 @@ export function createDirectionPanel({read,change}) {
       remove.textContent='×';
       remove.title=button.textContent+' 키 잠금 해제';
       remove.setAttribute('aria-label',remove.title);
-      remove.onclick=()=>replace(overrides().filter((_,index)=>i!==index));
+      remove.onclick=()=>commit(editCamera(read(),key.cutId,{remove:true,frame:key.frame}));
       item.append(button,remove);
       el('keyList').append(item);
     }
@@ -119,7 +136,8 @@ export function createDirectionPanel({read,change}) {
     }
     el('cutInfo').textContent=cut.target.label+' · '+moves[cut.move]+' · #'+pose.frame;
     el('keyError').hidden=true;
-    for (const name of fields) el(name).value=round(pose[name]);
+    for (const name of fields) el(name).value=round(value(name));
+    el('easing').value=pose.easing ?? 'smooth';
   });
 
   for (const name of fields) {
@@ -128,9 +146,11 @@ export function createDirectionPanel({read,change}) {
     el(name).max=high;
     el(name).onfocus=pause;
   }
+  el('cutStart').onclick=()=>jump(cut.startFrame);
+  el('cutEnd').onclick=()=>jump(cut.endFrame-1);
   el('pinKey').onclick=()=>{
     if (!pose) return;
-    const edit={cutId:cut.id,frame:pose.frame-cut.startFrame};
+    const key={frame:pose.frame-cut.startFrame,easing:el('easing').value};
     for (const field of fields) {
       const input=el(field);
       if (!Number.isFinite(input.valueAsNumber) || !input.checkValidity()) {
@@ -138,10 +158,10 @@ export function createDirectionPanel({read,change}) {
         el('keyError').textContent=input.parentElement.textContent+' 값은 '+input.min+'~'+input.max+' 범위로 입력하세요.';
         return;
       }
-      edit[field]=input.valueAsNumber;
+      key[field]=input.valueAsNumber;
     }
-    replace([...overrides().filter(k=>k.cutId!==edit.cutId || k.frame!==edit.frame),edit]);
+    commit(edit(key));
   };
-  el('unpin').onclick=()=>replace(overrides().filter(k=>k.cutId!==cut.id));
+  el('unpin').onclick=()=>commit(edit({clear:true}));
   return {sync,forget:id=>originals.delete(id)};
 }

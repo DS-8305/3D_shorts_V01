@@ -830,7 +830,7 @@
       "product": "can",
       "recipe": "reveal",
       "seconds": 5,
-      "elapsedMs": 5013,
+      "elapsedMs": 5005,
       "draws": 300,
       "largestGap": 1,
       "cuts": [
@@ -843,8 +843,8 @@
       "product": "cosmetic",
       "recipe": "demo",
       "seconds": 30,
-      "elapsedMs": 30016,
-      "draws": 1799,
+      "elapsedMs": 30009,
+      "draws": 1794,
       "largestGap": 2,
       "cuts": [
         "intro",

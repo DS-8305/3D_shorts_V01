@@ -46,7 +46,7 @@ export function compileFilm(project, product = describeProduct(project.product))
   const titles=planTitles(brand,cuts,profile);
   events.push({ type:'title',cutId:cuts.at(-1).id,frame:titles[0].startFrame });
   return {
-    profile, look, product, cuts, titles, events, issues,
+    profile, seed, look, product, cuts, titles, events, issues,
     heroFrame:Math.floor((titles[0].readFrame+profile.frameCount-1)*.5),
   };
 }

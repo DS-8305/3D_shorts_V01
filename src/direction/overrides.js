@@ -1,6 +1,6 @@
 import { arc, sampleCamera, validateKeys } from './camera.js';
 
-export const keyLimits = { yaw:[-360,360], el:[0,85], fov:[15,70], focusOffset:[-3,3] };
+export const keyLimits = { yaw:[-360,360], el:[0,85], fov:[15,70], focusOffset:[-3,3], panX:[-.35,.35], panY:[-.35,.35], zoom:[.7,2.5] };
 const fields=Object.keys(keyLimits);
 
 export function overrideIssues(overrides, reference) {
@@ -12,7 +12,8 @@ export function overrideIssues(overrides, reference) {
   for (const [index,k] of overrides.entries()) {
     const valid=k && typeof k.cutId==='string' && /^[a-z][a-z0-9-]{0,31}$/.test(k.cutId)
       && Number.isSafeInteger(k.frame) && k.frame>=0 && fields.some(f=>Object.hasOwn(k,f))
-      && Object.keys(k).every(f=>['cutId','frame'].includes(f) || (fields.includes(f)
+      && Object.keys(k).every(f=>['cutId','frame'].includes(f) || (f==='easing' && ['smooth','linear','in','out'].includes(k[f]))
+        || (fields.includes(f)
         && Number.isFinite(k[f]) && k[f]>=keyLimits[f][0] && k[f]<=keyLimits[f][1]));
     const key=valid ? k.cutId + '/' + k.frame : null;
     if (!valid || taken.has(key)) issues.push({
@@ -37,7 +38,7 @@ export function applyKeys(cuts, overrides, issues) {
     }
     const frame=cut.startFrame+edit.frame;
     const values=sampleCamera(cut.automatic,frame,cut);
-    const key={...values};
+    const key={...values,easing:edit.easing ?? 'smooth'};
     for (const field of fields) if (Object.hasOwn(edit,field)) key[field]=edit[field];
     if (cut.detail && (Math.abs(arc(cut.target.yaw,key.yaw))>32 || Math.abs(cut.target.el-key.el)>20)) {
       warn('접사 방향이 제품의 보이는 면을 벗어납니다.');

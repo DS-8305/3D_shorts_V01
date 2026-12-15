@@ -1,6 +1,6 @@
 {
   "name": "3d-shorts-v01",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
@@ -12,6 +12,8 @@
     "check:renderer": "node tools/compare-reference.mjs",
     "reference:frames": "node tools/reference-frames.mjs",
     "check:project": "node tools/check-project.mjs",
+    "start": "npm run review && node tools/start.mjs",
+    "check:editor": "npm run review && node test/flows/editor.mjs",
     "review": "node tools/build-review.mjs",
     "check:review": "npm run review && node test/review.mjs"
   },

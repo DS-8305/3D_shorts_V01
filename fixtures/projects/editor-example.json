@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "cosmetic",
+    "options": {
+      "widthMm": 84,
+      "depthMm": 84,
+      "heightMm": 67,
+      "color": "#c9adcf"
+    }
+  },
+  "brand": {
+    "name": "온결",
+    "productName": "데일리 크림",
+    "wordmark": "ONGYEOL",
+    "tagline": "매일 피부에 닿는 부드러움",
+    "color": "#e4d3ff"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "luxury",
+    "background": "gradient",
+    "overrides": [
+      {
+        "frame": 0,
+        "easing": "smooth",
+        "yaw": -43.23,
+        "el": 13,
+        "fov": 30,
+        "focusOffset": 0,
+        "panX": 0.056,
+        "panY": -0.03,
+        "zoom": 1,
+        "cutId": "action"
+      },
+      {
+        "frame": 77,
+        "easing": "smooth",
+        "yaw": 6.38,
+        "el": 25,
+        "fov": 30,
+        "focusOffset": 0,
+        "panX": 0,
+        "panY": 0,
+        "zoom": 1.1,
+        "cutId": "action"
+      },
+      {
+        "frame": 38,
+        "easing": "linear",
+        "yaw": -5.01,
+        "el": 23.11,
+        "fov": 30,
+        "focusOffset": 0,
+        "panX": 0,
+        "panY": 0,
+        "zoom": 1,
+        "cutId": "action"
+      }
+    ]
+  },
+  "audio": {
+    "track": "ambient",
+    "musicGain": 0.46,
+    "fxGain": 0.74,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}
