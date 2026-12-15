@@ -3,7 +3,7 @@ import { layoutBrand } from '../brand/layout.js';
 import { canvasMetrics, paintBrand } from '../brand/paint.js';
 import { pass } from './pass.js';
 import { disposeTree } from './context.js';
-import { safeFrame } from './framing.js';
+import { endBox } from '../direction/titles.js';
 
 const card=`
 varying vec2 uv0;uniform sampler2D letters;uniform float reveal;
@@ -22,8 +22,27 @@ void main(){
   gl_FragColor=vec4(ink.rgb,ink.a*reveal);
 }`;
 
-export function createTitle(profile, brand, referenceTitle) {
-  const safe = safeFrame(profile, true);
+// Preserve the chosen accent even when it needs a contrasting backing plate.
+function paintCue(ctx,layout,light) {
+  for (const line of layout.lines) {
+    if (line.field!=='wordmark') {
+      if (light) line.color='#141923';
+      continue;
+    }
+    const rgb=parseInt(line.color.slice(1),16);
+    const bright=((rgb>>16)*.3+(rgb>>8&255)*.6+(rgb&255)*.1)>135;
+    if (light===bright) {
+      ctx.fillStyle=bright ? '#131824' : '#f4f6fb';
+      ctx.beginPath();
+      ctx.roundRect(line.x-line.width/2-line.size*.21,line.y-line.size*.64,
+        line.width+line.size*.42,line.size*1.3,line.size*.19);
+      ctx.fill();
+    }
+  }
+  paintBrand(ctx,layout);
+}
+
+export function createTitle(profile, brand, referenceTitle, film) {
   let texture, issues = [];
   if (referenceTitle) {
     texture = referenceTitle();
@@ -31,11 +50,30 @@ export function createTitle(profile, brand, referenceTitle) {
     const canvas = document.createElement('canvas');
     const width = canvas.width = profile.width, height = canvas.height = profile.height;
     const ctx = canvas.getContext('2d');
-    const top = profile.width < profile.height ? .075 : .034;
-    const box = { x: width * .08, y: height * top, width: width * .84, height: height * (safe.top - top - .02) };
-    const layout = layoutBrand(brand, box, canvasMetrics(ctx));
-    issues = layout.issues;
-    paintBrand(ctx, layout);
+    const cue=film.titles[0];
+    // Measure in FHD units so 4K retains the same line breaks and safe margins.
+    const scale=Math.min(width,height)/1080;
+    ctx.scale(scale,scale);
+    const scaled=box=>Object.fromEntries(Object.entries(box).map(([k,v])=>[k,v/scale]));
+    const metrics=canvasMetrics(ctx);
+    // Keep short headlines on one line when the remaining text is still legible.
+    const limit=cue.box.width/scale / Math.max((metrics(brand.productName,100,700)/100+.55)*2.25,
+      metrics(brand.tagline,100,400)/100+.6);
+    const cap=Math.max(Math.floor(1080*.036),Math.floor(limit));
+    let layout=layoutBrand(brand,scaled(cue.box),metrics,Math.min(96,cap));
+    const minimum=1080*.018;
+    if (layout.issues.length || layout.lines.some(l=>l.size<minimum)) {
+      cue.dedicated=true;
+      cue.box=endBox(profile);
+      layout=layoutBrand(brand,scaled(cue.box),metrics);
+    }
+    const light=film.look.background==='white';
+    if (cue.dedicated) {
+      ctx.fillStyle=light ? '#f4f5f8' : '#10131b';
+      ctx.fillRect(0,0,width/scale,height/scale);
+    }
+    issues=layout.issues;
+    if (!issues.length) paintCue(ctx,layout,light);
     texture = new T.CanvasTexture(canvas);
     texture.anisotropy = 4;
   }

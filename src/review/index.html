@@ -27,6 +27,7 @@
       <button class="tab" id="titleTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V5h18v3M12 5v14m-4 0h8"/></svg>타이틀 시안</button>
       <button class="tab" id="shotTab" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></svg>V2 비교</button>
       <button id="play" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></svg>원본 재생</button>
+      <button id="openBoard" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM9 4v16M15 4v16"/></svg>장면표</button>
       <button id="expand" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
     </div>
     <div id="stage">
@@ -45,6 +46,23 @@
       <input id="seek" type="range" value="0" min="0" max="299" step="1" aria-label="프레임 이동">
       <output id="clock"></output>
     </div>
+    <section id="timeline" aria-label="자동 연출" hidden>
+      <div id="cuts"></div>
+      <details id="keyEditor">
+        <summary>카메라 편집 <span id="cutInfo"></span></summary>
+        <div class="editRow">
+          <label>회전각 (°)<input type="number" id="yaw" step="any"></label>
+          <label>높이각 (°)<input type="number" id="el" step="any"></label>
+          <label>화각 (°)<input type="number" id="fov" step="any"></label>
+          <label>초점 보정 (cm)<input type="number" id="focusOffset" step="any"></label>
+          <button id="pinKey" class="primary">현재 키 잠금</button>
+          <button id="unpin">컷 초기화</button>
+        </div>
+        <p id="keyError" role="alert" hidden></p>
+        <div id="keyList"></div>
+      </details>
+      <p id="notice" role="status" hidden></p>
+    </section>
     <div class="controls" id="compareBar" hidden>
       <button id="prev" aria-label="이전 장면"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span id="count"></span>
@@ -62,6 +80,17 @@
     </div>
     <div id="products"></div>
     <div class="mode" id="mode" hidden><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
+    <section id="direction">
+      <div class="recipeHeading">
+        <h2>광고 레시피</h2>
+        <button id="restore" disabled>적용 전으로</button>
+      </div>
+      <div id="recipes"></div>
+      <div class="grid">
+        <label>연출 스타일<select id="style"></select></label>
+        <label>배경<select id="background"></select></label>
+      </div>
+    </section>
     <fieldset id="profile">
       <legend>화면비</legend>
       <div id="ratios"></div>
@@ -83,6 +112,12 @@
     <p class="note" id="hint">문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.</p>
   </aside>
 </main>
+<dialog id="boardDialog" aria-labelledby="boardTitle">
+  <div class="boardHead"><h2 id="boardTitle">장면표</h2><span id="boardMeta"></span>
+    <button id="closeBoard" aria-label="장면표 닫기" autofocus>닫기</button></div>
+  <p id="boardNote" class="note"></p>
+  <div id="boardRows"></div>
+</dialog>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>/*APP*/</script>
 </body>

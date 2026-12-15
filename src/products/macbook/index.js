@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createParts } from './parts.js';
 import { productOptions, validDimensions } from '../catalog.js';
 import { disposeTree } from '../../engine/context.js';
 import { buildBody } from './body.js';
@@ -27,6 +28,7 @@ function create(context, options) {
   chassis.scale.copy(scale);
   hinge.scale.copy(scale);
   hinge.position.multiply(scale);
+  const parts = createParts(hinge,options.depthMm/10);
   const tint = parseInt(options.color.slice(1), 16);
   u.finish.value.set(((tint >> 16)+40)/108, (((tint >> 8)&255)+40)/112, ((tint&255)+40)/122);
   const anchors = {
@@ -51,23 +53,24 @@ function create(context, options) {
   }
   open(0);
   return {
-    root, bounds, anchors, actions: { open }, sequence, support: base,
+    root, bounds, anchors, actions: { open, explode:parts.separate }, sequence, support: base,
     displayPass: reflection, referenceTitle: endcard,
     apply(sample) {
+      parts.separate(sample.separation ?? 0);
       open(sample.lid / 106);
       u.desk.value = sample.desktop * sample.power;
       display = updateDisplay(model, sample);
-    },
-    camera(sample) {
-      const detail = ['inlay', 'ports', 'keys', 'spill'].includes(sample.name);
-      const focus = new T.Vector3(...sample.focus).multiply(scale).toArray();
-      return { ...sample, focus, detail, dist: sample.dist * Math.max(scale.x, scale.z) };
     },
     prepare(camera) { reflection.draw(camera, display); },
     reflect(sample, live) {
       return !['inlay', 'keys', 'spill'].includes(sample.name) && !(live && sample.name === 'desktop');
     },
     motion(current, other) {
+      if (current.separation !== other.separation) {
+        const delta=(other.separation-current.separation)*parts.travel;
+        return { joint:new T.Matrix4().makeTranslation(0,delta,0),
+          plane:new T.Vector4(0,1,0,-(hinge.position.y-.066*scale.y)) };
+      }
       return {
         pivot: hinge.position, plane: new T.Vector4(0, 1, 0, -1.35 * scale.y),
         angle: -(other.lid - current.lid) * radians,

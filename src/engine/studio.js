@@ -3,7 +3,10 @@ import { createProduct } from '../products/index.js';
 import { resolveProfile } from '../project/profile.js';
 import { timeAt } from '../project/clock.js';
 import { createContext } from './context.js';
-import { fitCamera, positionCamera, safeFrame } from './framing.js';
+import { positionCamera } from './framing.js';
+import { compileFilm } from '../direction/compile.js';
+import { sampleFilm } from '../direction/sample.js';
+import { configureBackdrop } from './backdrop.js';
 import { lightStudio } from './lighting.js';
 import { createLens, renderLens } from './optics.js';
 import { createTitle } from './title.js';
@@ -13,6 +16,7 @@ import { renderSize } from './quality.js';
 export function createStudio(canvas, project, quality = 'preview') {
   const profile = resolveProfile(project.output, project.direction.duration);
   const reference = project.direction.duration === 'v2';
+  const film = reference ? null : compileFilm(project);
   const context = createContext(canvas, quality);
   const { renderer, scene, uniforms: u } = context;
   context.project = structuredClone(project);
@@ -20,18 +24,18 @@ export function createStudio(canvas, project, quality = 'preview') {
   try {
     product = createProduct(project.product.id, context, project.product.options);
     if (reference && !product.referenceTitle) throw new Error('이 상품에는 V2 비교 규격이 없습니다.');
-    lights = lightStudio(context, product.look || {}, product.support || product.bounds);
+    const look = configureBackdrop(context,film,product.look);
+    lights = lightStudio(context,look,product.support || product.bounds);
     lens = createLens(context);
-    title = createTitle(profile, project.brand, reference ? product.referenceTitle : null);
+    title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film);
   } catch (error) {
     dispose();
     throw error;
   }
   const camera = new T.PerspectiveCamera(27, profile.width/profile.height, 3.6, 320);
   const second = camera.clone();
-  const { sequence } = product;
-  const rate = sequence.duration / profile.duration;
-  const exposure = { fps: profile.frameCount / sequence.duration };
+  const sequence = reference ? product.sequence : null;
+  const exposure = { fps: reference ? profile.fps : 1 };
   const live = quality === 'preview';
 
   function resize(width, height) {
@@ -46,25 +50,33 @@ export function createStudio(canvas, project, quality = 'preview') {
     return size;
   }
 
-  function poseAt(sample) {
-    product.apply(sample);
-    if (reference) return sample;
-    const anchor = product.camera ? product.camera(sample) : sample;
-    return fitCamera(product.bounds, anchor, profile, safeFrame(profile, sample.name === 'hero'));
-  }
-
   function drawAt(seconds) {
     if (closed) throw new Error('종료한 스튜디오입니다.');
     if (!(Number.isFinite(seconds) && seconds >= 0 && seconds < profile.duration)) {
       throw new RangeError('프로젝트 시간 범위를 확인하세요.');
     }
-    const s = sequence.sample(seconds * rate);
-    const interval = { start: sequence.cuts[s.part], end: sequence.cuts[s.part+1] };
-    const { other, sign } = shutterRange(s, interval, exposure);
-    const adjacent = sequence.sample(other);
-    positionCamera(second, poseAt(adjacent));
-    const pose = poseAt(s);
-    positionCamera(camera, pose);
+    if (!reference) return drawFrame(Math.min(profile.frameCount-1, Math.floor(seconds*profile.fps+1e-8)));
+    const s = sequence.sample(seconds);
+    const interval = { start:sequence.cuts[s.part], end:sequence.cuts[s.part+1] };
+    const { other, sign } = shutterRange(s,interval,exposure);
+    return draw(s,sequence.sample(other),sign);
+  }
+
+  function drawFrame(frame) {
+    if (closed) throw new Error('종료한 스튜디오입니다.');
+    const seconds = timeAt(frame,profile);
+    if (reference) return drawAt(seconds);
+    const s = sampleFilm(film,frame);
+    const { startFrame:start, endFrame:end } = film.cuts[s.part];
+    const { other, sign } = shutterRange({t:frame},{start,end},exposure);
+    return draw(s,sampleFilm(film,other),sign);
+  }
+
+  function draw(s,adjacent,sign) {
+    positionCamera(second,adjacent);
+    product.apply(s);
+    const pose = s;
+    positionCamera(camera,pose);
     u.t.value = s.t;
     u.light.value = s.light;
     u.section.value = s.part;
@@ -91,9 +103,9 @@ export function createStudio(canvas, project, quality = 'preview') {
 
   resize(live ? canvas.clientWidth || 960 : profile.width, live ? canvas.clientHeight || 540 : profile.height);
   return {
-    context, product, lights, profile, issues: title.issues, camera,
-    drawFrame: frame => drawAt(timeAt(frame, profile)), drawAt, resize, dispose,
-    heroFrame: Math.round(sequence.hero / sequence.duration * profile.frameCount),
-    markers: sequence.markers.map(t => t / rate),
+    context, product, lights, profile, film, issues: [...(film?.issues || []),...title.issues], camera,
+    drawFrame, drawAt, resize, dispose,
+    heroFrame: reference ? Math.round(sequence.hero * profile.fps) : film.heroFrame,
+    markers: reference ? [...sequence.markers] : film.cuts.map(c => c.startFrame/profile.fps),
   };
 }

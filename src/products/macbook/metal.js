@@ -20,6 +20,8 @@ float edgeHole(vec3 p){
 `;
 const shader=`
 uniform sampler2D legends,grainMap,emission;
+uniform vec3 lightTint;
+uniform float keyLight;
 uniform vec3 tint,finish;uniform float spec,gloss;
 float rect(float a,float w,float falloff){return 1.-smoothstep(w,w+falloff,abs(a));}
 // A rectangular emitter projected onto the reflection vector. Tangent and
@@ -69,7 +71,7 @@ void main(){
  vec3 grain=texture2D(grainMap,metalUV*.181).rgb-.5;
  float tooth=texture2D(grainMap,metalUV*vec2(.009,.111)).g-.5;
  float micro=.043*grain.r+.014*tooth+.009*grain.b;
- float rimA=panel(r,vec3(-.95,.68,-.51),vec2(.061,1.34),vec2(.29,.45));
+ float rimA=panel(r,vec3(-.95+.48*keyLight,.68,-.51),vec2(.061,1.34),vec2(.29,.45));
  float rimB=panel(r,vec3(.86,.18,.54),vec2(.035,.98),vec2(.154,.45));
  float white=gauss(r.y-.63,.048)+gauss(r.y+.12,.033)*.48+.59*gauss(r.y-.292,.026);
  float strip=gauss(r.x-.29*r.z+P.x*.031+.76-.36*light,.244);
@@ -209,6 +211,7 @@ void main(){
  #if defined(COVER) || defined(BASE) || defined(PAD)
    c*=finish;
  #endif
+ if(keyLight!=0.)c=c*(.44+.56*lightTint)+.085*fres*lightTint;
  c*=.22+.78*smoothstep(.079,.566,P.y);
  gl_FragColor=vec4(clamp(c,vec3(.002),vec3(1.)),1.);
 }`;

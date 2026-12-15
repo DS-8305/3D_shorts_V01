@@ -36,9 +36,9 @@ function* wrap(text, width, measure, breakWords) {
   }
 }
 
-export function layoutBrand(brand, { x = 0, y = 0, width, height }, metrics) {
+export function layoutBrand(brand, { x = 0, y = 0, width, height }, metrics, maxBase = 96) {
   const minimum = 12;
-  const maximum = Math.min(96, Math.floor(height / 7));
+  const maximum = Math.min(maxBase, Math.floor(height / 7));
   let overflow = 'productName';
   // Prefer whole words even if that means reducing the font a little.
   function* candidates() {

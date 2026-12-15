@@ -42,7 +42,7 @@
 
 최초 계획의 `3d-ad-studio/`에 해당하는 폴더가 이 저장소 `3D_shorts_V01/`이다. `reference/manifest.json`에는 원본 38개 항목의 해시와 보관 여부가 들어 있다. 재빌드할 HTML 2개와 기존 프로젝트의 `.gitignore`를 제외한 35개 파일을 `reference/v2/`에 보관한다.
 
-`src/project/`는 설정 검증, 인코딩, 프레임 규격과 시드를 담당한다. `direction.duration`이 숫자일 때 일반 규격을 적용한다. 비교 전용 값 `"v2"`는 16:9, 120fps만 허용하고 정확히 2,492프레임을 사용한다. v0 시험 초안은 `video`를 v1의 `output`으로 옮긴다. 아직 수동 연출 데이터는 빈 배열만 받는다.
+`src/project/`는 설정 검증, 인코딩, 프레임 규격과 시드를 담당한다. `direction.duration`이 숫자일 때 일반 규격을 적용한다. 비교 전용 값 `"v2"`는 16:9, 120fps만 허용하고 정확히 2,492프레임을 사용한다. v0 시험 초안은 `video`를 v1의 `output`으로 옮긴다. 일반 광고는 카메라 편집 키를 받으며 V2 기준 모드는 원래 카메라를 사용한다.
 
 `src/brand/`는 실제 글자 폭과 줄 높이로 문구를 배치한다. 한 항목이 세 줄을 넘거나 최소 글자 크기에서 상자를 벗어나면 경고한다. `src/review/`는 상품별 편집 상태, 시간 이동, 3D 미리보기, 타이틀과 V2 비교를 담당한다. 비교 화면의 왼쪽은 보관한 원본이고 오른쪽은 같은 시각에 그린 장면이다.
 
@@ -51,9 +51,26 @@
 - `src/engine/studio.js`의 `createStudio(canvas, project, quality)`는 제품 ID로 인스턴스를 만든다. 각 캔버스가 장면, 셰이더 값, 렌즈와 반사 버퍼를 소유한다. `drawFrame(index)`와 `drawAt(seconds)`는 같은 장면 평가 경로를 사용한다. `resize`는 미리보기 크기를 조절하고 `output`에서는 설정 해상도를 유지한다. 교체 시 `dispose()`를 호출한다.
 - 치수 입력은 mm이며 세계 좌표 1단위는 1cm다. +X는 오른쪽, +Y는 위, +Z는 정면 카메라 쪽이다. 캔은 Y축을 중심으로 회전하고 노트북 힌지는 X축 음의 방향으로 열린다. 함께 움직이는 형상끼리만 병합한다.
 - `src/products/catalog.js`에 상품 ID, 이름, 기본 치수와 색을 넣는다. `src/products/index.js`에서 `{ id, defaults, validate, create }`를 등록한다. 등록 중복과 잘못된 옵션은 생성 전에 검사한다. [캔과 크림 용기](src/products/packaging/index.js)를 예시로 쓸 수 있다.
-- `create(context, options)`가 반환할 필수 항목은 `root`, `bounds`, `anchors.full`, `actions`, `apply`, `dispose`다. 재생 가능한 상품에는 `sequence`에 길이, 컷 경계, 시각별 상태 함수, 대표 시점과 표식(`duration, cuts, sample, hero, markers`)을 정의한다. 매 시각에 관절과 경계를 다시 계산해야 역순 이동도 일치한다.
+- `create(context, options)`가 반환할 필수 항목은 `root`, `bounds`, `anchors.full`, `actions`, `apply`, `dispose`다. 일반 광고용 촬영 지점, 동작과 최대 이동 경계는 [상품별 촬영 정보](src/products/shots.js)에 정의한다. 원본 시간표인 `sequence`는 V2 비교에서만 사용한다. 매 시각에 관절과 경계를 다시 계산해야 역순 이동도 일치한다.
 - 전체 컷의 `fitCamera`는 경계 상자의 여덟 모서리와 제목 여백을 기준으로 거리를 조정한다. 접사는 `detail`로 구분한다. `support`는 바닥 접점, `look`은 조명과 배경, `motion`은 셔터 구간 양쪽 자세를 제공한다. 부팅과 화면 반사 처리는 노트북 모듈에서만 생성한다.
 - 상품별 기본 JSON을 `fixtures/projects/`와 `src/review/app.js`의 편집 목록에 추가하고 선택 이미지 생성과 포함 경로를 `test/renderer-browser.js`, `tools/compare-reference.mjs`, `tools/build-review.mjs`에서 확인한다. 실제 렌더링과 프로젝트 저장·복구를 모두 검사한다.
+
+### 일반 광고의 자동 연출
+
+1. `src/presets/recipes.js`는 재생 시간, 화면비, 스타일과 배경만 교체한다. `compileFilm`은 상품 치수와 촬영 정보를 읽고 `planCuts`로 3·4·5·7·8컷을 구성한다. 5·10·15·20·30초에 각각 대응한다. 컷의 시작 프레임을 포함하고 끝 프레임은 제외한다.
+2. `resolveAnchor`는 전체, 표면, 특징, 브랜드와 세부 지점 중 하나를 고른다. 지원하지 않는 분리 동작은 전체 회전 컷으로 바꾸고 사유를 기록한다. 예시의 부품 분리는 외관을 보여 주는 콘셉트 연출이다.
+3. `sampleFilm`은 프레임과 컷에 따라 카메라와 제품 자세를 계산한다. 셔터를 위한 반 프레임도 같은 컷 안에서 평가한다. 회전은 짧은 방향으로 이어지며, 줌은 가장 좁은 화각에 맞추어 카메라 위치를 고정한다. 접사를 제외한 컷은 움직임 전체의 경계 상자를 사용한다.
+4. `planTitles`는 마지막 컷에서 최소 1초 동안 문구를 완전히 노출한다. 가로형은 왼쪽, 나머지는 상단에 여백을 두고, 여백이 부족하면 전용 끝 화면을 사용한다. 소리 사건은 `film.events`에 프레임 번호로 기록한다. 소리 합성은 후속 단계다.
+5. [장면표](src/direction/storyboard.js)는 브라우저 편집기와 검사 도구에서 공유한다. 각 컷의 시작·중간·마지막 프레임 번호와 촬영 정보를 반환한다.
+
+카메라 키는 `direction.overrides`에 저장한다. 다음은 전체 회전 컷이 시작되고 30프레임 뒤에 적용하는 예시다.
+
+```json
+[{"cutId":"orbit","frame":30,"yaw":12,"el":14,"fov":32,"focusOffset":0.4}]
+```
+
+- 회전각·높이각·화각은 도, 초점 보정은 cm다. 같은 컷과 프레임에 두 키를 둘 수 없다. 자동 키와 위치가 같으면 지정한 값이 우선한다.
+- 설정 변경으로 컷이 사라지거나 프레임 범위를 넘은 키는 프로젝트에 남기고 화면에 알린다. 접사 지점의 시야를 벗어난 각도도 적용을 보류한다. 다른 컷의 시간표와 키는 영향을 받지 않는다.
 
 ## 최초 기획의 폴더 구성
 

@@ -2,6 +2,8 @@ import can from '../../fixtures/projects/can.json';
 import cosmetic from '../../fixtures/projects/cosmetic.json';
 import { catalog } from '../products/catalog.js';
 import * as transport from './transport.js';
+import { attachStoryboard } from './storyboard.js';
+import { createDirectionPanel } from './direction.js';
 import standard from '../../fixtures/projects/mac-default.json';
 import reference from '../../fixtures/projects/mac-reference.json';
 import { decodeProject, encodeProject } from '../project/codec.js';
@@ -32,6 +34,8 @@ function selectView(view) {
   for (const tab of ['shot','title','live']) pressed(el(tab + 'Tab'), tab === view);
   el('stage').dataset.mode = view;
   el('transport').hidden = view !== 'live';
+  el('timeline').hidden = view !== 'live' || project.direction.duration==='v2';
+  el('openBoard').hidden = el('timeline').hidden;
   el('live').hidden = view === 'title';
   canvas.hidden = view !== 'title';
   for (const id of ['frame','split','compareBar','strip']) el(id).hidden = !comparison;
@@ -79,7 +83,7 @@ el('prev').onclick = () => showFrame(current - 1);
 el('next').onclick = () => showFrame(current + 1);
 el('wipe').oninput = () => el('stage').style.setProperty('--split', el('wipe').value + '%');
 document.addEventListener('keydown', event => {
-  if (event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (el('boardDialog').open || event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.code === 'Space' && mode === 'live' && !event.target.matches('button:focus-visible')) {
     event.preventDefault();
     transport.toggle();
@@ -116,6 +120,7 @@ function update() {
   const id = project.product.id;
   el('mode').hidden = id !== 'macbook';
   el('profile').disabled = v2;
+  panel.sync(project);
   el('finish').disabled = v2;
   el('finish').value = project.product.options.color;
   el('stage').dataset.product = id;
@@ -155,7 +160,10 @@ function refresh(delayed = false) {
     transport.close();
     return;
   }
-  const showWarnings = issues => { if (issues.length) displayIssues(issues); };
+  const showWarnings = issues => {
+    const warnings=issues.filter(i=>i.path.startsWith('brand.'));
+    if (warnings.length) displayIssues(warnings);
+  };
   if (delayed) return transport.schedule(structuredClone(project), showWarnings);
   showWarnings(transport.render(project));
 }
@@ -229,6 +237,7 @@ el('file').onchange = async event => {
   try {
     const parsed = decodeProject(await file.text());
     if (Array.isArray(parsed)) return displayIssues(parsed);
+    panel.forget(parsed.product.id);
     loadProject(parsed);
   } catch {
     displayIssues([{ path: 'JSON', reason: '파일을 읽을 수 없습니다.', hint: '다른 파일을 선택하세요.' }]);
@@ -244,4 +253,14 @@ el('save').onclick = () => {
 };
 
 
+const panel = createDirectionPanel({
+  read:()=>project,
+  change(next,frame) {
+    project=next;
+    selectView('live');
+    if (frame!==undefined && !el('save').disabled) transport.jump(frame);
+  },
+});
+
+attachStoryboard();
 loadProject(can);

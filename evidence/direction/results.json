@@ -1,0 +1,869 @@
+{
+  "browser": "158.0.8127.108",
+  "timelines": 480,
+  "boards": [
+    {
+      "path": "evidence/direction/can-reveal.jpg",
+      "sha256": "de2d530c2e5600c5e471e764c4d5fe804056c75c76ab082022a33c10ddb58091",
+      "heading": "스파클링 캔 · 5초 세로 공개",
+      "recipe": "reveal",
+      "product": "can",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "캔 윗면",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 53,
+          "frames": [
+            0,
+            26,
+            52
+          ]
+        },
+        {
+          "id": "action",
+          "label": "회전",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "캔 회전",
+          "startFrame": 53,
+          "endFrame": 151,
+          "frames": [
+            53,
+            101,
+            150
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 300,
+          "frames": [
+            151,
+            225,
+            299
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/can-intro.jpg",
+      "sha256": "82778c25db8a819a35bae2e7e535a6b00174170c3e565acd717b9d01726e0865",
+      "heading": "스파클링 캔 · 15초 제품 소개",
+      "recipe": "intro",
+      "product": "can",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "캔 윗면",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 165,
+          "frames": [
+            0,
+            82,
+            164
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "유자 무늬",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 165,
+          "endFrame": 305,
+          "frames": [
+            165,
+            234,
+            304
+          ]
+        },
+        {
+          "id": "action",
+          "label": "한 바퀴",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "캔 회전",
+          "startFrame": 305,
+          "endFrame": 484,
+          "frames": [
+            305,
+            394,
+            483
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "전경",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 484,
+          "endFrame": 648,
+          "frames": [
+            484,
+            565,
+            647
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 648,
+          "endFrame": 900,
+          "frames": [
+            648,
+            773,
+            899
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/can-demo.jpg",
+      "sha256": "586bf50ab33c6b89f3209408ef0c8ed9f9aaaae57a7e51bedd9ff7b0fecae4cf",
+      "heading": "스파클링 캔 · 30초 상세 시연",
+      "recipe": "demo",
+      "product": "can",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "캔 윗면",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 151,
+          "frames": [
+            0,
+            75,
+            150
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "유자 무늬",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 279,
+          "frames": [
+            151,
+            214,
+            278
+          ]
+        },
+        {
+          "id": "parts",
+          "label": "둘러보기",
+          "target": "전체",
+          "reason": "부품 분리 동작을 지원하지 않아 상품 전체를 도는 컷으로 바꿨습니다.",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 279,
+          "endFrame": 523,
+          "frames": [
+            279,
+            400,
+            522
+          ]
+        },
+        {
+          "id": "action",
+          "label": "한 바퀴",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "캔 회전",
+          "startFrame": 523,
+          "endFrame": 849,
+          "frames": [
+            523,
+            685,
+            848
+          ]
+        },
+        {
+          "id": "feature",
+          "label": "특징",
+          "target": "금속 링",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 849,
+          "endFrame": 1040,
+          "frames": [
+            849,
+            944,
+            1039
+          ]
+        },
+        {
+          "id": "brand",
+          "label": "브랜드",
+          "target": "라벨",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 1040,
+          "endFrame": 1191,
+          "frames": [
+            1040,
+            1115,
+            1190
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "전경",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 1191,
+          "endFrame": 1448,
+          "frames": [
+            1191,
+            1319,
+            1447
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 1448,
+          "endFrame": 1800,
+          "frames": [
+            1448,
+            1623,
+            1799
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "path": "parts",
+          "reason": "부품 분리 동작을 지원하지 않아 상품 전체를 도는 컷으로 바꿨습니다.",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "path": "evidence/direction/cosmetic-reveal.jpg",
+      "sha256": "c7c7ea780e08c4fb0807cf4c9e80a107fbc728a29bd0a2ce357ea656163e03c3",
+      "heading": "크림 용기 · 5초 세로 공개",
+      "recipe": "reveal",
+      "product": "cosmetic",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "뚜껑 테두리",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 53,
+          "frames": [
+            0,
+            26,
+            52
+          ]
+        },
+        {
+          "id": "action",
+          "label": "열기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "뚜껑 열기",
+          "startFrame": 53,
+          "endFrame": 151,
+          "frames": [
+            53,
+            101,
+            150
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 300,
+          "frames": [
+            151,
+            225,
+            299
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/cosmetic-intro.jpg",
+      "sha256": "09fdbc128fa1fd3436fa368d05b6e6f5046d6da2e4baa6dc356d6475de064556",
+      "heading": "크림 용기 · 15초 제품 소개",
+      "recipe": "intro",
+      "product": "cosmetic",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "뚜껑 테두리",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 165,
+          "frames": [
+            0,
+            82,
+            164
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "하단 각인",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 165,
+          "endFrame": 305,
+          "frames": [
+            165,
+            234,
+            304
+          ]
+        },
+        {
+          "id": "action",
+          "label": "열기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "뚜껑 열기",
+          "startFrame": 305,
+          "endFrame": 484,
+          "frames": [
+            305,
+            394,
+            483
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "회전",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 484,
+          "endFrame": 648,
+          "frames": [
+            484,
+            565,
+            647
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 648,
+          "endFrame": 900,
+          "frames": [
+            648,
+            773,
+            899
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/cosmetic-demo.jpg",
+      "sha256": "a94342409558915a0650bdcf6274b83dcd78d011aec647cc409acf588284b719",
+      "heading": "크림 용기 · 30초 상세 시연",
+      "recipe": "demo",
+      "product": "cosmetic",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "뚜껑 테두리",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 151,
+          "frames": [
+            0,
+            75,
+            150
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "하단 각인",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 279,
+          "frames": [
+            151,
+            214,
+            278
+          ]
+        },
+        {
+          "id": "parts",
+          "label": "둘러보기",
+          "target": "전체",
+          "reason": "부품 분리 동작을 지원하지 않아 상품 전체를 도는 컷으로 바꿨습니다.",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 279,
+          "endFrame": 523,
+          "frames": [
+            279,
+            400,
+            522
+          ]
+        },
+        {
+          "id": "action",
+          "label": "열기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "뚜껑 열기",
+          "startFrame": 523,
+          "endFrame": 849,
+          "frames": [
+            523,
+            685,
+            848
+          ]
+        },
+        {
+          "id": "feature",
+          "label": "특징",
+          "target": "크림 질감",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "내용물",
+          "startFrame": 849,
+          "endFrame": 1040,
+          "frames": [
+            849,
+            944,
+            1039
+          ]
+        },
+        {
+          "id": "brand",
+          "label": "브랜드",
+          "target": "라벨",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "뚜껑 닫기",
+          "startFrame": 1040,
+          "endFrame": 1191,
+          "frames": [
+            1040,
+            1115,
+            1190
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "회전",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 1191,
+          "endFrame": 1448,
+          "frames": [
+            1191,
+            1319,
+            1447
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 1448,
+          "endFrame": 1800,
+          "frames": [
+            1448,
+            1623,
+            1799
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "path": "parts",
+          "reason": "부품 분리 동작을 지원하지 않아 상품 전체를 도는 컷으로 바꿨습니다.",
+          "hint": ""
+        }
+      ]
+    },
+    {
+      "path": "evidence/direction/macbook-reveal.jpg",
+      "sha256": "3cabf5c0d9fd45c872236b9b949df2a49e306a62fffacf35bcbce2ebba5c7f90",
+      "heading": "노트북 · 5초 세로 공개",
+      "recipe": "reveal",
+      "product": "macbook",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "상판 로고",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 53,
+          "frames": [
+            0,
+            26,
+            52
+          ]
+        },
+        {
+          "id": "action",
+          "label": "펼치기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "펼치기",
+          "startFrame": 53,
+          "endFrame": 151,
+          "frames": [
+            53,
+            101,
+            150
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 300,
+          "frames": [
+            151,
+            225,
+            299
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/macbook-intro.jpg",
+      "sha256": "ff9667490df9f48caf9a68353dc8a0104aced2daa0f32a0cbd053ffbcb3e099e",
+      "heading": "노트북 · 15초 제품 소개",
+      "recipe": "intro",
+      "product": "macbook",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "상판 로고",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 165,
+          "frames": [
+            0,
+            82,
+            164
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "포트",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 165,
+          "endFrame": 305,
+          "frames": [
+            165,
+            234,
+            304
+          ]
+        },
+        {
+          "id": "action",
+          "label": "펼치기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "펼치기",
+          "startFrame": 305,
+          "endFrame": 484,
+          "frames": [
+            305,
+            394,
+            483
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "회전",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 484,
+          "endFrame": 648,
+          "frames": [
+            484,
+            565,
+            647
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 648,
+          "endFrame": 900,
+          "frames": [
+            648,
+            773,
+            899
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "path": "evidence/direction/macbook-demo.jpg",
+      "sha256": "612ea981f8fa61d10aaab12e5726381c48a18c9f9d53f83a42b515207b7459a2",
+      "heading": "노트북 · 30초 상세 시연",
+      "recipe": "demo",
+      "product": "macbook",
+      "rows": [
+        {
+          "id": "intro",
+          "label": "도입",
+          "target": "상판 로고",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 0,
+          "endFrame": 151,
+          "frames": [
+            0,
+            75,
+            150
+          ]
+        },
+        {
+          "id": "detail",
+          "label": "접사",
+          "target": "포트",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 151,
+          "endFrame": 279,
+          "frames": [
+            151,
+            214,
+            278
+          ]
+        },
+        {
+          "id": "parts",
+          "label": "분리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "분리·복귀",
+          "startFrame": 279,
+          "endFrame": 523,
+          "frames": [
+            279,
+            400,
+            522
+          ]
+        },
+        {
+          "id": "action",
+          "label": "펼치기",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "펼치기",
+          "startFrame": 523,
+          "endFrame": 849,
+          "frames": [
+            523,
+            685,
+            848
+          ]
+        },
+        {
+          "id": "feature",
+          "label": "특징",
+          "target": "키캡",
+          "reason": "",
+          "moveLabel": "접사",
+          "actionLabel": "정지",
+          "startFrame": 849,
+          "endFrame": 1040,
+          "frames": [
+            849,
+            944,
+            1039
+          ]
+        },
+        {
+          "id": "brand",
+          "label": "브랜드",
+          "target": "화면",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 1040,
+          "endFrame": 1191,
+          "frames": [
+            1040,
+            1115,
+            1190
+          ]
+        },
+        {
+          "id": "orbit",
+          "label": "회전",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "회전",
+          "actionLabel": "전체",
+          "startFrame": 1191,
+          "endFrame": 1448,
+          "frames": [
+            1191,
+            1319,
+            1447
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "마무리",
+          "target": "전체",
+          "reason": "",
+          "moveLabel": "줌",
+          "actionLabel": "정지",
+          "startFrame": 1448,
+          "endFrame": 1800,
+          "frames": [
+            1448,
+            1623,
+            1799
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "playback": [
+    {
+      "product": "can",
+      "recipe": "reveal",
+      "seconds": 5,
+      "elapsedMs": 5013,
+      "draws": 300,
+      "largestGap": 1,
+      "cuts": [
+        "intro",
+        "action",
+        "hero"
+      ]
+    },
+    {
+      "product": "cosmetic",
+      "recipe": "demo",
+      "seconds": 30,
+      "elapsedMs": 30016,
+      "draws": 1799,
+      "largestGap": 2,
+      "cuts": [
+        "intro",
+        "detail",
+        "parts",
+        "action",
+        "feature",
+        "brand",
+        "orbit",
+        "hero"
+      ]
+    }
+  ],
+  "styles": {
+    "path": "evidence/direction/styles.jpg",
+    "sha256": "cf0476b4b6369a32dd115f9a20ecfdfcb731a55ba1fc000bde410f95ffbe63a6"
+  },
+  "titles": {
+    "path": "evidence/direction/titles.jpg",
+    "sha256": "047893cb765961630a8d56554cf814d69c7eb53e68265192b9d32a5986de45d6"
+  }
+}

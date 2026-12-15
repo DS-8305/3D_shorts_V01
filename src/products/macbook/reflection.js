@@ -9,7 +9,7 @@ export function updateDisplay(instance, sample) {
   }
   return {
     glow: sample.desktop * sample.power > 0,
-    keys: ['unfold', 'keys'].includes(sample.name) || (sample.name === 'desktop' && sample.desktop < 1),
+    keys: ['unfold', 'keys', 'action', 'feature'].includes(sample.name) || (sample.name === 'desktop' && sample.desktop < 1),
   };
 }
 

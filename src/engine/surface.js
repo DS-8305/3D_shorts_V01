@@ -3,6 +3,7 @@ import * as T from 'three';
 // Each studio owns its uniforms and textures, even with multiple WebGL canvases.
 export function createSurface() {
   return {
+    keyLight: { value:0 }, lightTint:{value:new T.Vector3(1,1,1)},
     t: { value: 0 }, light: { value: 0 }, desk: { value: 0 }, open: { value: 0 },
     mirror: { value: 0 }, section: { value: 0 }, viewport: { value: new T.Vector2() },
     legends: { value: null }, grainMap: { value: finishMap() },

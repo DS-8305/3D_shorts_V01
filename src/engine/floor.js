@@ -1,6 +1,8 @@
+import { backdropShader } from './backdrop.js';
 export const floorShader=`
 varying vec2 uv0;
-uniform float fH,desk,section,light,aspect,roundBase,packaging;
+uniform float fH,desk,section,light,aspect,roundBase,mode,keyLight;
+uniform vec3 lightTint;
 uniform vec3 origin,backdrop;
 uniform vec2 scale;
 uniform sampler2D reflection;
@@ -24,13 +26,7 @@ void main(){
  c+=desk*(vec3(.005,.061,.145)*bulb(vec2((a.x+.394)*2.86,(uv.y-.28)*6.1))+
      vec3(.145,.054,.012)*bulb(vec2((a.x-.47)*3.31,(uv.y-.272)*6.88)));
  c+=vec3(.027,.035,.047)*bulb(vec2(a.x*1.73,(uv.y-.168)*6.93));
- if(packaging>.5){
-   vec2 pos=vec2(a.x,uv.y-.46);
-   float spot=bulb((pos-vec2(.08-.16*light,.06))*vec2(2.8,2.05));
-   float stage=bulb(vec2(pos.x*1.6,(pos.y+.29)*6.3));
-   c=vec3(.031,.036,.051)+backdrop*(.25+.51*spot+.25*stage);
-   c+=vec3(.12,.11,.14)*spot+vec3(.08)*stage;
- }
+ ${backdropShader}
  if(ray.y<0.){
    vec2 at=(cameraPosition.xz-origin.xz-(cameraPosition.y-origin.y)*ray.xz/ray.y)/scale;
    vec2 d=abs(at)-vec2(14.92,10.05);
@@ -46,10 +42,11 @@ void main(){
    float fade=smoothstep(-.05,.65,edge)*exp(-max(0.,edge)*.071);
    float mip=clamp(.91+max(0.,edge)*.235,.91,5.5);
    vec3 ref=textureLod(reflection,vec2(1.-uv.x,uv.y),mip).rgb;
-   c+=ref*fade*(.288+.153*exp(-abs(edge)*.37));
+   if(mode>2.5)c-=vec3(.088)*fade*max(max(ref.r,ref.g),ref.b);
+   else c+=ref*fade*(.288+.153*exp(-abs(edge)*.37));
  }
  float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5;
- c*=1.-.32*smoothstep(.61,1.08,length(a));
+ c*=1.-(mode>2.5?.031:.32)*smoothstep(.61,1.08,length(a));
  c+=grain*.008;
  gl_FragColor=vec4(c,1.);
 }`;

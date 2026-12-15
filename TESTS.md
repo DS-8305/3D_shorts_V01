@@ -2,6 +2,17 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S030
+
+[검토 기록](evidence/direction/review.md) · [세 상품의 장면표](evidence/direction/index.html) · [시간표 경계](evidence/direction/profiles.json) · [장면과 재생 측정](evidence/direction/results.json)
+
+2026-12-15에 S001–S030의 31개 테스트가 통과했다. 이 중 S021–S030은 10개다. 실패·생략은 0건이다.
+
+- `node --test test/plan/03-direction.test.mjs`는 촬영 지점 대체, 컷 연결, 카메라 키와 자세, 부품 복귀, 스타일, 한글 제목과 레시피를 검사한다. 세 상품 각각 160가지 표준 규격의 시간표와 보관한 장면표 해시도 확인한다.
+- `npm run check:direction`은 480개의 모든 프레임에 대해 시간표와 카메라를 계산한다. 실제 브라우저에서는 레시피 9개 조합, 48컷의 시작·중간·끝과 역탐색, 검은 상품의 스타일·배경 9종, 긴 한글 이름의 화면비 4종을 그린다. 5초와 30초를 실시간으로 재생하고 컷 순서와 반복 시간을 확인한다.
+- `npm run check:review`는 새 HTML의 상품·레시피 교체, 카메라 잠금·초기화, 길이 변경 경고, JSON 왕복, 축소판 이동과 모바일 장면표를 확인한다. V2 비교와 원본 재생도 회귀 검사에 포함한다.
+- 위 검사는 일반 광고의 자동 연출을 확인한다. 이전에 보류한 V2 사람 검수는 [진행 기록](PROGRESS.md)에 남겨 두었다.
+
 ## S020
 
 2026-12-14에 Chrome 158의 WebGL 2에서 검사했다. S001–S020의 테스트 21개가 통과했다. 실패와 생략은 없었다. 저장된 결과를 확인하는 `npm test`와 실제 장면을 다시 그리는 `npm run check:renderer`를 구분해 실행했다.

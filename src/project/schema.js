@@ -1,3 +1,5 @@
+import { overrideIssues } from '../direction/overrides.js';
+import { styles, backgrounds } from '../direction/looks.js';
 import { profileIssues } from './profile.js';
 import { isUint32 } from './seed.js';
 import { catalog } from '../products/catalog.js';
@@ -49,12 +51,11 @@ export function parseProject(raw) {
     requireValue('brand.color', color(brand.color), '#RRGGBB 형식으로 입력하세요.');
   }
   if (fields('direction', direction, ['duration', 'style', 'background', 'overrides'])) {
-    requireValue('direction.style', ['minimal', 'luxury', 'future'].includes(direction.style),
+    requireValue('direction.style', Object.keys(styles).includes(direction.style),
       'minimal, luxury, future 중 하나를 선택하세요.');
-    requireValue('direction.background', ['black', 'white', 'gradient'].includes(direction.background),
+    requireValue('direction.background', Object.keys(backgrounds).includes(direction.background),
       'black, white, gradient 중 하나를 선택하세요.');
-    requireValue('direction.overrides', Array.isArray(direction.overrides) && direction.overrides.length === 0,
-      '수동 연출 지원 전에는 빈 배열을 사용하세요.');
+    issues.push(...overrideIssues(direction.overrides,direction.duration==='v2'));
   }
   if (fields('audio', audio, ['track', 'musicGain', 'fxGain', 'muted'])) {
     requireValue('audio.track', ['pulse', 'ambient'].includes(audio.track), 'pulse 또는 ambient를 선택하세요.');

@@ -24,7 +24,7 @@ export function lightStudio(context, look, bounds) {
     section: u.section, light: u.light, origin: { value: origin }, aspect: { value: 1 },
     scale: { value: size.clone().divide(new T.Vector2(32,22.2)) },
     roundBase: { value: Number(Boolean(look.roundBase)) },
-    packaging: { value: Number(Boolean(look.backdrop)) },
+    mode: {value:look.mode ?? (look.backdrop ? 1 : 0)}, keyLight:u.keyLight, lightTint:u.lightTint,
     backdrop: { value: new T.Vector3(...(look.backdrop || [0,0,0])) },
   };
   const floor = pass(floorShader, vars);

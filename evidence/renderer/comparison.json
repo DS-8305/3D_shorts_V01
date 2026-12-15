@@ -17,63 +17,63 @@
   "contact": [
     {
       "height": 0,
-      "near": 66,
-      "outside": 108
+      "near": 63,
+      "outside": 94
     },
     {
       "height": 3,
-      "near": 66,
-      "outside": 108
+      "near": 63,
+      "outside": 94
     }
   ],
   "samples": {
     "can": {
       "path": "evidence/renderer/can.jpg",
-      "sha256": "3fe9787444de0ad800340cab6c21e932f1866f9e5948f18f4c4529c0f2e72723"
+      "sha256": "6225269dd369a8ea46a4d48c0ea222fa1c43692989b13a448a1f828ccd55ddf7"
     },
     "can-tab": {
       "path": "evidence/renderer/can-tab.jpg",
-      "sha256": "aaa5eabb308c931d09156905e6502d9e8dbfc39437b1c2d5c9402c7cff29958a"
+      "sha256": "d0440942376435341c6c528e4ca002e9ddc5d8107bb77435279ac7742bcbf883"
     },
     "can-spin": {
       "path": "evidence/renderer/can-spin.jpg",
-      "sha256": "32954e844e0c90f5054f53413852c2693319aa4361154b331aa0936602bac946"
+      "sha256": "16665a8bd6f0114610d39c739b69659f6c5ef36e01a6e46f060ceea3a3720db3"
     },
     "cream": {
       "path": "evidence/renderer/cream.jpg",
-      "sha256": "4aecbb0980c0a2fb36e853954cb668cba65869b3a9d5b15b0bc88c350e858f6e"
+      "sha256": "06e3a1e43eca95a3d26664470433e5078f46251378600a9d7d9e81b6321a63f1"
     },
     "open": {
       "path": "evidence/renderer/open.jpg",
-      "sha256": "00dbd301c44caea2a505f168a0ea24f0f9171825086541fa4205fbd61e5b33a8"
+      "sha256": "522307508728c6cc6dd1bdea73fc91bd9b92e92b5f0ef90d7f4bdb8e741d9dab"
     },
     "frame-16x9": {
       "path": "evidence/renderer/frame-16x9.jpg",
-      "sha256": "de6c9106fe74522efb21844d3405bac421fbe959251a4ff49e9775a2e72878f2"
+      "sha256": "cc9229f62752061832dc6b5834813ab94a4766cd373e85d78ed119f6d9be4c03"
     },
     "frame-9x16": {
       "path": "evidence/renderer/frame-9x16.jpg",
-      "sha256": "24e885928a381322f3dfc4c4b6e6f991a5171a886d11c6edd1701ab066c88df4"
+      "sha256": "f2c08201c89a3b64ed824b6f44df5ccced0703f880ebfbf030fa603721e2ea54"
     },
     "frame-1x1": {
       "path": "evidence/renderer/frame-1x1.jpg",
-      "sha256": "31aefe4d894c14529f469992b94dcede9449c2499c28533f2b0877273208c733"
+      "sha256": "2ce05bd7aff9b03105cfd023d8cd938985d8e1cb3e42b34895422b8b790390ff"
     },
     "frame-4x5": {
       "path": "evidence/renderer/frame-4x5.jpg",
-      "sha256": "f4f0e458dbcc04a11c551932ba0663f0addb33d53a8588c13a1776ec333a0b64"
+      "sha256": "34e206df352b26e3cddfe94ec490570cefa691e3178d3c2592c7fa4f1b9f6624"
     },
     "icon-can": {
       "path": "evidence/renderer/icon-can.jpg",
-      "sha256": "e3c7dbc06865fad33223bad7f563422971b91e1bd0ddacf2e7fcba0d69ead5d3"
+      "sha256": "9f6f8241b473483517bb14a2635e4e6a37802bc9135e6df7369366c3226c8226"
     },
     "icon-cream": {
       "path": "evidence/renderer/icon-cream.jpg",
-      "sha256": "f3f95950b1ee5cf56dd18c7e3651304d9ea9a7c1851a82379419bc1ff94a75ca"
+      "sha256": "50473e44b0ef377824a9e2c6a9ba959fef72c914b42ae9de7dfe2b895dc167d1"
     },
     "icon-mac": {
       "path": "evidence/renderer/icon-mac.jpg",
-      "sha256": "ed535f9d43ebd8dda8147be839aeb8cdc81249250a7c30870caccea1e15673ae"
+      "sha256": "c37b96edbd906f149041e9e4b76dc1152e4e7d60c4a24f489917c69d9a548d23"
     }
   },
   "browser": "158.0.8127.108",

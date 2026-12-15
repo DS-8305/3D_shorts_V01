@@ -5,9 +5,10 @@ const canvas = el('live');
 const seek = el('seek');
 const run = el('run');
 let studio, frame = 0, task, started, timer;
-let showFromStart = true;
+let showFromStart = true, frameListener;
+export function onFrame(callback) { frameListener=callback; }
 
-function pause() {
+export function pause() {
   cancelAnimationFrame(task);
   task = null;
   run.setAttribute('aria-label', '재생');
@@ -18,7 +19,8 @@ function display(frameIndex) {
   if (!studio) return;
   frame = frameIndex;
   const { fps, duration } = studio.profile;
-  studio.drawFrame(frame);
+  const pose=studio.drawFrame(frame);
+  if (studio.film) frameListener?.(studio.film,pose);
   seek.value = frame;
   seek.style.setProperty('--position', 100 * frame / Number(seek.max) + '%');
   el('clock').textContent = (frame / fps).toFixed(2) + ' / ' + duration.toFixed(2) + ' s';
@@ -53,6 +55,7 @@ export function close() {
   pause();
   studio?.dispose();
   studio = null;
+  el('openBoard').disabled=true;
   el('renderError').hidden = true;
 }
 
@@ -76,6 +79,7 @@ export function render(project, seconds) {
     } else {
       seek.max = studio.profile.frameCount - 1;
       frame = studio.heroFrame;
+      el('openBoard').disabled=!studio.film;
       showFromStart = true;
       resize();
       if (studio.issues.length) return studio.issues;
@@ -89,9 +93,22 @@ export function render(project, seconds) {
   return [];
 }
 
+// Thumbnails share the live scene. Never advance playback or leave it at
+// storyboard resolution when the viewer returns to the edit.
+export function withPreview(draw) {
+  if (!studio?.film) return;
+  pause();
+  try {
+    draw(studio,canvas);
+  } finally {
+    resize();
+  }
+}
+
 export function schedule(project, onIssues) {
   clearTimeout(timer);
   pause();
+  el('openBoard').disabled=true;
   timer = setTimeout(() => onIssues(render(project)), 220);
 }
 

@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-14 KST · 0.2.0 · S020까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `8e2f452` |
-| 완료 | **17/100** · S001–003, S005–009, S011–019 |
+| 기록 기준 | 2026-12-15 KST · 0.3.0 · S030까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `57ddcea` |
+| 완료 | **27/100** · S001–003, S005–009, S011–019, S021–030 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | S001–S020 테스트 21/21, V2 단위 11/11, V2 브라우저 2/2, [새 렌더러의 비교 및 재생](evidence/renderer/comparison.json), 오프라인 HTML의 데스크톱과 모바일 화면 검사 통과 |
+| 실제 검사 | 테스트 31/31, [시간표 480개](evidence/direction/profiles.json), [장면표 9개와 실제 재생](evidence/direction/review.md), [V2 기준 비교](evidence/renderer/comparison.json), 데스크톱과 모바일 화면 검사 통과 |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [쇼핑 쇼츠 스튜디오](preview/3D_shorts_V01.html) · 스파클링 캔, 크림 용기, 노트북의 3D 미리보기, 문구와 색상 편집, 설정 저장, [V2와 11장 비교](evidence/renderer/index.html) |
-| 이후 구간 | [S021부터 자동 연출](docs/superpowers/plans/03-direction.md#s021) 미착수. 신규 광고의 소리 합성과 MP4·PNG 출력은 후속 단계다. |
+| 구현 범위 | [스튜디오](preview/3D_shorts_V01.html) · 세 상품에 광고 레시피, 자동 연출, 스타일과 배경, 한글 제목, 카메라 키, 장면표와 JSON 저장·복구 |
+| 이후 구간 | [S031부터 음향과 편집기](docs/superpowers/plans/04-editor.md#s031) 미착수. 새 광고의 소리 합성과 MP4·PNG 출력은 후속 단계다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -54,16 +54,16 @@
 
 ### 03 · 자동 연출과 카메라
 
-- [ ] [S021](docs/superpowers/plans/03-direction.md#s021) 제품별 촬영 지점과 대체 컷
-- [ ] [S022](docs/superpowers/plans/03-direction.md#s022) 길이별 컷 자동 배분
-- [ ] [S023](docs/superpowers/plans/03-direction.md#s023) 카메라 이동과 초점 보간
-- [ ] [S024](docs/superpowers/plans/03-direction.md#s024) 회전·접사·줌 연출
-- [ ] [S025](docs/superpowers/plans/03-direction.md#s025) 제품 동작과 분해 연출
-- [ ] [S026](docs/superpowers/plans/03-direction.md#s026) 스타일과 배경 프리셋
-- [ ] [S027](docs/superpowers/plans/03-direction.md#s027) 비율별 제목과 엔드카드
-- [ ] [S028](docs/superpowers/plans/03-direction.md#s028) 자동 연출과 수동 편집 결합
-- [ ] [S029](docs/superpowers/plans/03-direction.md#s029) 초보자용 광고 레시피 세 가지
-- [ ] [S030](docs/superpowers/plans/03-direction.md#s030) 연출 검수용 장면표
+- [x] [S021](docs/superpowers/plans/03-direction.md#s021) 제품별 촬영 지점과 대체 컷
+- [x] [S022](docs/superpowers/plans/03-direction.md#s022) 길이별 컷 자동 배분
+- [x] [S023](docs/superpowers/plans/03-direction.md#s023) 카메라 이동과 초점 보간
+- [x] [S024](docs/superpowers/plans/03-direction.md#s024) 회전·접사·줌 연출
+- [x] [S025](docs/superpowers/plans/03-direction.md#s025) 제품 동작과 분해 연출
+- [x] [S026](docs/superpowers/plans/03-direction.md#s026) 스타일과 배경 프리셋
+- [x] [S027](docs/superpowers/plans/03-direction.md#s027) 비율별 제목과 엔드카드
+- [x] [S028](docs/superpowers/plans/03-direction.md#s028) 자동 연출과 수동 편집 결합
+- [x] [S029](docs/superpowers/plans/03-direction.md#s029) 초보자용 광고 레시피 세 가지
+- [x] [S030](docs/superpowers/plans/03-direction.md#s030) 연출 검수용 장면표
 
 ### 04 · 음향과 초보자용 편집기
 
@@ -158,6 +158,15 @@
 
 ## 회차 일지
 
+### 2026-12-15 KST · 회차 03 · S021–S030
+
+- `57ddcea`에서 시작해 사용자가 지정한 S030까지 진행했다. [배포용 HTML](preview/3D_shorts_V01.html)의 SHA-256은 `0611e09d3a11608b249236f4938d5301d01d0e2cbb4c140ff330f21a78a71fca`다.
+- 세 상품의 촬영 지점과 동작을 분리했다. `src/direction/`에서 길이별 컷, 회전·접사·줌, 분리와 복귀, 스타일·배경, 제목, 카메라 키와 소리 표식을 구성한다. V2는 원래 비교 시간표를 유지했다.
+- [레시피](src/presets/recipes.js)는 5초 세로 공개, 15초 가로 소개와 30초 가로 시연 세 가지다. 카메라 키를 지정한 뒤 길이를 줄이면 적용할 수 없는 키를 표시하고 설정에 보존한다. [편집 화면](evidence/review.jpg)의 장면표에서 각 컷의 시작·중간·끝을 선택할 수 있다.
+- Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630에서 `npm test` 31개가 통과했고 실패·생략은 0건이다. `npm run check:renderer`로 V2 2,492장과 10컷, 원본 대조 11장을 다시 검사했다. `npm run check:review`에서 카메라 잠금·복구, 장면표 이동, 오프라인 재생과 모바일 화면을 확인했다.
+- `npm run check:direction`으로 480개 시간표의 프레임을 계산하고 9개 장면표를 렌더링했다. 가로 제목 줄바꿈과 크림 용기 뚜껑 연결을 고쳤다. 실제 5초와 30초 미리보기에서 각각 300장과 1,799장을 관측했다. [검토 기록](evidence/direction/review.md)과 [측정 결과](evidence/direction/results.json)에 한 프레임이 건너뛰어진 점을 기록했다.
+- S030은 이번 일반 광고의 시간표, 장면표, 재생 검사를 기준으로 확인했다. S004 사람 검수와 S010·S020 판정은 사용자 요청에 따라 보류했다. 오디오 생성과 파일 인코딩은 실행하지 않았다. 다음 검토 자료는 이 문서 상단, [자동 연출 카드](docs/superpowers/plans/03-direction.md), [장면표 모음](evidence/direction/index.html)이다.
+
 ### 2026-12-14 KST · 회차 02 · S011–S020
 
 - `8e2f452`에서 시작해 사용자가 지정한 S020까지 진행했다. 배포용 [HTML](preview/3D_shorts_V01.html)의 SHA-256은 `71343b2da7b3a28ebb3c49b390da2c6857a1ac76082f9c6a69ab253c8ea36ce4`이다.
@@ -202,3 +211,5 @@
 | 2026-12-14 | S004·S010 | 자동 검사와 사람 확인을 별도로 기록 | 사용자 요청으로 사람 검수 연기 | 두 장면을 검토한 뒤 S010의 선행 조건 확인 |
 | 2026-12-14 | S012·S019 | 상품 등록 예시를 캔과 크림 용기로 확장하고 세로 광고를 기본 화면으로 선택 | 여러 상품의 쇼핑 쇼츠를 만들려는 사용자 요구를 반영해 개발자가 두 예시 선정 | 문구·재질·회전·개폐·구도·저장과 복구 |
 | 2026-12-14 | S011–S020 | 선행 사람 검수 보류 중 공통 렌더러와 기술 검사를 진행 | 사용자 요청으로 S020까지 작업 | S004 검수 결과에 따라 S010과 S020의 판정 재검토 |
+| 2026-12-15 | S021–S030 | 일반 광고는 상품과 길이별 정수 프레임 시간표로 구성하고 V2는 기존 경로 유지 | 사용자가 요청한 여러 상품의 쇼핑 쇼츠에 공통 적용 | 세 상품의 시간표, 레시피, 제목, 카메라 편집과 원본 회귀 |
+| 2026-12-15 | S028·S030 | 기존 v1의 빈 편집 목록에 컷별 상대 프레임 키를 지원하고 스튜디오에서 장면표 확인 | 길이 변경 중 데이터 유실을 막고 편집한 광고를 직접 검토 | JSON 저장·복구, 범위 경고, 축소판 탐색 |

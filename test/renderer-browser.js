@@ -64,6 +64,10 @@ export function verify({ reference, standard, can, cosmetic }) {
   report.anchorsFollow = true;
   b.dispose();
 
+  const at = (studio,id,phase=.5) => {
+    const c=studio.film.cuts.find(c=>c.id===id);
+    return (c.startFrame+phase*(c.endFrame-c.startFrame-1))/studio.profile.fps;
+  };
   const samples = {};
   const product = make(can);
   const withReflection = capture(product, 4.25);
@@ -75,12 +79,12 @@ export function verify({ reference, standard, can, cosmetic }) {
   report.reflectionToggle = true;
   check(!product.product.displayPass && !product.context.uniforms.keyMirror.value, 'unexpected screen');
   report.genericScreenPasses = 0;
-  for (const [name, t] of [['can',4.25],['can-tab',.5],['can-spin',2]]) samples[name] = capture(product,t);
+  for (const [name, t] of [['can',4.25],['can-tab',.5],['can-spin',at(product,'action',.34)]]) samples[name] = capture(product,t);
   product.dispose();
   const jar = make(cosmetic);
   samples.cream = capture(jar,4.25);
   const y = jar.product.anchors.lid.position.y;
-  samples.open = capture(jar,2.42);
+  samples.open = capture(jar,at(jar,'action'));
   check(jar.product.anchors.lid.position.y > y && !jar.product.displayPass, 'jar opening');
   check(capture(jar,4.25) === samples.cream, 'jar scrub changed result');
   jar.dispose();
@@ -117,8 +121,8 @@ export function verify({ reference, standard, can, cosmetic }) {
     const item = make(config);
     const ratio = item.profile.width / item.profile.height;
     check(!item.issues.length && item.camera.aspect === ratio, 'incorrect framing ' + aspect);
-    for (const t of [5.06,11.75,14,16.25]) {
-      item.drawAt(t / (2492/120) * 15);
+    for (const c of item.film.cuts.filter(c=>!c.detail)) for (const phase of [0,.5,1]) {
+      item.drawAt(at(item,c.id,phase));
       const { min, max } = item.product.bounds;
       for (const x of [min.x,max.x]) for (const y of [min.y,max.y]) for (const z of [min.z,max.z]) {
         const p = new T.Vector3(x,y,z).project(item.camera);
@@ -128,12 +132,12 @@ export function verify({ reference, standard, can, cosmetic }) {
     samples['frame-' + aspect.replace(':','x')] = capture(item,item.heroFrame/60);
     item.dispose();
   }
-  for (const [id, draft, at] of [['can',can,3.1],['cream',cosmetic,3.1],['mac',standard,14 * 15/(2492/120)]]) {
+  for (const [id, draft] of [['can',can],['cream',cosmetic],['mac',standard]]) {
     const cfg = structuredClone(draft);
     cfg.output.aspect = '1:1';
     const card = make(cfg);
     card.resize(280,280);
-    samples['icon-' + id] = capture(card,at);
+    samples['icon-' + id] = capture(card,at(card,id==='mac'?'orbit':'action',id==='mac'?.29:1));
     card.dispose();
   }
   return { report, samples };

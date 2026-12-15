@@ -22,7 +22,7 @@ export function safeFrame(profile, title) {
 // as the most restrictive corner requires, allowing for its individual depth.
 export function fitCamera(bounds, anchor, profile, safeArea = safeFrame(profile, false)) {
   if (anchor.detail) return anchor;
-  const { side, top, bottom } = safeArea;
+  const { side, top, bottom, left=side, right=side } = safeArea;
   const aspect = profile.width / profile.height;
   const ty = Math.tan(anchor.fov * rad / 2), tx = ty * aspect;
   const camera = new T.PerspectiveCamera();
@@ -35,13 +35,15 @@ export function fitCamera(bounds, anchor, profile, safeArea = safeFrame(profile,
     for (const y of [bounds.min.y, bounds.max.y]) {
       for (const z of [bounds.min.z, bounds.max.z]) {
         const q = new T.Vector3(x, y, z).sub(center).applyQuaternion(inv);
-        dist = Math.max(dist, q.z + 4, q.z + Math.abs(q.x) / (tx * (1 - 2*side)),
+        dist = Math.max(dist, q.z + 4,
+          (q.x / tx + q.z * (1 - 2*right)) / (1 - left - right),
+          (-q.x / tx + q.z * (1 - 2*left)) / (1 - left - right),
           (q.y / ty + q.z * (1 - 2*top)) / (1 - top - bottom),
           (-q.y / ty + q.z * (1 - 2*bottom)) / (1 - top - bottom));
       }
     }
   }
-  const offset = new T.Vector3(0, shift * ty * dist, 0).applyQuaternion(camera.quaternion);
+  const offset = new T.Vector3((right-left) * tx * dist, shift * ty * dist, 0).applyQuaternion(camera.quaternion);
   return { ...anchor, dist, focus: center.add(offset).toArray() };
 }
 
