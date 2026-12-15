@@ -2,6 +2,19 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S070
+
+[시계와 이어버드의 7개 광고](evidence/products/eight.md) · [실제 MP4에서 뽑은 20초 광고 장면](evidence/products/decoded-watch-20s.jpg) · [측정 기록과 SHA-256](evidence/products/eight.json) · [편집기](evidence/products/wearable-editor.jpg)
+
+2026-12-15 KST · 0.7.0 · Windows x64, Node.js 22.23.2, Chrome 158, Intel UHD 630, FFmpeg·FFprobe 8.0.1. S061–S070의 10개와 전체 71개가 통과했다. 실패와 생략은 0개다.
+
+- `node --test test/plan/07-wearables.test.mjs`는 크라운과 스트랩의 결합, 기기 시각을 바꾼 환경의 문자판, 유닛 좌우 대칭과 각인, 케이스와 복귀 순서, 눈금과 세 바늘 각도, 밴드 곡선, 전용 옵션과 시간표를 검사한다. 새 3종 480개와 기존 5종 800개를 합해 1,280개 조합에서 컷마다 시작·중간·끝을 계산했다.
+- `npm run check:review`는 8개 상품의 JSON을 저장해 역순으로 열고, 각 상품에만 있는 옵션과 실행 취소·재실행, 잘못된 옵션의 거부와 복구, 20초 120fps의 7컷을 검사한다. `npm run check:editor`는 실제 소리, 카메라 편집, 새 세션, 모바일을 확인한다.
+- `npm run check:wearables -- --stills`는 WebGL에서 상품 8종을 두 번 열고 자원 수를 기록한다. 16회 모두 종료 후 도형과 텍스처가 0개였다. 순서를 섞어 탐색한 결과와 처음 그린 이미지를 대조하고 두 밴드 길이, 두 열림 각도의 21개 덮개 자세와 101개 인출·복귀 자세를 점검했다.
+- `node test/flows/wearable-media.mjs`로 세로 FHD 20초 120fps 1편, 세로·가로 FHD 5초 60fps 각 3편을 출력하고 `npm run check:wearables -- --verify`로 검사했다. 한 번에 생성하고 검사하려면 `npm run check:wearables`를 쓴다. 저장소의 파일을 검사하려면 `npm run check:wearables -- --checked-in`을 쓴다.
+- 7편의 4,200개 표시 시각과 스테레오 길이가 일치했다. MP4에서 뽑은 45개 시점과 새 렌더의 축소본을 대조한 RGB 평균 절대 오차는 최대 4.1868로 기준 5 미만이다. 상품별 효과음 23개의 최저 상관계수는 0.94144로 기준 0.65를 넘었다. 20초 시계 광고의 원래 크기에서 FFmpeg `-map 0:v:0 -an -fps_mode passthrough -f framehash -hash md5 -`로 비교한 프레임 2,400개의 해시가 모두 달랐다.
+- Git에 추가한 파일만 임시 폴더에 복사해 오프라인으로 설치했다. 배포용 편집기를 다시 빌드한 결과가 바이트 단위로 일치했다. 스마트워치·이어버드의 HTML과 PNG를 내보내고 기존 영상 5편의 25장면과 새 영상 7편의 45장면을 재검사했다. V2 2,492프레임·10컷과 비교 시점 11개를 다시 검사했다. 최대 평균 절대 오차는 0.008420, 단일 채널 최대 차이는 6이었다. 4K 120fps 출력과 S004 사람 검수는 이번 측정 범위에서 제외했다.
+
 ## S060
 
 [다섯 상품과 옵션](evidence/products/five.md) · [MP4 규격과 20장 대표 이미지](evidence/products/results.json) · [해독한 장면 25개](evidence/products/decoded.jpg) · [픽셀 비교값](evidence/products/decoded.json)

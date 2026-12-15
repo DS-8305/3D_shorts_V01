@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "watch",
+    "options": {
+      "widthMm": 42,
+      "depthMm": 11,
+      "heightMm": 42,
+      "color": "#c59b63",
+      "bandMm": 164,
+      "band": "metal",
+      "bandColor": "#643724",
+      "dialColor": "#103a37",
+      "movement": "sweep",
+      "startTime": "10:09:31"
+    }
+  },
+  "brand": {
+    "name": "VELIN",
+    "productName": "벨린 클래식",
+    "wordmark": "AUTOMATIC",
+    "tagline": "시간을 새기는 손끝",
+    "color": "#ffdfa4"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "luxury",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "ambient",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

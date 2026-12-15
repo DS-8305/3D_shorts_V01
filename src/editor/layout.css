@@ -134,15 +134,21 @@ aside > label { margin-top: 15px; }
 #finish { width: 22px; height: 22px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
 #finish::-webkit-color-swatch-wrapper { padding: 0; }
 #finish::-webkit-color-swatch { border: none; border-radius: 50%; }
-#products { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; margin: 14px 0 20px; }
+#products { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: 14px 0 20px; }
 #products button {
-  padding: 0 0 7px; flex-direction: column; border: 1px solid #393a3e;
-  background: #131416; color: #c4c6cc; font-size: 12px; overflow: hidden;
+  padding: 0 0 6px; flex-direction: column; gap: 5px; border: 1px solid #393a3e;
+  background: #131416; color: #c4c6cc; font-size: clamp(10.5px, .83vw, 12px); letter-spacing: -.45px; overflow: hidden;
 }
 #products button:hover { border-color: #909099; }
 #products button[aria-pressed=true] { color: var(--green); border-color: var(--green); background: #273021; }
-#products img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-#products button { font-size: clamp(10px, .83vw, 12px); letter-spacing: -.3px; }
+#products img { width:100%; aspect-ratio:1.28; object-fit:cover; object-position:center; }
+@media (max-width:345px) { #products { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+#dimensions input[type=color] { padding: 5px 7px; cursor:pointer; }
+#dimensions input[type=color]::-webkit-color-swatch-wrapper { padding:0; }
+#dimensions input[type=color]::-webkit-color-swatch { border:0; border-radius:4px; }
+#dimensions label:has(input[type=time]) { grid-column:1/-1; }
+#stage[data-mode=live][data-product=smartwatch], #stage[data-mode=live][data-product=watch] { background:radial-gradient(ellipse,#154042,#0c1012 78%); }
+#stage[data-mode=live][data-product=earbuds] { background:radial-gradient(ellipse,#372f62,#100e19 78%); }
 #switchNote { margin: -9px 0 15px; color: #d1e8b7; line-height: 1.55; }
 #stage[data-mode=live][data-product=phone] { background: radial-gradient(ellipse, #223f62, #0d111c 82%); }
 #stage[data-mode=live][data-product=perfume] { background: radial-gradient(ellipse, #5e3a31, #150e0a 82%); }

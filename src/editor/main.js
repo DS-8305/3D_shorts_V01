@@ -1,3 +1,6 @@
+import smartwatch from '../../fixtures/projects/smartwatch.json';
+import earbuds from '../../fixtures/projects/earbuds.json';
+import watch from '../../fixtures/projects/watch.json';
 import can from '../../fixtures/projects/can.json';
 import cosmetic from '../../fixtures/projects/cosmetic.json';
 import phone from '../../fixtures/projects/phone.json';
@@ -31,7 +34,7 @@ const canvas = el('preview');
 const ctx = canvas.getContext('2d');
 let project = structuredClone(can);
 transport.initAudio(worker);
-const defaults = { macbook: standard, v2: reference, can, cosmetic, phone, perfume };
+const defaults = { macbook: standard, v2: reference, can, cosmetic, phone, perfume, smartwatch, earbuds, watch };
 const states = {standard:createEditorState(can), v2:createEditorState(reference)};
 const keyOf = p=>p.direction.duration==='v2' ? 'v2' : 'standard';
 let state=states.standard;
@@ -155,6 +158,8 @@ function update(group) {
   for (const button of el('products').children) pressed(button, button.dataset.product === id);
   el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
     : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
+    : id==='earbuds' ? '공개 후 설정에서 양쪽 유닛이 돌아가고 케이스가 닫히도록 선택할 수 있습니다.'
+    : id==='watch' || id==='smartwatch' ? '시계는 설정한 시작 시각부터 영상 시간에 맞춰 움직입니다.'
     : id === 'phone' ? '브랜드와 문자 로고가 스마트폰 화면에 표시됩니다.'
     : '문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.';
   for (const button of el('ratios').children) pressed(button, button.value === output.aspect);

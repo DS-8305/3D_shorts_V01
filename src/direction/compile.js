@@ -33,10 +33,14 @@ export function compileFilm(project, product = describeProduct(project.product))
     const config={ ...cut, profile, variation, speed:look.speed, heroAngle:product.heroAngle };
     cut.keys=makeMove(cut.move,target,config,bounds);
     cut.automatic=cut.keys;
-    if (action==='open' || action==='flip') opened=true;
+    if (action==='open' || action==='flip' || (id==='action' && product.sustained)) opened=true;
     if (lower) events.push({type:'lower',cutId:id,frame:startFrame+Math.floor((cut.endFrame-startFrame)*.7)});
     events.push({type:'cut',cutId:id,frame:startFrame});
-    if (!['still','orbit'].includes(action)) {
+    if (id==='action' && product.sounds) {
+      for (const [type,phase] of product.sounds) {
+        events.push({type,cutId:id,frame:startFrame+Math.round((cut.endFrame-startFrame-1)*phase)});
+      }
+    } else if (!['still','orbit'].includes(action)) {
       events.push({ type:action,cutId:id,frame:startFrame+Math.floor((cut.endFrame-startFrame)*.42) });
     }
     if (cut.reason) issues.push({path:id,reason:cut.reason,hint:''});

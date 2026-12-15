@@ -1,3 +1,4 @@
+import {checkWearableEditor} from './flows/wearable-editor.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -19,7 +20,7 @@ try {
   const label = selector => page.locator(selector).innerText();
   const click = selector => page.locator(selector).click();
   assert.equal(await page.isVisible('#live'), true);
-  assert.equal(await page.locator('#products button').count(),5);
+  assert.equal(await page.locator('#products button').count(),8);
   assert.ok(await page.locator('#products img').evaluateAll(images=>images.every(i=>i.naturalWidth>0)));
   assert.equal(await page.inputValue('#name'), 'LUMO');
   assert.match(await label('#spec'), /1080 × 1920.*300/);
@@ -224,7 +225,8 @@ try {
   await open(roundTrip);
   await page.locator('#drops').waitFor();
   assert.deepEqual(JSON.parse(await saveConfig()),JSON.parse(roundTrip));
-  console.log('PASS five products, undo, redo, dedicated controls and re-open');
+  await checkWearableEditor(page,saveConfig,open);
+  console.log('PASS eight products, undo, redo, dedicated controls and re-open');
   assert.deepEqual(errors, []);
   console.log('PASS: offline frames, keyboard, profiles, canvas, JSON download/reopen, invalid input, mobile');
 } finally {

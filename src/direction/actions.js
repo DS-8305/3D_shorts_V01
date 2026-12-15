@@ -1,3 +1,5 @@
+import { sampleSmartwatch } from '../products/smartwatch/actions.js';
+import { sampleEarbuds } from '../products/earbuds/actions.js';
 import { samplePhone } from '../products/phone/actions.js';
 
 const smooth = (a,b,t) => {
@@ -18,7 +20,12 @@ export function sampleAction(action, phase, product, {opened,hold,lower,fullTurn
   // A complete spin settles early so the label returns to camera.
   const angle = fullTurn ? -2*Math.PI*(1-smooth(0,.76,phase))
     : -1.86*(1-smooth(0,.87,phase))+.24*Math.sin(Math.PI*phase);
+  let pose={};
+  if (has('illuminate')) pose=sampleSmartwatch(action==='illuminate'?smooth(.21,.77,phase):Number(Boolean(opened)));
+  if (has('wind')) pose={crown:-Math.PI*1.65*(action==='wind'?smooth(.13,.84,phase):Number(Boolean(opened)))};
+  if (has('reveal')) pose=sampleEarbuds(action==='reveal'?phase:Number(Boolean(opened)),product.caseMode);
   return {
+    ...pose,
     angle: turn ? angle : 0,
     ...(has('flip') ? samplePhone(action==='flip'?smooth(.025,.8,phase):1,action==='flip'?smooth(.54,.83,phase):Number(Boolean(opened))) : {}),
     lift,

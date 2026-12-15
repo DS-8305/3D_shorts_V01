@@ -14,6 +14,13 @@ exports/
 !evidence/products/perfume.mp4
 !evidence/products/cosmetic.mp4
 !evidence/products/can.mp4
+!evidence/products/smartwatch-9x16.mp4
+!evidence/products/smartwatch-16x9.mp4
+!evidence/products/earbuds-9x16.mp4
+!evidence/products/earbuds-16x9.mp4
+!evidence/products/watch-9x16.mp4
+!evidence/products/watch-16x9.mp4
+!evidence/products/watch-20s-120.mp4
 *.f32
 .env*
 *.log

@@ -14,6 +14,11 @@ export function soundEvents(film,rate=48000) {
     if (c.action==='lift' && !c.hold) mark('lower',.965);
     if (c.action==='explode') mark('return',.96);
   }
+  if (film.product?.movement==='tick') {
+    for (let frame=film.profile.fps;frame<film.profile.frameCount;frame+=film.profile.fps) {
+      events.push({type:'tick',cutId:film.cuts.find(c=>frame<c.endFrame).id,frame});
+    }
+  }
   return events.map(e=>({...e,sample:Math.round(e.frame*rate/film.profile.fps)}))
     .sort((a,b)=>a.sample-b.sample);
 }
@@ -39,6 +44,25 @@ export function composeEffects(film,rate=48000) {
     const pan=frame%2 ? -.34 : .34;
     switch(type) {
       case 'cut': if (frame!==0) sweep(sample,.29,.097,pan); break;
+      case 'unseal': click(sample,0,309,.21); sweep(sample,.20,.09,0); break;
+      case 'leftBud': case 'rightBud': {
+        const left=type==='leftBud';
+        s.pluck(sample,(left?69:76)+shift,.156,left?-.68:.68,.32);
+        sweep(sample,.235,.11,left?-.48:.48);
+        break;
+      }
+      case 'dockLeft': case 'dockRight': click(sample,type==='dockLeft'?-.6:.6,635,.14); break;
+      case 'seal': click(sample,0,216,.26); break;
+      case 'crown': click(sample,.36,755,.14); break;
+      case 'pulseLight':
+        s.pluck(sample,78+shift,.127,.21,.32);
+        s.pluck(sample+rate*.07,85+shift,.11,-.19,.32);
+        break;
+      case 'wind':
+        for (let i=0;i<5;i++) click(sample+rate*.033*i,.28,1090+i*74,.075);
+        break;
+      case 'escapement': click(sample,-.2,563,.133); break;
+      case 'tick': click(sample,0,1208,.063); break;
       case 'wake': s.pluck(sample,76+shift,.14,.15,.45); break;
       case 'flip': case 'turn': case 'explode': sweep(sample,.57,.21,-pan); break;
       case 'lift': case 'open': case 'hinge':

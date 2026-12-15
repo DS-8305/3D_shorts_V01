@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.6.0 · S060까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `137f6a2` |
-| 완료 | **57/100** · S001–003, S005–009, S011–019, S021–060 · S040·S050·S060은 자동 시나리오와 실파일 검사 기준 |
+| 기록 기준 | 2026-12-15 KST · 0.7.0 · S070까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `05737e8` |
+| 완료 | **67/100** · S001–003, S005–009, S011–019, S021–070 · S040·S050·S060·S070은 자동 시나리오와 실파일 검사 기준 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 61/61 통과 · [5초 광고 5편과 대표 이미지 20장](evidence/products/five.md) · [파일 검사](evidence/products/results.json) · [MP4 25장면 대조](evidence/products/decoded.json) |
+| 실제 검사 | 71/71 통과 · [기존 5종](evidence/products/five.md) · [새 3종의 영상 7편](evidence/products/eight.md) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) · [시각·영상·효과음 측정](evidence/products/eight.json) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 다섯 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
-| 이후 구간 | [S061–S070](docs/superpowers/plans/07-wearables.md#s061) 미착수. 요청 범위는 S060까지다. |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 여덟 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
+| 이후 구간 | [S071–S080](docs/superpowers/plans/08-complex.md#s071) 미착수. 요청 범위는 S070까지다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -106,16 +106,16 @@
 
 ### 07 · 스마트워치·이어버드·아날로그 시계
 
-- [ ] [S061](docs/superpowers/plans/07-wearables.md#s061) 스마트워치 본체와 스트랩
-- [ ] [S062](docs/superpowers/plans/07-wearables.md#s062) 스마트워치 문자판과 화면 전환
-- [ ] [S063](docs/superpowers/plans/07-wearables.md#s063) 이어버드 좌우 형상
-- [ ] [S064](docs/superpowers/plans/07-wearables.md#s064) 충전 케이스와 덮개 궤적
-- [ ] [S065](docs/superpowers/plans/07-wearables.md#s065) 이어버드 순차 공개 연출
-- [ ] [S066](docs/superpowers/plans/07-wearables.md#s066) 아날로그 시계 케이스와 눈금
-- [ ] [S067](docs/superpowers/plans/07-wearables.md#s067) 아날로그 시침·분침·초침
-- [ ] [S068](docs/superpowers/plans/07-wearables.md#s068) 금속 링크와 가죽 밴드
-- [ ] [S069](docs/superpowers/plans/07-wearables.md#s069) 세 제품 옵션과 추천 컷 등록
-- [ ] [S070](docs/superpowers/plans/07-wearables.md#s070) 누적 여덟 제품 동작 검수
+- [x] [S061](docs/superpowers/plans/07-wearables.md#s061) 스마트워치 본체와 스트랩
+- [x] [S062](docs/superpowers/plans/07-wearables.md#s062) 스마트워치 문자판과 화면 전환
+- [x] [S063](docs/superpowers/plans/07-wearables.md#s063) 이어버드 좌우 형상
+- [x] [S064](docs/superpowers/plans/07-wearables.md#s064) 충전 케이스와 덮개 궤적
+- [x] [S065](docs/superpowers/plans/07-wearables.md#s065) 이어버드 순차 공개 연출
+- [x] [S066](docs/superpowers/plans/07-wearables.md#s066) 아날로그 시계 케이스와 눈금
+- [x] [S067](docs/superpowers/plans/07-wearables.md#s067) 아날로그 시침·분침·초침
+- [x] [S068](docs/superpowers/plans/07-wearables.md#s068) 금속 링크와 가죽 밴드
+- [x] [S069](docs/superpowers/plans/07-wearables.md#s069) 세 제품 옵션과 추천 컷 등록
+- [x] [S070](docs/superpowers/plans/07-wearables.md#s070) 누적 여덟 제품 동작 검수
 
 ### 08 · 스니커즈·자동차와 10종 통합
 
@@ -157,6 +157,14 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 07 · S061–S070
+
+- `05737e8`에서 시작했다. 버전 0.7.0 [배포용 편집기](preview/3D_shorts_V01.html)의 SHA-256은 `51576a2ddb61d116d317c88a59dc4abe1ea7dfc1f941819a1bd208f03eb68102`다.
+- 스마트워치의 점등과 시각, 이어버드의 좌우 각인·인출·복귀와 케이스, 아날로그 시계의 바늘과 두 밴드 재질을 추가했다. 장면표와 전용 설정, 상품별 효과음, [시계와 이어버드의 예시](evidence/products/eight.md)를 연결했다.
+- [아날로그 시계 설정](fixtures/projects/watch-20s-120.json)으로 7컷의 세로 FHD 20초 120fps MP4를 만들었다. 2,400개 프레임을 해독해 같은 화면이 반복되지 않는지 확인했다. 새 3종의 세로·가로 FHD 5초 60fps 6편을 포함한 총 7편에서 표시 시각 4,200개, 화면 45개, 효과음 23개를 검사했다.
+- 새 10개와 전체 71개 검사를 통과했고 생략은 없었다. 8종의 시간표 1,280개, 편집기 JSON 재열기, WebGL 16회 전환과 자원 해제를 확인했다. 조립 후 밴드가 살짝 바닥을 뚫는 문제를 실제 최저점 기준으로 바로잡았다. 0도 회전의 부호 차이는 JSON 검사용 기록에서 정규화했다.
+- 임시 폴더에 오프라인 설치 후 스마트워치와 이어버드의 HTML·PNG 출력, V2 2,492프레임과 비교 시점 11개를 검사했다. 재빌드한 편집기가 배포본과 일치했고 기존 5편과 새 7편의 장면 70개를 모두 다시 대조했다. 4K 120fps 실출력, S004 사람 판정과 이에 의존하는 S010·S020은 보류했다. S071은 시작하지 않았다.
 
 ### 2026-12-15 KST · 회차 06 · S051–S060
 
@@ -239,3 +247,4 @@
 | 2026-12-15 | S021–S030 | 일반 광고는 상품과 길이별 정수 프레임 시간표로 구성하고 V2는 기존 경로 유지 | 사용자가 요청한 여러 상품의 쇼핑 쇼츠에 공통 적용 | 세 상품의 시간표, 레시피, 제목, 카메라 편집과 원본 회귀 |
 | 2026-12-15 | S028·S030 | 기존 v1의 빈 편집 목록에 컷별 상대 프레임 키를 지원하고 스튜디오에서 장면표 확인 | 길이 변경 중 데이터 유실을 막고 편집한 광고를 직접 검토 | JSON 저장·복구, 범위 경고, 축소판 탐색 |
 | 2026-12-15 | S051–S060 | 상품 전환을 일반 편집 이력에 포함하고 전용 옵션과 카메라 키를 분리 | 상품별 모델과 문구 재사용 요구를 함께 반영 | 5종 전환·실행 취소·JSON·영상·V2 회귀 |
+| 2026-12-15 | S061–S070 | 공통 밴드 곡선과 프레임 기반 시각을 도입하고 20초 120fps FHD 예제 추가 | 상품 8종 지원 및 사용자가 문의한 출력 규격 확인 | 8종 순환·관절·시계·영상 7편·V2 회귀 |

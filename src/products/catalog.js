@@ -5,6 +5,10 @@ function round(d,h,tint,min,max,low,high) {
   return [number('widthMm','지름',d,min,max),{...number('depthMm','깊이',d,min,max),linked:'widthMm'},
     number('heightMm','높이',h,low,high),color(tint)];
 }
+const tint=(key,label,value)=>({key,label,type:'color',value});
+const clock=value=>({key:'startTime',label:'시작 시각',type:'time',value});
+const band=()=>number('bandMm','밴드 길이',164,130,220);
+const thickness=()=>number('depthMm','두께',11,8,16);
 export const catalog={
   can:{name:'음료 캔',options:[...round(66,145,'#ef9734',45,90,70,250),
     select('drops','물방울','on',{on:'표시',off:'끄기'})]},
@@ -16,6 +20,22 @@ export const catalog={
     number('heightMm','높이',156,120,190),color('#6597c1'),number('cornerMm','모서리 반경',10,4,14,'mm',true)]},
   perfume:{name:'향수',options:[number('widthMm','가로',78,48,104),number('depthMm','깊이',58,36,92),
     number('heightMm','높이',118,80,166),color('#e49055'),number('fill','채움',68,0,100,'%',true)]},
+  smartwatch:{name:'스마트워치',options:[
+    number('widthMm','가로',41,36,48),number('heightMm','높이',46,42,52),thickness(),band(),color('#9dabb6'),
+    tint('bandColor','밴드 색상','#274952'),tint('dialColor','표시 색상','#51e1c2'),
+    select('face','문자판','rings',{rings:'활동 링',digits:'디지털'}),clock('10:08:53')]},
+  earbuds:{name:'이어버드',options:[
+    number('widthMm','가로',64,56,74),number('depthMm','깊이',39,35,46),
+    number('heightMm','높이',38,32,46),color('#c5cbe7'),
+    number('openingDeg','열림 각도',106,96,116,'°'),
+    tint('leftColor','왼쪽 유닛','#edefff'),tint('rightColor','오른쪽 유닛','#edefff'),
+    select('caseMode','공개 후','show',{show:'열어 두기',return:'복귀 후 닫기'})]},
+  watch:{name:'아날로그 시계',options:[
+    number('widthMm','지름',42,36,48),{...number('heightMm','높이',42,36,48),linked:'widthMm'},
+    thickness(),color('#c59b63'),band(),
+    select('band','밴드 재질','metal',{metal:'금속 링크',leather:'가죽'}),
+    tint('bandColor','가죽 색상','#643724'),tint('dialColor','다이얼 색상','#103a37'),
+    select('movement','바늘 동작','sweep',{sweep:'연속 이동',tick:'초 단위'}),clock('10:09:31')]},
 };
 
 export function describeOptions(id) {
@@ -32,15 +52,16 @@ export function optionIssues(id,options) {
   const issue=(key,hint)=>issues.push({path:'product.options.'+key,reason:'상품 옵션을 확인하세요.',hint});
   const specs=describeOptions(id);
   for (const key of Object.keys(options)) {
-    if (!specs.some(o=>o.key===key)) issue(key,catalog[id].name+'에서 사용할 수 없는 항목입니다.');
+    if (!specs.some(o=>o.key===key)) issue(key,catalog[id].name+'에서 쓸 수 없습니다. 이 항목을 지우거나 해당 상품 설정을 여세요.');
   }
   for (const {key,type,optional,min,max,choices,unit,linked} of specs) {
     if (optional && !Object.hasOwn(options,key)) continue;
     const v=options[key];
+    if (type==='time' && !(typeof v==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(v))) issue(key,'00:00:00~23:59:59 사이의 시각을 입력하세요.');
     if (type==='color' && !(typeof v==='string' && /^#[a-f0-9]{6}$/i.test(v))) issue(key,'#RRGGBB 형식으로 입력하세요.');
     if (type==='number' && !(Number.isFinite(v) && v>=min && v<=max)) issue(key,min+'~'+max+' '+unit+' 범위로 입력하세요.');
     if (type==='select' && !(typeof v==='string' && Object.hasOwn(choices,v))) issue(key,Object.values(choices).join(' / '));
-    if (linked && v!==options[linked]) issue(key,'원형 용기의 깊이와 지름을 맞춰 주세요.');
+    if (linked && v!==options[linked]) issue(key,'원형 제품의 치수를 지름에 맞춰 주세요.');
   }
   if (id==='can' && (options.heightMm<options.widthMm*1.5 || options.heightMm>options.widthMm*3.5)) {
     issue('heightMm','높이는 지름의 1.5~3.5배여야 합니다.');

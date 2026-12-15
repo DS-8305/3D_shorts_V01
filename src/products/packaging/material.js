@@ -67,7 +67,11 @@ export function coating(context, color, polish, label, height = 1) {
         c=min(c,vec3(.82))+.18*(1.-exp(-bright*5.55));
         c+=(texture2D(grainMap,st*vec2(6.,3.)).rgb-.5)*.029;
         c*=.68+.32*smoothstep(0.,.43,P.y);
-        gl_FragColor=vec4(c,1.);
+        #ifdef DECAL
+          gl_FragColor=vec4(c,texture2D(label,st).a);
+        #else
+          gl_FragColor=vec4(c,1.);
+        #endif
       }`,
   });
 }
