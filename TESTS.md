@@ -2,6 +2,25 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S091–S100
+
+2026-12-15 KST · 0.10.0. `node --test test/plan/10-release.test.mjs`는 10개 카드의 계산 및 증거 조건을 점검한다. `npm test`는 전체 101개다. S094·S098·S100은 자체 점검과 보류 판정의 정확성을 검사한다. [최종 인수](docs/acceptance.md)는 사람 판정이 남아 있다.
+
+| 명령 | 측정 근거 |
+| --- | --- |
+| `npm run check:coverage` | [160개 규격과 4,800개 시간표](evidence/qa/coverage.json) |
+| `npm run check:media`와 `npm run check:media -- --checked-in` | [8개 MP4, 시간 진행·색 신호와 음향](evidence/qa/media.md) |
+| `npm run check:repeatability` | [순서 변경, PCM 반복과 의도적 차이](evidence/qa/repeatability.md) |
+| `npm run review:sheet` | [사람 검수용 장면 및 판정 방법](evidence/qa/visual-review.md) |
+| `npm run check:soak` | [20회 상품 전환과 3회 내보내기](evidence/qa/performance.md) |
+| `npm run check:faults` | [여섯 장애와 원본 보존](evidence/qa/recovery.md) |
+| `npm run doctor`, `npm run check:first` | [한글 첫 광고 저장 및 재편집](evidence/qa/first-ad.json) |
+| `npm run check:package` | [전달본 해시와 새 폴더에서의 재현](evidence/qa/bundle.json) |
+
+추가로 Windows 명령 프롬프트에서 `set BROWSER=msedge` 후 `npm run check:first`를 실행했다. [Edge 재현 결과](evidence/qa/edge.json)는 보관한 Chrome 샘플과 새 Edge 출력의 전체 150프레임을 FFmpeg의 `scale=180:320:flags=area`와 RGB24로 해독해 채널별 절대 차를 프레임 단위로 평균한 수치다.
+
+표본을 다시 생성할 때는 [유지보수 안내](docs/next-maintainer.md)에서 출력 경로와 기존 측정 기록을 확인한다.
+
 ## S090
 
 2026-12-15 KST · 0.9.0 · [중단 전후 기록과 영상](evidence/batch/recovery.md) · [파일별 해시](evidence/batch/recovery.json)

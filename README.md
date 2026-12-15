@@ -4,6 +4,14 @@
 
 ![유자 스파클링 세로 광고와 열 가지 상품 선택 화면](evidence/review.jpg)
 
+## 0.10.0 · Windows에서 시작하기
+
+1. **[첫 광고 안내서](docs/first-ad.md)**에서 한글 향수 광고를 만들어 보세요. [5초 완성 영상](evidence/qa/first-ad.mp4)과 [편집 설정](examples/first-ad.json)을 함께 제공합니다.
+2. MP4와 일괄 제작을 쓰려면 [Windows 준비](docs/windows.md)에 따라 처음 한 번 `npm ci`를 실행하고 FFmpeg와 FFprobe를 준비합니다. 이후에는 [start-studio.bat](start-studio.bat)을 더블클릭합니다. 종료할 때는 실행 창에 Q를 입력하고 Enter를 누릅니다.
+3. [20초·120fps 음료 캔](evidence/qa/videos/M4-can.mp4)과 [4K·120fps 노트북](evidence/qa/videos/M5-macbook.mp4)을 포함한 [실제 8편과 설정](evidence/qa/media.md)을 확인하세요. 같은 PC에서 인코딩한 파일이라도 실시간 재생 중에는 프레임이 건너뛰어질 수 있습니다.
+
+[검수표](evidence/qa/review.html)는 저장소를 내려받아 로컬에서 여세요. 열 상품의 영상을 재생하면서 50개 항목과 V2 기준 장면 2개를 검토할 수 있습니다. [인수 판정](docs/acceptance.md)과 [제약 사항](docs/limitations.md)에는 확인된 부분과 남은 사람 검수를 구분했습니다.
+
 ## 여러 상품의 광고를 한 번에 만들기
 
 1. [Start-3D-Shorts.cmd](Start-3D-Shorts.cmd)를 실행하고 표시된 주소를 Chrome이나 Edge에서 엽니다. 일반 광고의 길이·FPS·해상도와 브랜드를 정한 뒤 상단의 **일괄 제작**을 누릅니다. 따로 내려받은 편집기 HTML에서는 일괄 제작을 실행할 수 없습니다.
@@ -59,7 +67,7 @@
 
 ## 광고 파일 만들기
 
-**Windows에서 MP4까지 만들려면** 프로젝트를 내려받아 [Start-3D-Shorts.cmd](Start-3D-Shorts.cmd)를 실행하고, 터미널에 표시되는 127.0.0.1 주소를 Chrome이나 Edge에서 여세요. Node.js 22.23.2와 npm이 필요합니다. 처음 실행하면 의존성을 설치합니다. 종료는 터미널에서 Ctrl+C입니다.
+**Windows에서 MP4까지 만들려면** [설치 및 진단](docs/windows.md)을 확인한 다음 [기존 시작 파일](Start-3D-Shorts.cmd) 또는 [새 시작 파일](start-studio.bat)을 실행합니다. 두 파일은 같은 편집기를 엽니다.
 
 **HTML 하나로 작업하려면** 위 스튜디오를 다운로드해 브라우저에서 직접 여세요. 별도 설치 없이 광고용 HTML과 PNG를 만들 수 있습니다. MP4에는 로컬 편집기와 FFmpeg, FFprobe가 필요합니다.
 
@@ -144,7 +152,7 @@ npm run export -- fixtures/projects/mac-vertical.json "exports/세로" --formats
 | [노트북 일반 광고](fixtures/projects/mac-default.json) | 화면 펼치기와 부팅 | 1920 × 1080 | 60 | 15초 | 900 |
 | [노트북 V2 기준](fixtures/projects/mac-reference.json) | 원래 10컷과 고정 타이틀 | 1920 × 1080 | 120 | 약 20.767초 | 2,492 |
 
-**0.9.0**에서는 열 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
+**0.10.0**에서는 열 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
 
 ## 기준 영상과 비교하기
 
@@ -170,7 +178,7 @@ npm run check:review
 
 - `npm start`로 편집기를 빌드한 뒤 터미널에 표시되는 로컬 주소를 여세요. 서버는 이 PC의 127.0.0.1에서 단일 HTML만 제공합니다. Ctrl+C로 종료합니다.
 - `npm run preflight`는 패키지 버전, 브라우저, WebGL 2, FFmpeg, FFprobe, libx264, AAC를 점검합니다. Edge만 쓰려면 `$env:BROWSER = 'msedge'`를 지정합니다. FFmpeg와 FFprobe가 PATH에 없으면 각각 `FFMPEG_PATH`와 `FFPROBE_PATH`로 실행 파일 위치를 지정할 수 있습니다. 이 두 도구 없이도 HTML 검수는 가능합니다.
-- `npm test`는 S001–S090의 테스트 91개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다. 열 상품에 이 규격을 적용해 총 1,600개 조합의 컷별 시작·중간·끝을 점검합니다.
+- `npm test`는 S001–S100의 테스트 101개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다. 열 상품에 이 규격을 적용해 3가지 스타일을 포함한 총 4,800개 시간표의 컷별 시작·중간·끝을 점검합니다.
 - `npm run check:project`는 노트북 일반 광고와 V2의 규격을 비교합니다. 다른 상품은 `npm run check:project -- fixtures/projects/can.json`처럼 개별 검사할 수 있습니다.
 - `npm run check:reference`는 [기준 소스](reference/manifest.json)의 해시를 확인한 뒤 임시 폴더에서 오프라인 설치와 빌드, V2 단위 검사 11개와 브라우저 검사 2종을 수행합니다. 성공하면 단독·비교용 HTML을 `dist/reference/`에 만들고 [검사 기록](evidence/reference/tests.json)을 갱신합니다.
 - `npm run check:renderer`는 WebGL 2에서 세 상품을 실제로 그리고 기준 11장, 전체 시간표, 컷 전환과 자원 해제를 검사합니다. `evidence/renderer/`의 이미지와 결과를 갱신합니다. 원본 기준 이미지를 다시 정할 때만 이 명령 전에 `npm run reference:frames`를 실행하세요.
@@ -179,6 +187,7 @@ npm run check:review
 - FFmpeg와 FFprobe는 PATH 또는 환경 변수로 지정합니다. 이 PC에서만 쓸 FFmpeg 절대 경로를 프로젝트의 `.work/ffmpeg-path.txt`에 한 줄로 적을 수도 있습니다. FFprobe는 같은 폴더에서 찾습니다. 이 파일과 개인 출력 폴더는 Git에서 제외됩니다.
 - `npm run check:export`는 캔과 크림의 실제 영상, 독립 HTML, 수동 포스터와 역탐색을 검사합니다. `npm run benchmark`는 노트북의 FHD 60과 4K 120 설정에서 장면별 12장씩 캡처하고 인코딩합니다.
 - `npm run check:delivery`는 로컬 편집기에서 중단·재시도·세로와 가로 광고 저장·새 폴더 재생을 검사합니다. 세 명령의 새 결과는 `dist/내보내기 검사`의 고유 폴더에 남습니다.
+- `npm run check:media -- --checked-in`으로 실제 영상 8편을 검사합니다. `npm run check:package`는 Windows에서 로컬 전달 ZIP을 만들고 임시 폴더에 다시 풀어 검증합니다. [검사 명령과 기록](TESTS.md)을 참고하세요.
 - `npm run check:batch`는 [중단 복구와 브라우저 조작](evidence/batch/recovery.md)을 다시 검사합니다. 모의 12건과 실제 3건을 복구하고 별도 편집기에서 광고 3건을 제작합니다.
 - `npm run check:catalog -- --checked-in`은 상품 10종의 MP4 11편을 검사하고 네 가지 화면비로 구도를 비교합니다. `npm run check:catalog -- --stills`는 대표 이미지와 접사를, `npm run check:catalog`는 새 영상까지 `dist/catalog/`에 만듭니다.
 - `npm run check:wearables -- --checked-in`은 저장소에 있는 시계와 이어버드 MP4 7편의 프레임 시각과 장면, 효과음을 확인합니다. `npm run check:wearables`는 7편을 새로 출력하고 검사합니다. 결과는 `dist/wearables/`에 저장됩니다.

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "can",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      231,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      231,
+      0,
+      150
+    ],
+    "timeline": "119c7953a270d196be70e51212b0b375e12f6b809a7ad699262d1af24b531caf",
+    "pcm": "07b673ef99dfe9efadc7b6e6acca1d2c19f9890e6358b019a2bf0c41c8eecef5",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 7.52073238,
+    "changedAt": [
+      723,
+      1692
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "cosmetic",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      231,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      231,
+      0,
+      150
+    ],
+    "timeline": "4d45d30fd526c236b5215bf62ac95b2921104918ee5593233a95910193b6b1e1",
+    "pcm": "e38099970292bf75843a703926f7d25948d1fe207c7d272eb074ddc5ddf22fbb",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 18.20077595,
+    "changedAt": [
+      827,
+      1591
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "macbook",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      231,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      231,
+      0,
+      150
+    ],
+    "timeline": "3aa0cb4e62f1f7e3a2aa6bdc08413e4b853ff4d996fbfca7455010ed5549e078",
+    "pcm": "587e21214befca936ed1c86074827326c0e3d4524150424a48ad3fc9059b10da",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 15.9471912,
+    "changedAt": [
+      837,
+      1353
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "phone",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      234,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      234,
+      0,
+      150
+    ],
+    "timeline": "b6f53e29762f42faa3ac4b976521a3c982b3e6dc7d459456499e0de2ca772392",
+    "pcm": "92fae799bf53b853145acea52ad49170911018576cf944058f9943a80242da1d",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 4.35057661,
+    "changedAt": [
+      561,
+      899
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "perfume",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      230,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      230,
+      0,
+      150
+    ],
+    "timeline": "3cb4d382ef39fb4160ffe49663d912e630fdfb4bc5540deaf42aa0a8e1ba68b5",
+    "pcm": "53c020d3eba00f6fa892c720112260d69e193b019f42b5309249d3467a6bbe0c",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 7.36894419,
+    "changedAt": [
+      540,
+      1414
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "smartwatch",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      234,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      234,
+      0,
+      150
+    ],
+    "timeline": "dcc5a665c3bfc07abfe47345ad2c4a6a188afb6b1ba4af28b4056d984b282fde",
+    "pcm": "f0e82fdd639408acb56276c20aaf4f0dd276b080a7be24fc2c48c993ee5e7370",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 7.68843895,
+    "changedAt": [
+      708,
+      1189
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "earbuds",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      231,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      231,
+      0,
+      150
+    ],
+    "timeline": "42a80844829c8517695ccd9fb0a0f189d6336d5c831289bd9374aae18411038d",
+    "pcm": "cf4ad04ad0e3a05dd0541f799d08ffa845165afc8aad8f57895e26a67f56e83f",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 11.99788821,
+    "changedAt": [
+      633,
+      1148
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "watch",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      230,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      230,
+      0,
+      150
+    ],
+    "timeline": "1ce245736906dc21939a4f591867465e5ae6de56631e6ede82d436774a8509a0",
+    "pcm": "6c53ab73224c6a75de5d607e48193303c3fd60ed265faa437712ebf001c54465",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 9.69952771,
+    "changedAt": [
+      701,
+      1238
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "sneaker",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      231,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      231,
+      0,
+      150
+    ],
+    "timeline": "f002a0e30832fc3059236b69b270fce1387b6317e329483117b7b3e1ea8e23c5",
+    "pcm": "c55d172ec414fbe4124e6f70a74e984edf94b35f60670b085a820473c343d109",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 12.05668162,
+    "changedAt": [
+      689,
+      1097
+    ],
+    "limit": 0.02,
+    "stable": true
+  },
+  {
+    "id": "car",
+    "orders": 4,
+    "samples": 5,
+    "frames": [
+      0,
+      69,
+      150,
+      234,
+      299
+    ],
+    "jump": [
+      299,
+      69,
+      234,
+      0,
+      150
+    ],
+    "timeline": "fa164d0ef389fdb56bbf97de5507965c7981fedcb88fb7f0a23e486496a05875",
+    "pcm": "d9cef1af205e32aec42fb50db13f0254baa3f36e1a0febe9607411e2ccfadce6",
+    "renderer": "WebKit WebGL",
+    "mae": 0,
+    "max": 0,
+    "differences": [],
+    "changedMae": 4.01874084,
+    "changedAt": [
+      652,
+      1325
+    ],
+    "limit": 0.02,
+    "stable": true
+  }
+]

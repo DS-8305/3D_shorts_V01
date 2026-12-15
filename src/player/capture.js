@@ -24,6 +24,9 @@ export function createFrameReader(studio,canvas) {
     let opacity=title==='on' ? 1 : title==='off' ? 0 : undefined;
     if (automatic && title==='auto' && studio.film?.titles[0].dedicated) opacity=0;
     const pose=studio.drawFrame(index,studio.film,opacity);
+    if (studio.context?.renderer.getContext().isContextLost()) {
+      throw Error('그래픽 연결이 끊겼습니다. 브라우저를 다시 시작한 뒤 내보내세요.');
+    }
     const output=png && guides ? withGuides(canvas,studio.profile) : canvas;
     const url=output.toDataURL(png ? 'image/png':'image/jpeg',.98);
     if (!url.startsWith('data:image/')) throw new Error('프레임을 읽을 수 없습니다.');

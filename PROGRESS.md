@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.9.0 · S090까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `8ac6e9f` |
-| 완료 | **87/100** · S001–003, S005–009, S011–019, S021–090 · S040·S050·S060·S070·S080·S090은 자동 시나리오와 실파일 검사 기준 |
-| 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
-| 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 91/91 통과 · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
+| 기록 기준 | 2026-12-15 KST · 0.10.0 · S100까지 진행, 인수 보류 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `fe50915` |
+| 완료 | **94/100** · S001–003, S005–009, S011–019, S021–093, S095–097, S099 |
+| 검증 대기 | 요청으로 연기한 S004와 연계된 S010·S020, S094 사람 검토, S098 신규 사용자 확인, S100 최종 판정 |
+| 다음 한 가지 | 사람 검토 시 [검수표](evidence/qa/review.html)를 로컬에서 열어 제품별 5개 항목과 두 기준 장면의 판정을 별도 JSON으로 보관한다. |
+| 실제 검사 | 101/101 통과 · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
 | 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
-| 이후 구간 | [S091–S100](docs/superpowers/plans/10-release.md#s091) 화질·호환성 검수와 사용 안내는 미착수다. |
+| 인계 | [최종 판정](docs/acceptance.md) · [다음 담당자](docs/next-maintainer.md) · [첫 광고 안내서](docs/first-ad.md) |
 | 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -145,18 +145,27 @@
 
 ### 10 · 화질·호환성 검수와 사용 안내
 
-- [ ] [S091](docs/superpowers/plans/10-release.md#s091) 자동 검사 대상과 실제 출력 표본 확정
-- [ ] [S092](docs/superpowers/plans/10-release.md#s092) 프레임·색·음향 실제 파일 검사
-- [ ] [S093](docs/superpowers/plans/10-release.md#s093) 렌더링 반복성과 역방향 검증
+- [x] [S091](docs/superpowers/plans/10-release.md#s091) 자동 검사 대상과 실제 출력 표본 확정
+- [x] [S092](docs/superpowers/plans/10-release.md#s092) 프레임·색·음향 실제 파일 검사
+- [x] [S093](docs/superpowers/plans/10-release.md#s093) 렌더링 반복성과 역방향 검증
 - [ ] [S094](docs/superpowers/plans/10-release.md#s094) 제품별 광고 품질 최종 검토
-- [ ] [S095](docs/superpowers/plans/10-release.md#s095) 성능과 장시간 자원 안정성
-- [ ] [S096](docs/superpowers/plans/10-release.md#s096) 오프라인과 예외 상황 검증
-- [ ] [S097](docs/superpowers/plans/10-release.md#s097) Windows 실행과 환경 안내
+- [x] [S095](docs/superpowers/plans/10-release.md#s095) 성능과 장시간 자원 안정성
+- [x] [S096](docs/superpowers/plans/10-release.md#s096) 오프라인과 예외 상황 검증
+- [x] [S097](docs/superpowers/plans/10-release.md#s097) Windows 실행과 환경 안내
 - [ ] [S098](docs/superpowers/plans/10-release.md#s098) 초보자용 첫 광고 안내서
-- [ ] [S099](docs/superpowers/plans/10-release.md#s099) 로컬 전달본과 의존성 정리
+- [x] [S099](docs/superpowers/plans/10-release.md#s099) 로컬 전달본과 의존성 정리
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 10 · S091–S100
+
+- `fe50915`에서 시작했다. [편집기](preview/3D_shorts_V01.html) 0.10.0의 SHA-256은 `78e898dbd0925f2c6e4cef1f2e8f8b8330f232d57862925b36eb60372e014c9b`이다. 기존 결과를 다시 쓸 수 있도록 생성기 버전은 0.9.0으로 유지한다.
+- 4,800개 시간표와 77,760개 시점을 확인했다. [표본 8편](evidence/qa/media.md)의 5,910장과 57개 효과음을 확인하고 전체 재생했다. 4K 120fps 파일은 600장 모두 인코딩됐지만 이 PC에서 두 번째 재생 시 드롭 11장이 기록됐다.
+- [반복 탐색](evidence/qa/repeatability.md), [20회 전환과 종료](evidence/qa/performance.md), [여섯 장애](evidence/qa/recovery.md)를 확인했다. 저장 실패 안내를 보완하고 WebGL 복원 시 기존 설정과 프레임을 다시 그린다.
+- [Windows 시작](docs/windows.md), [첫 광고](docs/first-ad.md), [로컬 전달본](evidence/qa/bundle.json)을 점검했다. ZIP의 238개 파일 해시가 일치했고 새 폴더에서 5초 향수 MP4를 만들고 JSON을 다시 편집했다. 설치된 캐시를 사용했다.
+- Git에 올릴 파일만 별도 설치해 V2 2,492프레임, 11개 기준 장면, 여섯 장애와 일괄 제작 복구를 확인했다. 재빌드한 편집기가 배포본과 일치했다. [Edge 159에서도 첫 광고 저장·재편집](evidence/qa/edge.json)을 확인했다.
+- 자동 테스트 101개가 통과했다. S094는 검수표의 준비 상태, S098은 자체 점검, S100은 미확인 조건이 있을 때 인수 보류가 유지되는지를 검사했다. S004·S010·S020·S094·S098·S100은 [판정표](docs/acceptance.md)의 사유로 체크하지 않았다.
 
 ### 2026-12-15 KST · 회차 09 · S081–S090
 
@@ -267,3 +276,4 @@
 | 2026-12-15 | S061–S070 | 공통 밴드 곡선과 프레임 기반 시각을 도입하고 20초 120fps FHD 예제 추가 | 상품 8종 지원 및 사용자가 문의한 출력 규격 확인 | 8종 순환·관절·시계·영상 7편·V2 회귀 |
 | 2026-12-15 | S071–S080 | 복수의 바닥 접점과 선택 시 설정을 여는 상품 목록을 도입하고 차량은 1:12로 렌더링 | 신발 두 짝의 그림자와 공통 카메라 범위에 맞춘 차량 촬영 | 10종·4비율·수동 카메라·MP4 11편·V2 회귀 |
 | 2026-12-15 | S081–S090 | 상품별 문구와 시드를 유지하고 색과 화면비를 조합하며 형식별로 복구 | 여러 상품의 광고 제작과 완료 파일 보존을 함께 지원 | 표·중복·중단·재시도·설정 재사용·실파일 검증 |
+| 2026-12-15 | S091–S100 | 실행 파일에서 자동 설치를 제외하고 기술 검사와 실제 사용자 판정을 구분 | Windows용 로컬 배포와 사용자가 미룬 사람 검수를 함께 반영 | 8개 표본·반복 탐색·장애·전달본·미확인 6건 |

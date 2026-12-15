@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "watch",
+    "options": {
+      "widthMm": 42,
+      "heightMm": 42,
+      "depthMm": 11,
+      "color": "#c59b63",
+      "bandMm": 164,
+      "band": "metal",
+      "bandColor": "#643724",
+      "dialColor": "#103a37",
+      "movement": "sweep",
+      "startTime": "10:09:31"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "클래식 워치",
+    "wordmark": "TIME",
+    "tagline": "시간을 새기는 손끝",
+    "color": "#ffdfa4"
+  },
+  "direction": {
+    "duration": 30,
+    "style": "luxury",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "ambient",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "1:1",
+    "size": "4k",
+    "fps": 30,
+    "formats": [
+      "mp4"
+    ]
+  },
+  "seed": 20261214
+}

@@ -1,0 +1,14 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "saved": true,
+  "reopened": true,
+  "seconds": 38.2,
+  "sha256": "6ba612810c6af28a8cbfebde331dbb8045c4a2f52c9594329e93bb2ec880d49e",
+  "frames": 150,
+  "reviewForm": true,
+  "status": "자체 점검",
+  "reviewer": null,
+  "launcher": "start-studio.bat",
+  "shutdown": true
+}

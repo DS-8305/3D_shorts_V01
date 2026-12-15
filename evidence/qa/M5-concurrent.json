@@ -1,0 +1,97 @@
+{
+  "id": "M5",
+  "product": "macbook",
+  "verified": true,
+  "sha256": "ee6db091b5834095ac6cde201e562b78ddd4d2728a2c5898a342bf3d925fce3b",
+  "bytes": 22266943,
+  "elapsedMs": 169449,
+  "ok": true,
+  "issues": [],
+  "width": 3840,
+  "height": 2160,
+  "frames": 600,
+  "fps": 120,
+  "timestamps": 600,
+  "video": "h264",
+  "pixelFormat": "yuv420p",
+  "color": "bt709",
+  "primaries": "bt709",
+  "transfer": "bt709",
+  "audio": "aac",
+  "channels": 2,
+  "sampleRate": 48000,
+  "videoSeconds": 5,
+  "audioSeconds": 5,
+  "decoded": [
+    0,
+    300,
+    599
+  ],
+  "events": [
+    {
+      "type": "cut",
+      "frame": 75,
+      "sample": 30000,
+      "signal": "effects",
+      "correlation": 0.9744,
+      "lagSamples": 0
+    },
+    {
+      "type": "hinge",
+      "frame": 96,
+      "sample": 38400,
+      "signal": "effects",
+      "correlation": 0.9822,
+      "lagSamples": 0
+    },
+    {
+      "type": "open",
+      "frame": 175,
+      "sample": 70000,
+      "signal": "effects",
+      "correlation": 0.9794,
+      "lagSamples": 0
+    },
+    {
+      "type": "boot",
+      "frame": 206,
+      "sample": 82400,
+      "signal": "effects",
+      "correlation": 0.9993,
+      "lagSamples": 0
+    },
+    {
+      "type": "key",
+      "frame": 266,
+      "sample": 106400,
+      "signal": "effects",
+      "correlation": 0.9954,
+      "lagSamples": 0
+    },
+    {
+      "type": "cut",
+      "frame": 314,
+      "sample": 125600,
+      "signal": "effects",
+      "correlation": 0.999,
+      "lagSamples": 0
+    },
+    {
+      "type": "title",
+      "frame": 314,
+      "sample": 125600,
+      "signal": "effects",
+      "correlation": 0.999,
+      "lagSamples": 0
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "playback": {
+    "ended": true,
+    "seconds": 5,
+    "wallMs": 5215,
+    "presented": 269,
+    "total": 600,
+    "dropped": 36
+  }
+}

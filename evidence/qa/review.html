@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Shorts · 광고 검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121416;color:#ecedf0;font:15px/1.55 "Malgun Gothic",system-ui}
+body>div{width:min(1120px,94vw);margin:auto}h1{font-size:26px;letter-spacing:-1px}h2{margin:0 0 10px}
+header,nav,footer,.rating,.pair,.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #34383c}p,small,figcaption{color:#b1b6bb}
+button,select,input,textarea{font:inherit;padding:8px 12px;border:1px solid #43484e;border-radius:8px;background:#25292e;color:inherit;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:#b6e979}button[aria-current=true],#save{background:#c0f584;color:#152009;border-color:transparent;font-weight:bold}
+nav{margin:24px 0 18px}.toolbar{margin-bottom:14px}.toolbar input{width:170px}main{display:grid;grid-template-columns:34% 1fr;background:#1a1d21;border-radius:14px;overflow:hidden}
+video{width:100%;height:100%;max-height:68vh;background:#090a0b}section{padding:20px 24px}.rating{padding:12px 0;border-top:1px solid #383b41}
+.rating div{flex:1;min-width:145px}small{display:block}.rating button{color:#c0f584;font-variant-numeric:tabular-nums}
+textarea{width:100%;resize:vertical}details{margin:20px 0;background:#1a1d21;border-radius:12px;padding:15px}summary{cursor:pointer;font-weight:700}
+figure{margin:12px 0;flex:1;min-width:min(300px,100%)}img{width:100%}a,output{color:#c0f584}footer{margin:16px 0 34px}
+@media(max-width:800px){main{display:block}video{height:44vh}section{padding:14px}button,select{padding:7px}nav{gap:5px}}
+</style>
+<div>
+<header><h1>3D Shorts　광고 검수</h1><div class="toolbar"><output id="count"></output><input id="reviewer" aria-label="검토자" placeholder="검토자 별칭"><button id="save">검수 기록 저장</button></div></header>
+<p>상품을 고르고 영상을 재생하세요. 프레임 버튼으로 기준 장면에 이동한 뒤 항목별로 판정하세요. 소리는 재생을 눌러 확인합니다.</p>
+<nav id="products" aria-label="상품 선택"></nav>
+<main><video id="movie" controls playsinline></video><section><h2 id="title"></h2><div id="rows"></div><textarea id="note" aria-label="수정 메모" placeholder="수정할 부분과 프레임 번호"></textarea></section></main>
+<details><summary>V2 원본과 새 렌더러 대조 · 2장면</summary><div id="reference"></div></details>
+<footer><span id="message" role="status">닫기 전에 결과를 JSON으로 저장하세요. 검수 정보는 이 기기에만 저장됩니다.</span><button id="open">기록 이어서 열기</button><input id="file" type="file" hidden accept=".json"></footer>
+</div>
+<script>
+const data={"products":[{"id":"can","name":"음료 캔","file":"can.mp4","fps":60,"frames":300,"sha256":"65825ef2865c46534339d16df1d4e732d5abaf51607a0c7051ac3bec86e8dc64"},{"id":"cosmetic","name":"크림 용기","file":"cosmetic.mp4","fps":60,"frames":300,"sha256":"2226ee820d7e5ea5c1e6a2f31de5e4b628aa70250d065341d99ae38aa07cb72f"},{"id":"macbook","name":"노트북","file":"macbook.mp4","fps":60,"frames":300,"sha256":"c57bb4925d130054cdea6684d2492b4e058b4cfed820b7a7afd903245915c1c8"},{"id":"phone","name":"스마트폰","file":"phone.mp4","fps":60,"frames":300,"sha256":"72930448ca6179d02c7f8a08b87798ee6ea4fbb4a160a36c6fbff65d4381809c"},{"id":"perfume","name":"향수","file":"perfume.mp4","fps":60,"frames":300,"sha256":"1b45dc7498f743f406a3b2999dab7109822213317ee15c5de6b6e5f33af9f6e1"},{"id":"smartwatch","name":"스마트워치","file":"smartwatch.mp4","fps":60,"frames":300,"sha256":"0488351cc906e2049ac29fc7fac26172e111f178528fe601e5df2c2576f2ab46"},{"id":"earbuds","name":"이어버드","file":"earbuds.mp4","fps":60,"frames":300,"sha256":"d14ac4fba4c91ebf93d8d724e20c18e95a729373b83a633b853b6c5f0ae873e6"},{"id":"watch","name":"아날로그 시계","file":"watch.mp4","fps":60,"frames":300,"sha256":"aa33d6eed4997bd620a01d343966d65b36018ed7e59440978c710cad5b89a4a2"},{"id":"sneaker","name":"스니커즈","file":"sneaker.mp4","fps":60,"frames":300,"sha256":"64da3f15ddd3dba32a9995c5a1376cbf52c705715386ec4ed1747581f110bac1"},{"id":"car","name":"자동차","file":"car.mp4","fps":60,"frames":300,"sha256":"a2435cb69296c75eade15564c2b75bdde0f4b5c3af56da3520b1f3cd25908204"}],"items":[{"id":"can","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":231,"reviewer":null,"verdict":"미확인"},{"id":"can","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":26,"reviewer":null,"verdict":"미확인"},{"id":"can","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":102,"reviewer":null,"verdict":"미확인"},{"id":"can","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"can","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":94,"reviewer":null,"verdict":"미확인"},{"id":"cosmetic","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":231,"reviewer":null,"verdict":"미확인"},{"id":"cosmetic","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":26,"reviewer":null,"verdict":"미확인"},{"id":"cosmetic","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":102,"reviewer":null,"verdict":"미확인"},{"id":"cosmetic","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"cosmetic","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":94,"reviewer":null,"verdict":"미확인"},{"id":"macbook","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":231,"reviewer":null,"verdict":"미확인"},{"id":"macbook","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":26,"reviewer":null,"verdict":"미확인"},{"id":"macbook","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":102,"reviewer":null,"verdict":"미확인"},{"id":"macbook","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"macbook","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":61,"reviewer":null,"verdict":"미확인"},{"id":"phone","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":234,"reviewer":null,"verdict":"미확인"},{"id":"phone","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":18,"reviewer":null,"verdict":"미확인"},{"id":"phone","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":97,"reviewer":null,"verdict":"미확인"},{"id":"phone","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"phone","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":87,"reviewer":null,"verdict":"미확인"},{"id":"perfume","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":230,"reviewer":null,"verdict":"미확인"},{"id":"perfume","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":35,"reviewer":null,"verdict":"미확인"},{"id":"perfume","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":110,"reviewer":null,"verdict":"미확인"},{"id":"perfume","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"perfume","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":103,"reviewer":null,"verdict":"미확인"},{"id":"smartwatch","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":234,"reviewer":null,"verdict":"미확인"},{"id":"smartwatch","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":18,"reviewer":null,"verdict":"미확인"},{"id":"smartwatch","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":97,"reviewer":null,"verdict":"미확인"},{"id":"smartwatch","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"smartwatch","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":63,"reviewer":null,"verdict":"미확인"},{"id":"earbuds","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":231,"reviewer":null,"verdict":"미확인"},{"id":"earbuds","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":26,"reviewer":null,"verdict":"미확인"},{"id":"earbuds","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":102,"reviewer":null,"verdict":"미확인"},{"id":"earbuds","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"earbuds","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":55,"reviewer":null,"verdict":"미확인"},{"id":"watch","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":230,"reviewer":null,"verdict":"미확인"},{"id":"watch","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":35,"reviewer":null,"verdict":"미확인"},{"id":"watch","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":110,"reviewer":null,"verdict":"미확인"},{"id":"watch","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"watch","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":90,"reviewer":null,"verdict":"미확인"},{"id":"sneaker","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":231,"reviewer":null,"verdict":"미확인"},{"id":"sneaker","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":26,"reviewer":null,"verdict":"미확인"},{"id":"sneaker","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":102,"reviewer":null,"verdict":"미확인"},{"id":"sneaker","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"sneaker","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":70,"reviewer":null,"verdict":"미확인"},{"id":"car","criterion":"형상","question":"부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?","frame":234,"reviewer":null,"verdict":"미확인"},{"id":"car","criterion":"재질과 빛","question":"표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?","frame":18,"reviewer":null,"verdict":"미확인"},{"id":"car","criterion":"움직임","question":"속도 변화와 장면 전환이 자연스러운가요?","frame":97,"reviewer":null,"verdict":"미확인"},{"id":"car","criterion":"구도와 카피","question":"화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?","frame":299,"reviewer":null,"verdict":"미확인"},{"id":"car","criterion":"음향","question":"소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?","frame":57,"reviewer":null,"verdict":"미확인"}],"reference":[{"frame":607,"seconds":5.06,"name":"키보드 반사","scene":"unfold","verdict":"미확인","reviewer":null},{"frame":1950,"seconds":16.25,"name":"제품 제목","scene":"hero","verdict":"미확인","reviewer":null}]};
+const el=id=>document.getElementById(id);
+const node=(tag,txt='')=>{const n=document.createElement(tag);n.textContent=txt;return n;};
+const options=['미확인','수정 필요','통과'];
+const all=()=>[...data.items,...data.reference];
+let current;
+function update(){
+  const values=all();
+  el('count').textContent=values.filter(r=>r.verdict!=='미확인').length+' / '+values.length+'개 판정';
+}
+function field(item){
+  const select=node('select');
+  select.setAttribute('aria-label',item.criterion||item.name);
+  options.forEach(v=>select.add(new Option(v,v)));
+  select.value=item.verdict;
+  select.onchange=()=>{item.verdict=select.value;update();};
+  return select;
+}
+function show(p){
+  current=p;
+  for (const b of el('products').children) b.setAttribute('aria-current',b.dataset.id===p.id);
+  el('title').textContent=p.name+' · '+p.fps+'fps';
+  const v=el('movie');
+  v.src='../products/ten/'+p.file;
+  el('rows').replaceChildren();
+  for (const item of data.items.filter(item=>item.id===p.id)) {
+    const row=node('div'),desc=node('div',item.criterion),button=node('button','#'+item.frame);
+    row.className='rating';desc.append(node('small',item.question));
+    button.onclick=()=>{v.pause();v.currentTime=(item.frame+.25)/p.fps;};
+    row.append(desc,button,field(item));el('rows').append(row);
+  }
+  el('note').value=p.note||'';
+  el('note').oninput=()=>{p.note=el('note').value;};
+}
+function compare(){
+  el('reference').replaceChildren();
+  for (const item of data.reference){
+    const pair=node('div');pair.className='pair';
+    const f=String(item.frame);
+    for (const [name,src] of [['V2 원본','../reference/frames/'+f.padStart(4,'0')],['새 렌더러','../renderer/'+f]]) {
+      const figure=node('figure'),img=node('img'),link=node('a');
+      img.src=link.href=src+'-'+item.scene+'.jpg';img.alt=name+' '+item.name;link.target='_blank';
+      link.append(img);figure.append(link,node('figcaption',name+' · '+item.seconds+'초 · #'+f));
+      pair.append(figure);
+    }
+    el('reference').append(pair,node('strong',item.name+'　'),field(item));
+  }
+}
+for (const p of data.products) {
+  const b=node('button',p.name);b.dataset.id=p.id;b.onclick=()=>show(p);el('products').append(b);
+}
+el('save').onclick=()=>{
+  const who=el('reviewer').value.trim();
+  if (!who) {el('message').textContent='검토자 별칭을 입력하세요.';el('reviewer').focus();return;}
+  for (const item of all()) item.reviewer=item.verdict==='미확인'?null:who;
+  const a=node('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,reviewer:who},null,2)],{type:'application/json'}));
+  a.download='shorts-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+};
+el('open').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+  try {
+    const saved=JSON.parse(await e.target.files[0].text());
+    const records=[...saved.items,...saved.reference];
+    if (records.length!==all().length || !all().every((r,i)=>r.id===records[i].id && r.criterion===records[i].criterion && r.frame===records[i].frame && options.includes(records[i].verdict))
+      || !data.products.every((p,i)=>p.sha256===saved.products[i].sha256)) throw Error();
+    all().forEach((r,i)=>r.verdict=records[i].verdict);
+    data.products.forEach((p,i)=>p.note=saved.products[i].note||'');
+    el('reviewer').value=saved.reviewer||'';
+    show(current);compare();update();el('message').textContent='저장한 판정을 불러왔습니다.';
+  } catch {el('message').textContent='같은 검수표에서 저장한 JSON을 선택하세요.';}
+  e.target.value='';
+};
+show(data.products[0]);compare();update();
+</script>
+</html>

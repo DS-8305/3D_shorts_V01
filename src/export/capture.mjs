@@ -25,7 +25,13 @@ async function capturePage(job) {
 export async function withCapture(job,render,signal) {
   signal?.throwIfAborted();
   const url=await capturePage(job);
-  const browser=await chromium.launch({channel:process.env.BROWSER || 'chrome',headless:true});
+  let browser;
+  const channels=process.env.BROWSER?[process.env.BROWSER]:['chrome','msedge'];
+  for (const channel of channels) {
+    try {browser=await chromium.launch({channel,headless:true});break;}
+    catch { /* Try the other installed browser if available. */ }
+  }
+  if (!browser) throw Error('Chrome 또는 Edge 설치와 BROWSER 설정을 확인하세요.');
   const errors=[];
   try {
     const page=await browser.newPage({viewport:{width:640,height:480},offline:true});

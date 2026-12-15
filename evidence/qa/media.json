@@ -1,0 +1,786 @@
+[
+  {
+    "id": "M1",
+    "product": "macbook",
+    "verified": true,
+    "sha256": "2babd4fcd8cd6310e2884da82e18e6de39c2b7ba5f4b635c41f01a6896352e19",
+    "bytes": 16847135,
+    "elapsedMs": 97023,
+    "ok": true,
+    "issues": [],
+    "width": 1920,
+    "height": 1080,
+    "frames": 900,
+    "fps": 60,
+    "timestamps": 900,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 15,
+    "audioSeconds": 15,
+    "decoded": [
+      0,
+      450,
+      899
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 130,
+        "sample": 104000,
+        "signal": "effects",
+        "correlation": 0.922,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 240,
+        "sample": 192000,
+        "signal": "effects",
+        "correlation": 0.9568,
+        "lagSamples": 0
+      },
+      {
+        "type": "hinge",
+        "frame": 261,
+        "sample": 208800,
+        "signal": "effects",
+        "correlation": 0.9456,
+        "lagSamples": 0
+      },
+      {
+        "type": "open",
+        "frame": 339,
+        "sample": 271200,
+        "signal": "effects",
+        "correlation": 0.9795,
+        "lagSamples": 0
+      },
+      {
+        "type": "boot",
+        "frame": 370,
+        "sample": 296000,
+        "signal": "effects",
+        "correlation": 0.9998,
+        "lagSamples": 0
+      },
+      {
+        "type": "key",
+        "frame": 429,
+        "sample": 343200,
+        "signal": "effects",
+        "correlation": 0.9741,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 477,
+        "sample": 381600,
+        "signal": "effects",
+        "correlation": 0.9142,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 645,
+        "sample": 516000,
+        "signal": "effects",
+        "correlation": 0.9987,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 645,
+        "sample": 516000,
+        "signal": "effects",
+        "correlation": 0.9987,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 15,
+      "wallMs": 15192,
+      "presented": 772,
+      "total": 900,
+      "dropped": 3
+    }
+  },
+  {
+    "id": "M2",
+    "product": "phone",
+    "verified": true,
+    "sha256": "9ea52b18c5037e3ed6cacc65c566ccdc6ad76c658a8baf3298c291d33d91bea4",
+    "bytes": 6767334,
+    "elapsedMs": 19389,
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1920,
+    "frames": 150,
+    "fps": 30,
+    "timestamps": 150,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 5,
+    "audioSeconds": 5,
+    "decoded": [
+      0,
+      75,
+      149
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 19,
+        "sample": 30400,
+        "signal": "effects",
+        "correlation": 0.9743,
+        "lagSamples": 0
+      },
+      {
+        "type": "flip",
+        "frame": 43,
+        "sample": 68800,
+        "signal": "effects",
+        "correlation": 0.9447,
+        "lagSamples": 0
+      },
+      {
+        "type": "wake",
+        "frame": 59,
+        "sample": 94400,
+        "signal": "effects",
+        "correlation": 0.9974,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 78,
+        "sample": 124800,
+        "signal": "effects",
+        "correlation": 0.9989,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 78,
+        "sample": 124800,
+        "signal": "effects",
+        "correlation": 0.9989,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 5,
+      "wallMs": 5096,
+      "presented": 150,
+      "total": 150,
+      "dropped": 0
+    }
+  },
+  {
+    "id": "M3",
+    "product": "perfume",
+    "verified": true,
+    "sha256": "26b8c2fd427ea4ba4a4338976175cafcdcf5960fe2d417961f06d5f6c0ea1a24",
+    "bytes": 6792042,
+    "elapsedMs": 19348,
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1080,
+    "frames": 240,
+    "fps": 24,
+    "timestamps": 240,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 10,
+    "audioSeconds": 10,
+    "decoded": [
+      0,
+      120,
+      239
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 51,
+        "sample": 102000,
+        "signal": "effects",
+        "correlation": 0.9776,
+        "lagSamples": 0
+      },
+      {
+        "type": "lift",
+        "frame": 73,
+        "sample": 146000,
+        "signal": "effects",
+        "correlation": 0.9772,
+        "lagSamples": 0
+      },
+      {
+        "type": "lower",
+        "frame": 103,
+        "sample": 206000,
+        "signal": "effects",
+        "correlation": 0.9597,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 105,
+        "sample": 210000,
+        "signal": "effects",
+        "correlation": 0.9447,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 156,
+        "sample": 312000,
+        "signal": "effects",
+        "correlation": 0.9998,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 156,
+        "sample": 312000,
+        "signal": "effects",
+        "correlation": 0.9998,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 10,
+      "wallMs": 10076,
+      "presented": 240,
+      "total": 240,
+      "dropped": 0
+    }
+  },
+  {
+    "id": "M4",
+    "product": "can",
+    "verified": true,
+    "sha256": "97b59df81871af1f92331e04edf1e758213932211f9cd417edba9fd7e03f8ae8",
+    "bytes": 19660174,
+    "elapsedMs": 199645,
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350,
+    "frames": 2400,
+    "fps": 120,
+    "timestamps": 2400,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 20,
+    "audioSeconds": 20,
+    "decoded": [
+      0,
+      1200,
+      2399
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 272,
+        "sample": 108800,
+        "signal": "effects",
+        "correlation": 0.9537,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 503,
+        "sample": 201200,
+        "signal": "effects",
+        "correlation": 0.956,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 838,
+        "sample": 335200,
+        "signal": "effects",
+        "correlation": 0.9782,
+        "lagSamples": 0
+      },
+      {
+        "type": "turn",
+        "frame": 979,
+        "sample": 391600,
+        "signal": "effects",
+        "correlation": 0.9265,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 1175,
+        "sample": 470000,
+        "signal": "effects",
+        "correlation": 0.9858,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 1521,
+        "sample": 608400,
+        "signal": "effects",
+        "correlation": 0.949,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 1872,
+        "sample": 748800,
+        "signal": "effects",
+        "correlation": 0.9996,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 1872,
+        "sample": 748800,
+        "signal": "effects",
+        "correlation": 0.9996,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 20,
+      "wallMs": 20068,
+      "presented": 1166,
+      "total": 2400,
+      "dropped": 2
+    }
+  },
+  {
+    "id": "M5",
+    "product": "macbook",
+    "verified": true,
+    "sha256": "ee6db091b5834095ac6cde201e562b78ddd4d2728a2c5898a342bf3d925fce3b",
+    "bytes": 22266943,
+    "elapsedMs": 169449,
+    "ok": true,
+    "issues": [],
+    "width": 3840,
+    "height": 2160,
+    "frames": 600,
+    "fps": 120,
+    "timestamps": 600,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 5,
+    "audioSeconds": 5,
+    "decoded": [
+      0,
+      300,
+      599
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 75,
+        "sample": 30000,
+        "signal": "effects",
+        "correlation": 0.9744,
+        "lagSamples": 0
+      },
+      {
+        "type": "hinge",
+        "frame": 96,
+        "sample": 38400,
+        "signal": "effects",
+        "correlation": 0.9822,
+        "lagSamples": 0
+      },
+      {
+        "type": "open",
+        "frame": 175,
+        "sample": 70000,
+        "signal": "effects",
+        "correlation": 0.9794,
+        "lagSamples": 0
+      },
+      {
+        "type": "boot",
+        "frame": 206,
+        "sample": 82400,
+        "signal": "effects",
+        "correlation": 0.9993,
+        "lagSamples": 0
+      },
+      {
+        "type": "key",
+        "frame": 266,
+        "sample": 106400,
+        "signal": "effects",
+        "correlation": 0.9954,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 314,
+        "sample": 125600,
+        "signal": "effects",
+        "correlation": 0.999,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 314,
+        "sample": 125600,
+        "signal": "effects",
+        "correlation": 0.999,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 5,
+      "wallMs": 5077,
+      "presented": 262,
+      "total": 600,
+      "dropped": 11
+    }
+  },
+  {
+    "id": "M6",
+    "product": "earbuds",
+    "verified": true,
+    "sha256": "a0a9fed5522d70d1ab646cc136abf2fb0f9d224b20a8860136ba2f23b45be4e3",
+    "bytes": 37612116,
+    "elapsedMs": 183744,
+    "ok": true,
+    "issues": [],
+    "width": 2160,
+    "height": 3840,
+    "frames": 600,
+    "fps": 60,
+    "timestamps": 600,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 10,
+    "audioSeconds": 10,
+    "decoded": [
+      0,
+      300,
+      599
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 95,
+        "sample": 76000,
+        "signal": "effects",
+        "correlation": 0.9508,
+        "lagSamples": 0
+      },
+      {
+        "type": "unseal",
+        "frame": 98,
+        "sample": 78400,
+        "signal": "effects",
+        "correlation": 0.9535,
+        "lagSamples": 0
+      },
+      {
+        "type": "leftBud",
+        "frame": 140,
+        "sample": 112000,
+        "signal": "effects",
+        "correlation": 0.9989,
+        "lagSamples": 0
+      },
+      {
+        "type": "rightBud",
+        "frame": 177,
+        "sample": 141600,
+        "signal": "effects",
+        "correlation": 0.9967,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 270,
+        "sample": 216000,
+        "signal": "effects",
+        "correlation": 0.944,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 393,
+        "sample": 314400,
+        "signal": "effects",
+        "correlation": 0.9997,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 393,
+        "sample": 314400,
+        "signal": "effects",
+        "correlation": 0.9997,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 10,
+      "wallMs": 10089,
+      "presented": 577,
+      "total": 600,
+      "dropped": 9
+    }
+  },
+  {
+    "id": "M7",
+    "product": "watch",
+    "verified": true,
+    "sha256": "58a3415b5414559e2bf29ce09329ff5cfd40b4a3baf57ac864154fa2de7344c2",
+    "bytes": 92764678,
+    "elapsedMs": 186902,
+    "ok": true,
+    "issues": [],
+    "width": 2160,
+    "height": 2160,
+    "frames": 900,
+    "fps": 30,
+    "timestamps": 900,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 30,
+    "audioSeconds": 30,
+    "decoded": [
+      0,
+      450,
+      899
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 106,
+        "sample": 169600,
+        "signal": "effects",
+        "correlation": 0.9663,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 196,
+        "sample": 313600,
+        "signal": "effects",
+        "correlation": 0.9815,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 326,
+        "sample": 521600,
+        "signal": "effects",
+        "correlation": 0.9679,
+        "lagSamples": 0
+      },
+      {
+        "type": "wind",
+        "frame": 345,
+        "sample": 552000,
+        "signal": "effects",
+        "correlation": 0.9627,
+        "lagSamples": 0
+      },
+      {
+        "type": "escapement",
+        "frame": 362,
+        "sample": 579200,
+        "signal": "effects",
+        "correlation": 0.9862,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 403,
+        "sample": 644800,
+        "signal": "effects",
+        "correlation": 0.9842,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 538,
+        "sample": 860800,
+        "signal": "effects",
+        "correlation": 0.9465,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 644,
+        "sample": 1030400,
+        "signal": "effects",
+        "correlation": 0.9338,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 749,
+        "sample": 1198400,
+        "signal": "effects",
+        "correlation": 0.9992,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 749,
+        "sample": 1198400,
+        "signal": "effects",
+        "correlation": 0.9992,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 30,
+      "wallMs": 30142,
+      "presented": 900,
+      "total": 900,
+      "dropped": 0
+    }
+  },
+  {
+    "id": "M8",
+    "product": "car",
+    "verified": true,
+    "sha256": "ebc23143d4d75021b16b6fe5a8775c034d984c3b333cd30022ec6738052699e6",
+    "bytes": 16363650,
+    "elapsedMs": 30435,
+    "ok": true,
+    "issues": [],
+    "width": 2160,
+    "height": 2700,
+    "frames": 120,
+    "fps": 24,
+    "timestamps": 120,
+    "video": "h264",
+    "pixelFormat": "yuv420p",
+    "color": "bt709",
+    "primaries": "bt709",
+    "transfer": "bt709",
+    "audio": "aac",
+    "channels": 2,
+    "sampleRate": 48000,
+    "videoSeconds": 5,
+    "audioSeconds": 5,
+    "decoded": [
+      0,
+      60,
+      119
+    ],
+    "events": [
+      {
+        "type": "cut",
+        "frame": 15,
+        "sample": 30000,
+        "signal": "effects",
+        "correlation": 0.9614,
+        "lagSamples": 0
+      },
+      {
+        "type": "ignition",
+        "frame": 23,
+        "sample": 46000,
+        "signal": "effects",
+        "correlation": 0.9991,
+        "lagSamples": 0
+      },
+      {
+        "type": "glide",
+        "frame": 33,
+        "sample": 66000,
+        "signal": "effects",
+        "correlation": 0.976,
+        "lagSamples": 0
+      },
+      {
+        "type": "cut",
+        "frame": 62,
+        "sample": 124000,
+        "signal": "effects",
+        "correlation": 0.9991,
+        "lagSamples": 0
+      },
+      {
+        "type": "title",
+        "frame": 62,
+        "sample": 124000,
+        "signal": "effects",
+        "correlation": 0.9991,
+        "lagSamples": 0
+      }
+    ],
+    "browser": "158.0.8127.108",
+    "playback": {
+      "ended": true,
+      "seconds": 5,
+      "wallMs": 5094,
+      "presented": 120,
+      "total": 120,
+      "dropped": 0
+    }
+  }
+]

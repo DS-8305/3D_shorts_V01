@@ -1,0 +1,205 @@
+{
+  "profiles": 160,
+  "timelines": 4800,
+  "boundaries": 77760,
+  "previous": [
+    {
+      "id": "can",
+      "product": "can",
+      "style": "minimal",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "cosmetic",
+      "product": "cosmetic",
+      "style": "minimal",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "macbook",
+      "product": "macbook",
+      "style": "minimal",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "phone",
+      "product": "phone",
+      "style": "future",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "perfume",
+      "product": "perfume",
+      "style": "luxury",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "smartwatch",
+      "product": "smartwatch",
+      "style": "future",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "earbuds",
+      "product": "earbuds",
+      "style": "minimal",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "watch",
+      "product": "watch",
+      "style": "luxury",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "sneaker",
+      "product": "sneaker",
+      "style": "minimal",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "car",
+      "product": "car",
+      "style": "future",
+      "duration": 5,
+      "aspect": "9:16",
+      "fps": 60,
+      "size": "fhd"
+    },
+    {
+      "id": "car-wide",
+      "product": "car",
+      "style": "future",
+      "duration": 15,
+      "aspect": "16:9",
+      "fps": 30,
+      "size": "fhd"
+    }
+  ],
+  "planned": [
+    {
+      "id": "M1",
+      "product": "macbook",
+      "aspect": "16:9",
+      "size": "fhd",
+      "duration": 15,
+      "fps": 60,
+      "style": "minimal",
+      "width": 1920,
+      "height": 1080,
+      "frameCount": 900
+    },
+    {
+      "id": "M2",
+      "product": "phone",
+      "aspect": "9:16",
+      "size": "fhd",
+      "duration": 5,
+      "fps": 30,
+      "style": "future",
+      "width": 1080,
+      "height": 1920,
+      "frameCount": 150
+    },
+    {
+      "id": "M3",
+      "product": "perfume",
+      "aspect": "1:1",
+      "size": "fhd",
+      "duration": 10,
+      "fps": 24,
+      "style": "luxury",
+      "width": 1080,
+      "height": 1080,
+      "frameCount": 240
+    },
+    {
+      "id": "M4",
+      "product": "can",
+      "aspect": "4:5",
+      "size": "fhd",
+      "duration": 20,
+      "fps": 120,
+      "style": "minimal",
+      "width": 1080,
+      "height": 1350,
+      "frameCount": 2400
+    },
+    {
+      "id": "M5",
+      "product": "macbook",
+      "aspect": "16:9",
+      "size": "4k",
+      "duration": 5,
+      "fps": 120,
+      "style": "future",
+      "width": 3840,
+      "height": 2160,
+      "frameCount": 600
+    },
+    {
+      "id": "M6",
+      "product": "earbuds",
+      "aspect": "9:16",
+      "size": "4k",
+      "duration": 10,
+      "fps": 60,
+      "style": "minimal",
+      "width": 2160,
+      "height": 3840,
+      "frameCount": 600
+    },
+    {
+      "id": "M7",
+      "product": "watch",
+      "aspect": "1:1",
+      "size": "4k",
+      "duration": 30,
+      "fps": 30,
+      "style": "luxury",
+      "width": 2160,
+      "height": 2160,
+      "frameCount": 900
+    },
+    {
+      "id": "M8",
+      "product": "car",
+      "aspect": "4:5",
+      "size": "4k",
+      "duration": 5,
+      "fps": 24,
+      "style": "future",
+      "width": 2160,
+      "height": 2700,
+      "frameCount": 120
+    }
+  ],
+  "missing": []
+}

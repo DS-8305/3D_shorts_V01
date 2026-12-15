@@ -1,3 +1,4 @@
+import { failureHint } from '../src/export/messages.mjs';
 import { serveBatch } from './batch-service.mjs';
 import { randomUUID } from 'node:crypto';
 import { lstat,mkdir,readFile,realpath } from 'node:fs/promises';
@@ -96,7 +97,7 @@ export function submitExport(session,input,requested={},measure=false) {
     return runExport(job,e=>{handle.progress=e;},signal,{poster});
   }
   handle.done=execute().catch(e=>({
-    status:signal.aborted ? 'cancelled' : 'failed',files:[],error:signal.aborted ? '작업을 취소했습니다.' : e.message,
+    status:signal.aborted ? 'cancelled' : 'failed',files:[],error:signal.aborted ? '작업을 취소했습니다.' : failureHint(e),
   })).then(result=>{
     handle.busy=false;
     handle.result={...result,id:handle.id,root:handle.root};
@@ -152,5 +153,5 @@ export async function serveExport(session,req,res) {
       return res.end(bytes);
     }
     json(404,{error:'알 수 없는 작업입니다.'});
-  } catch (e) { json(400,{error:e.message}); }
+  } catch (e) { json(400,{error:failureHint(e)}); }
 }

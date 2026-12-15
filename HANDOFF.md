@@ -2,11 +2,11 @@
 
 목표는 여러 종류의 상품을 골라 색상과 브랜드 문구를 바꾸고 3D 쇼핑 쇼츠를 제작하는 로컬 프로그램이다. 공통 기능은 상품 종류와 분리한다. 맥북 M6 Pro 콘셉트 필름 V2는 노트북의 품질 비교 기준이다.
 
-> **3D_shorts_V01** 0.9.0은 열 상품을 편집하고 독립 HTML·MP4·PNG로 출력한다. [시작 방법](README.md), [진행 기록](PROGRESS.md), [같은 브랜드의 10종 영상과 설정](evidence/products/ten.md), [구조](ARCHITECTURE.md)를 확인한다. S090까지 구현 및 자동 검사했다. S004·S010·S020의 사람 판정과 별도의 초보자 실사용 평가는 미실시다. 다음 개발 구간은 [S091–S100](docs/superpowers/plans/10-release.md)이다. 아래 복사용 문장은 최초 기획 시점의 예시다.
+> **3D_shorts_V01** 0.10.0은 열 상품을 편집하고 독립 HTML·MP4·PNG로 출력한다. [시작 방법](README.md), [진행 기록](PROGRESS.md), [같은 브랜드의 10종 영상과 설정](evidence/products/ten.md), [구조](ARCHITECTURE.md)를 확인한다. S100까지 기술 작업을 진행했다. S004·S010·S020·S094·S098·S100은 [인수 보류 사유](docs/acceptance.md)와 [유지보수 안내](docs/next-maintainer.md)를 확인한다. 아래 복사용 문장은 최초 기획 시점의 예시다.
 
 ## 1. 이전 대화를 모르는 AI가 알아야 할 내용
 
-- 0.9.0의 열 상품은 노트북·스마트폰·향수·크림 용기·음료 캔·스마트워치·이어버드·아날로그 시계·스니커즈·콘셉트 자동차다. 카탈로그와 편집 옵션은 [상품 설정](src/products/catalog.js)에서 관리한다. 새 상품에 맞지 않는 옵션과 카메라 키는 이전 상품에만 남기고 실행 취소로 복구한다. 일반 광고와 V2의 이력은 구분한다.
+- 0.10.0의 열 상품은 노트북·스마트폰·향수·크림 용기·음료 캔·스마트워치·이어버드·아날로그 시계·스니커즈·콘셉트 자동차다. 카탈로그와 편집 옵션은 [상품 설정](src/products/catalog.js)에서 관리한다. 새 상품에 맞지 않는 옵션과 카메라 키는 이전 상품에만 남기고 실행 취소로 복구한다. 일반 광고와 V2의 이력은 구분한다.
 - [카탈로그 색인](fixtures/catalog/index.json)은 ID와 예시 설정, 추천 장면, 미지원 동작을 연결한다. `npm run check:catalog -- --checked-in`으로 [실제 출력물](evidence/products/ten/report.json)을 재검사한다. `npm run check:catalog`는 MP4 11편을 다시 만든다. S080의 검사용 출력 스크립트는 개발용이다.
 - 로컬 편집기의 **일괄 제작**에서 [표 예시](fixtures/batch/sample.json)를 읽고 색상과 화면비를 조합한다. 검증된 결과는 보존한다. 재시작 시 **진행 및 결과 → 기록 불러오기**로 대기열을 복구한다. `npm run check:batch`로 [S090 중단 복구](evidence/batch/recovery.md)와 편집기 흐름을 검사한다. 로컬의 `exports`와 `dist`는 저장소에 올리지 않는다.
 - [20초 120fps 시계 설정](fixtures/projects/watch-20s-120.json)은 세로 FHD 2,400프레임이다. `npm run check:wearables -- --checked-in`으로 S070 영상 7편을 검사한다. 옵션 없이 실행하면 영상도 다시 만든다. [측정 기록](evidence/products/eight.json)에 제품 전환 후 자원 수, 경첩과 밴드의 간격, 프레임별 화면 비교와 효과음 수치를 남겼다.

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "perfume",
+    "options": {
+      "widthMm": 78,
+      "depthMm": 58,
+      "heightMm": 118,
+      "color": "#e49055",
+      "fill": 68
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "노을 오 드 퍼퓸",
+    "wordmark": "AMBER",
+    "tagline": "오늘의 빛을 한 병에",
+    "color": "#ffe2ba"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "luxury",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "ambient",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 30,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

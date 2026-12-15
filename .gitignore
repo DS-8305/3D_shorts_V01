@@ -35,6 +35,15 @@ exports/
 !evidence/batch/sunset.mp4
 !evidence/batch/watch.mp4
 !evidence/batch/blue.mp4
+!evidence/qa/first-ad.mp4
+!evidence/qa/videos/M1-macbook.mp4
+!evidence/qa/videos/M2-phone.mp4
+!evidence/qa/videos/M3-perfume.mp4
+!evidence/qa/videos/M4-can.mp4
+!evidence/qa/videos/M5-macbook.mp4
+!evidence/qa/videos/M6-earbuds.mp4
+!evidence/qa/videos/M7-watch.mp4
+!evidence/qa/videos/M8-car.mp4
 *.f32
 .env*
 *.log

@@ -7,3 +7,4 @@ reference/v2/** -text
 evidence/export/*.html -text -diff linguist-generated=true
 preview/*.html -text -diff linguist-generated=true
 *.cmd text eol=crlf
+*.bat text eol=crlf

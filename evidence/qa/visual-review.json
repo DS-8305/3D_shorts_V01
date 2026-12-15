@@ -1,0 +1,504 @@
+{
+  "products": [
+    {
+      "id": "can",
+      "name": "음료 캔",
+      "file": "can.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "65825ef2865c46534339d16df1d4e732d5abaf51607a0c7051ac3bec86e8dc64"
+    },
+    {
+      "id": "cosmetic",
+      "name": "크림 용기",
+      "file": "cosmetic.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "2226ee820d7e5ea5c1e6a2f31de5e4b628aa70250d065341d99ae38aa07cb72f"
+    },
+    {
+      "id": "macbook",
+      "name": "노트북",
+      "file": "macbook.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "c57bb4925d130054cdea6684d2492b4e058b4cfed820b7a7afd903245915c1c8"
+    },
+    {
+      "id": "phone",
+      "name": "스마트폰",
+      "file": "phone.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "72930448ca6179d02c7f8a08b87798ee6ea4fbb4a160a36c6fbff65d4381809c"
+    },
+    {
+      "id": "perfume",
+      "name": "향수",
+      "file": "perfume.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "1b45dc7498f743f406a3b2999dab7109822213317ee15c5de6b6e5f33af9f6e1"
+    },
+    {
+      "id": "smartwatch",
+      "name": "스마트워치",
+      "file": "smartwatch.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "0488351cc906e2049ac29fc7fac26172e111f178528fe601e5df2c2576f2ab46"
+    },
+    {
+      "id": "earbuds",
+      "name": "이어버드",
+      "file": "earbuds.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "d14ac4fba4c91ebf93d8d724e20c18e95a729373b83a633b853b6c5f0ae873e6"
+    },
+    {
+      "id": "watch",
+      "name": "아날로그 시계",
+      "file": "watch.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "aa33d6eed4997bd620a01d343966d65b36018ed7e59440978c710cad5b89a4a2"
+    },
+    {
+      "id": "sneaker",
+      "name": "스니커즈",
+      "file": "sneaker.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "64da3f15ddd3dba32a9995c5a1376cbf52c705715386ec4ed1747581f110bac1"
+    },
+    {
+      "id": "car",
+      "name": "자동차",
+      "file": "car.mp4",
+      "fps": 60,
+      "frames": 300,
+      "sha256": "a2435cb69296c75eade15564c2b75bdde0f4b5c3af56da3520b1f3cd25908204"
+    }
+  ],
+  "items": [
+    {
+      "id": "can",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 231,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "can",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 26,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "can",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 102,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "can",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "can",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 94,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "cosmetic",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 231,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "cosmetic",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 26,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "cosmetic",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 102,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "cosmetic",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "cosmetic",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 94,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "macbook",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 231,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "macbook",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 26,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "macbook",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 102,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "macbook",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "macbook",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 61,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "phone",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 234,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "phone",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 18,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "phone",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 97,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "phone",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "phone",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 87,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "perfume",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 230,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "perfume",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 35,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "perfume",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 110,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "perfume",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "perfume",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 103,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "smartwatch",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 234,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "smartwatch",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 18,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "smartwatch",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 97,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "smartwatch",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "smartwatch",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 63,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "earbuds",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 231,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "earbuds",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 26,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "earbuds",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 102,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "earbuds",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "earbuds",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 55,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "watch",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 230,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "watch",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 35,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "watch",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 110,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "watch",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "watch",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 90,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "sneaker",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 231,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "sneaker",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 26,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "sneaker",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 102,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "sneaker",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "sneaker",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 70,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "car",
+      "criterion": "형상",
+      "question": "부품끼리 겹치거나 떠 있지 않고 윤곽이 자연스러운가요?",
+      "frame": 234,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "car",
+      "criterion": "재질과 빛",
+      "question": "표면의 재질이 구별되고 빛과 그림자가 움직임을 따라가나요?",
+      "frame": 18,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "car",
+      "criterion": "움직임",
+      "question": "속도 변화와 장면 전환이 자연스러운가요?",
+      "frame": 97,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "car",
+      "criterion": "구도와 카피",
+      "question": "화면 안에서 제품 전체와 한글 문구를 읽을 수 있나요?",
+      "frame": 299,
+      "reviewer": null,
+      "verdict": "미확인"
+    },
+    {
+      "id": "car",
+      "criterion": "음향",
+      "question": "소리가 장면과 맞고 이동한 뒤에도 겹침이나 끊김이 없나요?",
+      "frame": 57,
+      "reviewer": null,
+      "verdict": "미확인"
+    }
+  ],
+  "reference": [
+    {
+      "frame": 607,
+      "seconds": 5.06,
+      "name": "키보드 반사",
+      "scene": "unfold",
+      "verdict": "미확인",
+      "reviewer": null
+    },
+    {
+      "frame": 1950,
+      "seconds": 16.25,
+      "name": "제품 제목",
+      "scene": "hero",
+      "verdict": "미확인",
+      "reviewer": null
+    }
+  ]
+}

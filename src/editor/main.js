@@ -329,4 +329,19 @@ const session={read:()=>state.current,pause:transport.pause,load(next) {
 bindLibrary(session);
 bindQueue(session);
 bindExport({read:()=>state.current,pause:transport.pause,offlinePlayer,worker});
+
+// A context loss invalidates every GPU resource. Leave the project/history
+// intact and rebuild the last valid frame only when the browser restores it.
+el('live').addEventListener('webglcontextlost',event=>{
+  event.preventDefault();
+  transport.close();
+  el('renderError').hidden=false;
+  el('renderError').textContent='3D 화면 연결이 끊겼습니다. 복구를 기다리세요. 계속되면 JSON 저장 후 브라우저를 다시 여세요.';
+});
+el('live').addEventListener('webglcontextrestored',()=>{
+  requestAnimationFrame(()=>{
+    if (mode==='live') transport.render(state.current,undefined,el('seek').valueAsNumber);
+    else if (mode==='shot') showFrame(current);
+  });
+});
 loadProject(can);

@@ -1,0 +1,416 @@
+{
+  "startBytes": 9107001,
+  "cold": {
+    "id": "car",
+    "firstMs": 991,
+    "live": {
+      "geometries": 36,
+      "textures": 6,
+      "programs": 6
+    },
+    "disposed": {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "medianMs": 4.2,
+    "maxMs": 19,
+    "bytes": 4967854,
+    "processes": 7
+  },
+  "transitions": [
+    {
+      "id": "can",
+      "firstMs": 395,
+      "live": {
+        "geometries": 16,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.3,
+      "maxMs": 14.3,
+      "bytes": 5307496,
+      "processes": 7
+    },
+    {
+      "id": "cosmetic",
+      "firstMs": 166,
+      "live": {
+        "geometries": 9,
+        "textures": 7,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.2,
+      "maxMs": 26.5,
+      "bytes": 5446304,
+      "processes": 7
+    },
+    {
+      "id": "macbook",
+      "firstMs": 2008,
+      "live": {
+        "geometries": 24,
+        "textures": 10,
+        "programs": 15
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4.6,
+      "maxMs": 714.6,
+      "bytes": 5764943,
+      "processes": 7
+    },
+    {
+      "id": "phone",
+      "firstMs": 226,
+      "live": {
+        "geometries": 39,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.5,
+      "maxMs": 66.2,
+      "bytes": 5800741,
+      "processes": 7
+    },
+    {
+      "id": "perfume",
+      "firstMs": 247,
+      "live": {
+        "geometries": 16,
+        "textures": 6,
+        "programs": 8
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4.7,
+      "maxMs": 13.5,
+      "bytes": 5826109,
+      "processes": 7
+    },
+    {
+      "id": "smartwatch",
+      "firstMs": 201,
+      "live": {
+        "geometries": 15,
+        "textures": 6,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4.6,
+      "maxMs": 17.7,
+      "bytes": 5897456,
+      "processes": 7
+    },
+    {
+      "id": "earbuds",
+      "firstMs": 188,
+      "live": {
+        "geometries": 41,
+        "textures": 8,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.6,
+      "maxMs": 15,
+      "bytes": 5978817,
+      "processes": 7
+    },
+    {
+      "id": "watch",
+      "firstMs": 190,
+      "live": {
+        "geometries": 29,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.6,
+      "maxMs": 12.5,
+      "bytes": 6261231,
+      "processes": 7
+    },
+    {
+      "id": "sneaker",
+      "firstMs": 462,
+      "live": {
+        "geometries": 23,
+        "textures": 7,
+        "programs": 10
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 5.1,
+      "maxMs": 65.3,
+      "bytes": 6336596,
+      "processes": 7
+    },
+    {
+      "id": "car",
+      "firstMs": 248,
+      "live": {
+        "geometries": 36,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4.8,
+      "maxMs": 13.6,
+      "bytes": 6384412,
+      "processes": 7
+    },
+    {
+      "id": "can",
+      "firstMs": 136,
+      "live": {
+        "geometries": 16,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.6,
+      "maxMs": 14.3,
+      "bytes": 6398020,
+      "processes": 7
+    },
+    {
+      "id": "cosmetic",
+      "firstMs": 163,
+      "live": {
+        "geometries": 9,
+        "textures": 7,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.3,
+      "maxMs": 13.5,
+      "bytes": 6399148,
+      "processes": 7
+    },
+    {
+      "id": "macbook",
+      "firstMs": 283,
+      "live": {
+        "geometries": 24,
+        "textures": 10,
+        "programs": 15
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 5.7,
+      "maxMs": 82.1,
+      "bytes": 6442828,
+      "processes": 7
+    },
+    {
+      "id": "phone",
+      "firstMs": 196,
+      "live": {
+        "geometries": 39,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.4,
+      "maxMs": 15.8,
+      "bytes": 6523464,
+      "processes": 7
+    },
+    {
+      "id": "perfume",
+      "firstMs": 108,
+      "live": {
+        "geometries": 16,
+        "textures": 6,
+        "programs": 8
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.7,
+      "maxMs": 79.8,
+      "bytes": 6536592,
+      "processes": 7
+    },
+    {
+      "id": "smartwatch",
+      "firstMs": 185,
+      "live": {
+        "geometries": 15,
+        "textures": 6,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4,
+      "maxMs": 13.8,
+      "bytes": 6545904,
+      "processes": 7
+    },
+    {
+      "id": "earbuds",
+      "firstMs": 170,
+      "live": {
+        "geometries": 41,
+        "textures": 8,
+        "programs": 7
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.6,
+      "maxMs": 13.7,
+      "bytes": 6571384,
+      "processes": 7
+    },
+    {
+      "id": "watch",
+      "firstMs": 208,
+      "live": {
+        "geometries": 29,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 3.4,
+      "maxMs": 12,
+      "bytes": 6575208,
+      "processes": 7
+    },
+    {
+      "id": "sneaker",
+      "firstMs": 249,
+      "live": {
+        "geometries": 23,
+        "textures": 7,
+        "programs": 10
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 4.1,
+      "maxMs": 71.9,
+      "bytes": 6518620,
+      "processes": 7
+    },
+    {
+      "id": "car",
+      "firstMs": 266,
+      "live": {
+        "geometries": 36,
+        "textures": 6,
+        "programs": 6
+      },
+      "disposed": {
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "medianMs": 5,
+      "maxMs": 84.6,
+      "bytes": 6525224,
+      "processes": 7
+    }
+  ],
+  "afterBytes": 6525224,
+  "browser": "158.0.8127.108",
+  "initialProcesses": 7,
+  "finalProcesses": 7,
+  "medianMs": 3.7,
+  "peakBytes": 9107001,
+  "trackedProcesses": 5,
+  "remainingProcesses": 0,
+  "exports": [
+    {
+      "status": "complete",
+      "elapsedMs": 23112,
+      "nodeRss": 155496448,
+      "frames": 120,
+      "bytes": 6969905
+    },
+    {
+      "status": "cancelled",
+      "elapsedMs": 3927,
+      "nodeRss": 161705984,
+      "frames": 0,
+      "bytes": 0
+    },
+    {
+      "status": "complete",
+      "elapsedMs": 20812,
+      "nodeRss": 148865024,
+      "frames": 120,
+      "bytes": 6969905
+    }
+  ],
+  "growth": 140812,
+  "stable": true
+}

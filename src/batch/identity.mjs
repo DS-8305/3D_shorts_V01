@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
-import pkg from '../../package.json' with {type:'json'};
 import { productOptions } from '../products/catalog.js';
 import { parseProject } from '../project/schema.js';
 
-export const version=pkg.version;
+// UI, diagnostics and packaging changes do not invalidate previously verified
+// output. Bump this explicitly whenever renderer or encoding semantics change.
+export const version='0.9.0';
 function ordered(v) {
   if (Array.isArray(v)) return v.map(ordered);
   if (!v || typeof v!=='object') return v;

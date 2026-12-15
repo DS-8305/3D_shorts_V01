@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "macbook",
+    "options": {
+      "widthMm": 320,
+      "depthMm": 222,
+      "heightMm": 17.25,
+      "color": "#444852"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "슬림 노트북",
+    "tagline": "집중하는 순간을 가볍게",
+    "wordmark": "NOTE",
+    "color": "#8DD4FF"
+  },
+  "direction": {
+    "duration": 15,
+    "style": "minimal",
+    "background": "black",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "16:9",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "mp4"
+    ]
+  },
+  "seed": 20261214
+}
