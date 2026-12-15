@@ -9,6 +9,11 @@ exports/
 !evidence/export/cream.mp4
 !evidence/export/notebook.mp4
 !evidence/export/notebook-wide.mp4
+!evidence/products/macbook.mp4
+!evidence/products/phone.mp4
+!evidence/products/perfume.mp4
+!evidence/products/cosmetic.mp4
+!evidence/products/can.mp4
 *.f32
 .env*
 *.log

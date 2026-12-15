@@ -195,7 +195,7 @@ test('S012 세로 쇼핑 쇼츠 설정은 화면과 힌지가 없는 상품도 �
   const { parseProject } = await import('../../src/project/schema.js');
   for (const id of ['can', 'cosmetic']) {
     const project = json('fixtures/projects/mac-default.json');
-    project.product.id = id;
+    project.product = json('fixtures/projects/'+id+'.json').product;
     project.output.aspect = '9:16';
     assert.deepEqual(parseProject(project), project);
     project.direction.duration = 'v2';

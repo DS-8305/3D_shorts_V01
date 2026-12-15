@@ -114,7 +114,8 @@
       <h1>상품 선택</h1>
       <label class="color">제품 색상<input type="color" id="finish"></label>
     </div>
-    <div id="products"></div>
+    <div id="products" role="group" aria-label="상품 선택"></div>
+    <p id="switchNote" class="note" role="status" hidden></p>
     <div class="mode" id="mode" hidden><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
     <div class="brandHeading"><h2>브랜드 문구</h2><button id="example">문구 예시</button><label class="color"><input id="color" type="color"><span id="hex"></span></label></div>
     <div class="grid">
@@ -123,11 +124,7 @@
     </div>
     <label>제품명<input id="productName" type="text"></label>
     <label>광고 문구<textarea id="tagline" rows="2"></textarea></label>
-    <div class="grid thirds" id="dimensions">
-      <label>가로 (mm)<input id="widthMm" type="number" min="0" step="any"></label>
-      <label>깊이 (mm)<input id="depthMm" type="number" min="0" step="any"></label>
-      <label>높이 (mm)<input id="heightMm" type="number" min="0" step="any"></label>
-    </div>
+    <div class="grid" id="dimensions" role="group" aria-label="상품 옵션"></div>
     <p hidden role="alert" id="errors"></p>
     <button hidden id="recover">입력 복구</button>
     <p class="note" id="hint">문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.</p>

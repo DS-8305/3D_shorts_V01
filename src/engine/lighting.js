@@ -23,7 +23,7 @@ export function lightStudio(context, look, bounds) {
     reflection: { value: mirror.texture }, fH: { value: 0 }, desk: u.desk,
     section: u.section, light: u.light, origin: { value: origin }, aspect: { value: 1 },
     scale: { value: size.clone().divide(new T.Vector2(32,22.2)) },
-    roundBase: { value: Number(Boolean(look.roundBase)) },
+    baseAngle:{value:0},roundBase: { value: Number(Boolean(look.roundBase)) },
     mode: {value:look.mode ?? (look.backdrop ? 1 : 0)}, keyLight:u.keyLight, lightTint:u.lightTint,
     backdrop: { value: new T.Vector3(...(look.backdrop || [0,0,0])) },
   };
@@ -53,7 +53,8 @@ export function lightStudio(context, look, bounds) {
         reflecting = false;
       }
     },
-    draw(camera) {
+    draw(camera,angle=0) {
+      vars.baseAngle.value=angle;
       vars.fH.value = Math.tan(camera.fov * Math.PI / 360);
       renderer.render(floor, camera);
     },

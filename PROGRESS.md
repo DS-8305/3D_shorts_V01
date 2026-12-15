@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.5.0 · S050까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `640872b` |
-| 완료 | **47/100** · S001–003, S005–009, S011–019, S021–050 · S040·S050은 자동 시나리오와 실파일 검사 기준 |
+| 기록 기준 | 2026-12-15 KST · 0.6.0 · S060까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `137f6a2` |
+| 완료 | **57/100** · S001–003, S005–009, S011–019, S021–060 · S040·S050·S060은 자동 시나리오와 실파일 검사 기준 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 51/51 통과 · [실제 광고 4편](evidence/export/macbook.md) · [세로·가로 비교와 음향](evidence/export/delivery.json) · [FHD와 4K 표본](evidence/export/performance.json) |
+| 실제 검사 | 61/61 통과 · [5초 광고 5편과 대표 이미지 20장](evidence/products/five.md) · [파일 검사](evidence/products/results.json) · [MP4 25장면 대조](evidence/products/decoded.json) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 세 상품의 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
-| 이후 구간 | [S051–S060](docs/superpowers/plans/06-everyday.md#s051) 미착수. 다음 개발 항목은 S051이다. |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 다섯 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
+| 이후 구간 | [S061–S070](docs/superpowers/plans/07-wearables.md#s061) 미착수. 요청 범위는 S060까지다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -93,16 +93,16 @@
 
 ### 06 · 스마트폰·향수·화장품·음료 캔
 
-- [ ] [S051](docs/superpowers/plans/06-everyday.md#s051) 스마트폰 프레임과 렌즈
-- [ ] [S052](docs/superpowers/plans/06-everyday.md#s052) 스마트폰 화면 켜짐과 뒤집기
-- [ ] [S053](docs/superpowers/plans/06-everyday.md#s053) 향수병 유리와 내용물
-- [ ] [S054](docs/superpowers/plans/06-everyday.md#s054) 향수 라벨과 캡 공개 연출
-- [ ] [S055](docs/superpowers/plans/06-everyday.md#s055) 화장품 용기와 재질 선택
-- [ ] [S056](docs/superpowers/plans/06-everyday.md#s056) 화장품 뚜껑 회전과 표면 접사
-- [ ] [S057](docs/superpowers/plans/06-everyday.md#s057) 음료 캔 곡면과 손잡이
-- [ ] [S058](docs/superpowers/plans/06-everyday.md#s058) 캔 인쇄면과 미세 물방울
-- [ ] [S059](docs/superpowers/plans/06-everyday.md#s059) 제품 전환용 공통 옵션 화면
-- [ ] [S060](docs/superpowers/plans/06-everyday.md#s060) 누적 다섯 제품 검수
+- [x] [S051](docs/superpowers/plans/06-everyday.md#s051) 스마트폰 프레임과 렌즈
+- [x] [S052](docs/superpowers/plans/06-everyday.md#s052) 스마트폰 화면 켜짐과 뒤집기
+- [x] [S053](docs/superpowers/plans/06-everyday.md#s053) 향수병 유리와 내용물
+- [x] [S054](docs/superpowers/plans/06-everyday.md#s054) 향수 라벨과 캡 공개 연출
+- [x] [S055](docs/superpowers/plans/06-everyday.md#s055) 화장품 용기와 재질 선택
+- [x] [S056](docs/superpowers/plans/06-everyday.md#s056) 화장품 뚜껑 회전과 표면 접사
+- [x] [S057](docs/superpowers/plans/06-everyday.md#s057) 음료 캔 곡면과 손잡이
+- [x] [S058](docs/superpowers/plans/06-everyday.md#s058) 캔 인쇄면과 미세 물방울
+- [x] [S059](docs/superpowers/plans/06-everyday.md#s059) 제품 전환용 공통 옵션 화면
+- [x] [S060](docs/superpowers/plans/06-everyday.md#s060) 누적 다섯 제품 검수
 
 ### 07 · 스마트워치·이어버드·아날로그 시계
 
@@ -157,6 +157,14 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 06 · S051–S060
+
+- `137f6a2`에서 시작했다. 사용자가 허용한 S060까지 구현했다. 버전 0.6.0 [배포용 편집기](preview/3D_shorts_V01.html)의 SHA-256은 `f43a79d23148c56e325eb87a16bf9490edd31410a6f6c3e6d64278f7a7ce213a`다.
+- [스마트폰](fixtures/projects/phone.json)과 [향수](fixtures/projects/perfume.json)를 추가했다. 크림 용기는 마감 세 가지와 회전 뚜껑, 캔은 단면·손잡이·인쇄와 시드 기반 물방울을 지원한다. [제품별 사진과 영상](evidence/products/five.md)에 장면, 입력과 제한을 정리했다.
+- 상품을 바꾸면 편집한 문구와 스타일은 유지한다. 전용 옵션과 카메라 키는 초기화하며 실행 취소로 이전 상태를 복구한다. 캔과 크림은 원형 지름을 기준으로 깊이를 맞춘다. 사진 자동 변환 기능은 없다.
+- 새 검사 10개를 포함해 61개가 통과했고 생략은 없다. 800개 조합의 촬영 시간표를 계산했다. 실제 출력은 세로 FHD 5편과 네 비율 대표 이미지 20장이다. FFprobe에서 1,500프레임의 표시 시각과 스테레오 길이를 검사하고 25장면을 새 렌더와 비교했다.
+- Git에 추가한 파일로 임시 설치 후 편집기와 JSON, 스마트폰·향수의 HTML과 PNG, V2의 11개 시점과 2,492프레임을 확인했다. 재빌드한 HTML이 배포 파일과 일치했다. S004 사람 검수와 선행 판정이 필요한 S010·S020은 보류했다. S061은 시작하지 않았다.
 
 ### 2026-12-15 KST · 회차 05 · S041–S050
 
@@ -230,3 +238,4 @@
 | 2026-12-14 | S011–S020 | 선행 사람 검수 보류 중 공통 렌더러와 기술 검사를 진행 | 사용자 요청으로 S020까지 작업 | S004 검수 결과에 따라 S010과 S020의 판정 재검토 |
 | 2026-12-15 | S021–S030 | 일반 광고는 상품과 길이별 정수 프레임 시간표로 구성하고 V2는 기존 경로 유지 | 사용자가 요청한 여러 상품의 쇼핑 쇼츠에 공통 적용 | 세 상품의 시간표, 레시피, 제목, 카메라 편집과 원본 회귀 |
 | 2026-12-15 | S028·S030 | 기존 v1의 빈 편집 목록에 컷별 상대 프레임 키를 지원하고 스튜디오에서 장면표 확인 | 길이 변경 중 데이터 유실을 막고 편집한 광고를 직접 검토 | JSON 저장·복구, 범위 경고, 축소판 탐색 |
+| 2026-12-15 | S051–S060 | 상품 전환을 일반 편집 이력에 포함하고 전용 옵션과 카메라 키를 분리 | 상품별 모델과 문구 재사용 요구를 함께 반영 | 5종 전환·실행 취소·JSON·영상·V2 회귀 |

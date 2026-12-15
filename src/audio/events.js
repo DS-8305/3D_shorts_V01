@@ -10,6 +10,7 @@ export function soundEvents(film,rate=48000) {
       mark('boot',.55);
       mark('key',.8);
     }
+    if (c.action==='flip') mark('wake',.68);
     if (c.action==='lift' && !c.hold) mark('lower',.965);
     if (c.action==='explode') mark('return',.96);
   }
@@ -38,7 +39,8 @@ export function composeEffects(film,rate=48000) {
     const pan=frame%2 ? -.34 : .34;
     switch(type) {
       case 'cut': if (frame!==0) sweep(sample,.29,.097,pan); break;
-      case 'turn': case 'explode': sweep(sample,.57,.21,-pan); break;
+      case 'wake': s.pluck(sample,76+shift,.14,.15,.45); break;
+      case 'flip': case 'turn': case 'explode': sweep(sample,.57,.21,-pan); break;
       case 'lift': case 'open': case 'hinge':
         click(sample,-.15,466,.159);
         sweep(sample,.32,.138,.18);

@@ -6,7 +6,7 @@ export function coating(context, color, polish, label, height = 1) {
   return new T.ShaderMaterial({
     defines: label ? { PRINT: 1 } : {},
     uniforms: {
-      light, grainMap, label: { value: label ?? null }, height: { value: height },
+      light, grainMap, keyLight, lightTint, label: { value: label ?? null }, height: { value: height },
       paint: { value: new T.Color(color).convertLinearToSRGB() }, polish: { value: polish },
     },
     vertexShader: `
@@ -16,7 +16,11 @@ export function coating(context, color, polish, label, height = 1) {
         vec4 world=modelMatrix*vec4(position,1.);
         P=world.xyz;
         N=vec3(vec4(normalMatrix*normal,0.)*viewMatrix);
-        st=vec2(uv.x,position.y/height);
+        #if defined(PLANAR) || defined(SHELL)
+          st=uv;
+        #else
+          st=vec2(uv.x,position.y/height);
+        #endif
         gl_Position=projectionMatrix*viewMatrix*world;
       }`,
     fragmentShader: `
@@ -46,6 +50,13 @@ export function coating(context, color, polish, label, height = 1) {
         c+=lightTint*.12*edge;
         c+=.075*polish*sin(5.*a+1.7*r.y);
         c=mix(c,base*(.86+.1*r.x)+.065*sky+.1*edge,smoothstep(.94,1.,n.y));
+        #ifdef SHELL
+          float sweep=gauss(st.y-.46*st.x-.24-light*.3,.41);
+          c=mix(c,base*(.64+.21*st.y)+.11*sweep*lightTint,.78);
+        #endif
+        #ifdef SATIN
+          c=mix(c,base*(diffuse+.07)+.075*key+.053*edge,.79);
+        #endif
         #ifdef CREAM
           vec3 soft=normalize(vec3(keyLight,.92,-.45));
           float sheen=pow(max(dot(r,soft),0.),14.);

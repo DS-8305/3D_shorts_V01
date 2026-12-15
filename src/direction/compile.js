@@ -33,7 +33,7 @@ export function compileFilm(project, product = describeProduct(project.product))
     const config={ ...cut, profile, variation, speed:look.speed, heroAngle:product.heroAngle };
     cut.keys=makeMove(cut.move,target,config,bounds);
     cut.automatic=cut.keys;
-    if (action==='open') opened=true;
+    if (action==='open' || action==='flip') opened=true;
     if (lower) events.push({type:'lower',cutId:id,frame:startFrame+Math.floor((cut.endFrame-startFrame)*.7)});
     events.push({type:'cut',cutId:id,frame:startFrame});
     if (!['still','orbit'].includes(action)) {

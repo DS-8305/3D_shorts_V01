@@ -134,14 +134,18 @@ aside > label { margin-top: 15px; }
 #finish { width: 22px; height: 22px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
 #finish::-webkit-color-swatch-wrapper { padding: 0; }
 #finish::-webkit-color-swatch { border: none; border-radius: 50%; }
-#products { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin: 14px 0 20px; }
+#products { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 5px; margin: 14px 0 20px; }
 #products button {
-  padding: 0 0 9px; flex-direction: column; border: 1px solid #393a3e;
+  padding: 0 0 7px; flex-direction: column; border: 1px solid #393a3e;
   background: #131416; color: #c4c6cc; font-size: 12px; overflow: hidden;
 }
 #products button:hover { border-color: #909099; }
 #products button[aria-pressed=true] { color: var(--green); border-color: var(--green); background: #273021; }
-#products img { width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: center 85%; }
+#products img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+#products button { font-size: clamp(10px, .83vw, 12px); letter-spacing: -.3px; }
+#switchNote { margin: -9px 0 15px; color: #d1e8b7; line-height: 1.55; }
+#stage[data-mode=live][data-product=phone] { background: radial-gradient(ellipse, #223f62, #0d111c 82%); }
+#stage[data-mode=live][data-product=perfume] { background: radial-gradient(ellipse, #5e3a31, #150e0a 82%); }
 #stage { position: relative; --split: 50%; }
 #stage[data-mode=live], #stage[data-mode=title] {
   aspect-ratio: auto; height: clamp(450px, calc(100dvh - 290px), 860px);
@@ -277,7 +281,10 @@ summary { cursor: pointer; padding: 6px 0; }
 [aria-invalid=true] { border-color:#fd9967; }
 aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 #direction { margin-top:16px; }
-#dimensions .grid, #dimensions { gap:7px; }
+#dimensions { gap:10px 7px; }
+#dimensions.thirds { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#dimensions label { font-size:11px; }
+#dimensions input, #dimensions select { font-size:13px; padding-inline:6px; height:38px; }
 #guides { position:absolute; pointer-events:none; }
 #guides i { display:block; position:absolute; border:1px dashed #c5ff96e6; box-shadow:0 0 1px 1px #12131580; }
 #guides i + i { border-color:#f2f6ffcc; }
@@ -397,7 +404,9 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 .exportActions button { padding:9px 16px; }
 #cancelExport { color:#f3bf9d; border-color:#755444; }
 @media (max-width:720px) {
-  #save span, #new { display:none; }
+  #save span { display:none; }
+  #new { padding:4px 6px; font-size:0; gap:0; }
+  #new::after { content:'+'; font-size:19px; }
   #save svg { display:block; }
   .actions button { padding:7px; font-size:12px; }
   .actions { gap:3px; }
@@ -412,4 +421,4 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
   #export svg { display:none; }
 }
 @media (max-width:390px) { #undo, #redo, #open, #save { padding:4px; } }
-@media (max-width:360px) { .logo svg { display:none; } .actions { gap:1px; } }
+@media (max-width:360px) { header {flex-wrap:wrap; padding-block:5px;} .logo svg { display:none; } .actions { gap:1px; } }

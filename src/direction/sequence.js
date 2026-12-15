@@ -21,7 +21,7 @@ export function planCuts(product, profile, style) {
     if (id==='feature' && product.actions.inspect) action='inspect';
     const choice = resolveAnchor(product,{anchor,action});
     if (choice.action === 'orbit' && choice.reason) label='둘러보기';
-    if (id==='action') label = ({turn:'회전',lift:'열기',open:'펼치기'})[choice.action] || label;
+    if (id==='action') label = ({turn:'회전',lift:'열기',open:'펼치기',flip:'뒤집기'})[choice.action] || label;
     if (id==='orbit' && product.action==='turn') label='전경';
     const detail = choice.anchor!=='full';
     const tempo = detail ? 1/speed : id==='action' ? speed : 1;

@@ -5,6 +5,7 @@ uniform float fH,desk,section,light,aspect,roundBase,mode,keyLight;
 uniform vec3 lightTint;
 uniform vec3 origin,backdrop;
 uniform vec2 scale;
+uniform float baseAngle;
 uniform sampler2D reflection;
 float bulb(vec2 d){return exp(-dot(d,d));}
 void main(){
@@ -29,6 +30,10 @@ void main(){
  ${backdropShader}
  if(ray.y<0.){
    vec2 at=(cameraPosition.xz-origin.xz-(cameraPosition.y-origin.y)*ray.xz/ray.y)/scale;
+   if(baseAngle!=0.){
+     float ca=cos(baseAngle),sa=sin(baseAngle);
+     at=mat2(ca,sa,-sa,ca)*(at*scale)/scale;
+   }
    vec2 d=abs(at)-vec2(14.92,10.05);
    float edge=length(max(d,vec2(0.)))+min(max(d.x,d.y),0.)-1.;
    if(roundBase>.5)edge=(length(at/vec2(16.,11.1))-1.)*12.;

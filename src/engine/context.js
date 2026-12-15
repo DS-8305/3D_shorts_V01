@@ -16,6 +16,13 @@ export function createContext(canvas, quality = 'preview') {
       closed = true;
       scene.clear();
       uniforms.grainMap.value.dispose();
+      // The editor reuses one canvas. A 2D label upload can leave FLIP_Y
+      // set on its WebGL context, invalid for the next renderer's 3D textures.
+      const gl=renderer.getContext();
+      if (!gl.isContextLost()) {
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+      }
       renderer.dispose();
     },
   };
@@ -24,6 +31,7 @@ export function createContext(canvas, quality = 'preview') {
 export function disposeTree(root) {
   const resources = new Set();
   root.traverse(node => {
+    if (node.isInstancedMesh) resources.add(node);
     if (node.geometry) resources.add(node.geometry);
     if (node.material) {
       for (const material of [node.material].flat()) resources.add(material);

@@ -18,7 +18,7 @@ export function makeMove(kind, anchor, cut, bounds) {
   const macroDist=span/(2*Math.tan(lens*Math.PI/360)*Math.min(1,profile.width/profile.height));
   const dist = cut.detail ? Math.max(5.4,macroDist) : cut.minDistance;
   const orbit = {
-    action:cut.action==='lift' ? [-40,8,13,25] : [-39,6,20,heroAngle+3],
+    action:cut.action==='flip' ? [13,-9,6,4] : cut.action==='lift' ? [-40,8,13,25] : [-39,6,20,heroAngle+3],
     parts:cut.action==='explode' ? [34,-24,25,18] : [66,-5,66,38],
     orbit:[42,-29,heroAngle+2,heroAngle],
   }[id] || [-32,30,17,10];

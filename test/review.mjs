@@ -19,6 +19,8 @@ try {
   const label = selector => page.locator(selector).innerText();
   const click = selector => page.locator(selector).click();
   assert.equal(await page.isVisible('#live'), true);
+  assert.equal(await page.locator('#products button').count(),5);
+  assert.ok(await page.locator('#products img').evaluateAll(images=>images.every(i=>i.naturalWidth>0)));
   assert.equal(await page.inputValue('#name'), 'LUMO');
   assert.match(await label('#spec'), /1080 × 1920.*300/);
   await page.screenshot({ path: 'evidence/review.jpg', quality: 92, fullPage: true });
@@ -79,7 +81,9 @@ try {
   await click('#unpin');
   assert.equal(await page.locator('#cuts [data-locked=true]').count(),0);
   await click('[data-product="cosmetic"]');
-  assert.equal(await page.inputValue('#name'), 'SOLA');
+  assert.equal(await page.inputValue('#name'), '새 브랜드');
+  assert.equal(await page.inputValue('#style'),'luxury');
+  assert.equal(await page.inputValue('#surfaceFinish'),'metal');
   await page.locator('#seek').fill('145');
   assert.equal(await page.inputValue('#seek'), '145');
   await click('[data-product="can"]');
@@ -161,6 +165,8 @@ try {
   await page.locator('#strip button').last().click();
   assert.match(await label('#position'), /2297/);
   await click('[data-product="cosmetic"]');
+  await click('#new');
+  assert.equal(await page.inputValue('#name'),'SOLA');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await page.screenshot({ path: 'dist/mobile.jpg', quality: 90, fullPage: true });
   await click('#openBoard');
@@ -179,6 +185,46 @@ try {
     else assert.ok(bytes.includes('벨벳 수분 크림') && !bytes.includes('/*DATA*/'));
   }
   await click('#closeExport');
+  await click('[data-product="macbook"]');
+  await page.fill('#productName','새벽 스튜디오');
+  await page.selectOption('#style','luxury');
+  await click('[data-cut="hero"]');
+  if (!await page.locator('#keyEditor').evaluate(e=>e.open)) await click('#keyEditor summary');
+  await click('#pinKey');
+  await click('[data-product="perfume"]');
+  assert.match(await label('#switchNote'),/카메라/);
+  await page.fill('#fill','30');
+  await click('[data-product="can"]');
+  assert.equal(await page.locator('#fill').count(),0);
+  assert.equal(await page.inputValue('#drops'),'on');
+  await click('#undo');
+  assert.equal(await page.inputValue('#fill'),'30');
+  await click('#redo');
+  await page.selectOption('#drops','off');
+  await page.fill('#widthMm','56');
+  const saveConfig=async()=>{
+    const event=page.waitForEvent('download');
+    await click('#save');
+    return readFileSync(await (await event).path(),'utf8');
+  };
+  const roundTrip=await saveConfig();
+  const canOptions=JSON.parse(roundTrip).product.options;
+  assert.equal(canOptions.drops,'off');
+  assert.equal(canOptions.depthMm,56);
+  assert.ok(!('fill' in canOptions));
+  await click('[data-product="macbook"]');
+  assert.equal(await page.inputValue('#productName'),'새벽 스튜디오');
+  assert.equal(await page.inputValue('#style'),'luxury');
+  assert.equal(await page.locator('#fill,#drops,#surfaceFinish').count(),0);
+  assert.deepEqual(JSON.parse(await saveConfig()).direction.overrides,[]);
+  await click('[data-product="phone"]');
+  await page.fill('#cornerMm','12');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.equal(JSON.parse(await saveConfig()).product.options.cornerMm,12);
+  await open(roundTrip);
+  await page.locator('#drops').waitFor();
+  assert.deepEqual(JSON.parse(await saveConfig()),JSON.parse(roundTrip));
+  console.log('PASS five products, undo, redo, dedicated controls and re-open');
   assert.deepEqual(errors, []);
   console.log('PASS: offline frames, keyboard, profiles, canvas, JSON download/reopen, invalid input, mobile');
 } finally {

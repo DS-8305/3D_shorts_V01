@@ -1,0 +1,133 @@
+{
+  "file": "decoded.jpg",
+  "sha256": "08a01984defe1edf8cb57ba1ec7ba8137a73e302e2da2c08d0f13a018f766003",
+  "width": 216,
+  "height": 384,
+  "comparisons": [
+    {
+      "id": "macbook",
+      "index": 0,
+      "mae": 3.8515
+    },
+    {
+      "id": "macbook",
+      "index": 68,
+      "mae": 3.7844
+    },
+    {
+      "id": "macbook",
+      "index": 102,
+      "mae": 3.6959
+    },
+    {
+      "id": "macbook",
+      "index": 119,
+      "mae": 3.7558
+    },
+    {
+      "id": "macbook",
+      "index": 299,
+      "mae": 4.0638
+    },
+    {
+      "id": "phone",
+      "index": 0,
+      "mae": 3.9015
+    },
+    {
+      "id": "phone",
+      "index": 55,
+      "mae": 3.7275
+    },
+    {
+      "id": "phone",
+      "index": 97,
+      "mae": 3.8529
+    },
+    {
+      "id": "phone",
+      "index": 118,
+      "mae": 3.8387
+    },
+    {
+      "id": "phone",
+      "index": 299,
+      "mae": 4.0312
+    },
+    {
+      "id": "perfume",
+      "index": 0,
+      "mae": 3.7458
+    },
+    {
+      "id": "perfume",
+      "index": 83,
+      "mae": 3.6987
+    },
+    {
+      "id": "perfume",
+      "index": 110,
+      "mae": 3.5998
+    },
+    {
+      "id": "perfume",
+      "index": 123,
+      "mae": 3.7144
+    },
+    {
+      "id": "perfume",
+      "index": 299,
+      "mae": 3.7324
+    },
+    {
+      "id": "cosmetic",
+      "index": 0,
+      "mae": 3.9072
+    },
+    {
+      "id": "cosmetic",
+      "index": 68,
+      "mae": 3.7452
+    },
+    {
+      "id": "cosmetic",
+      "index": 102,
+      "mae": 3.6954
+    },
+    {
+      "id": "cosmetic",
+      "index": 119,
+      "mae": 3.8289
+    },
+    {
+      "id": "cosmetic",
+      "index": 299,
+      "mae": 3.8616
+    },
+    {
+      "id": "can",
+      "index": 0,
+      "mae": 3.9027
+    },
+    {
+      "id": "can",
+      "index": 68,
+      "mae": 3.8936
+    },
+    {
+      "id": "can",
+      "index": 102,
+      "mae": 4.0493
+    },
+    {
+      "id": "can",
+      "index": 119,
+      "mae": 4.0621
+    },
+    {
+      "id": "can",
+      "index": 299,
+      "mae": 4.0572
+    }
+  ]
+}

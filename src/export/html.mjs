@@ -1,3 +1,4 @@
+import { catalog } from '../products/catalog.js';
 import { fillPlayer } from '../player/serialize.js';
 import { build } from 'esbuild';
 import { readFile } from 'node:fs/promises';
@@ -6,12 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=async file=>(await readFile(join(root,file),'utf8')).replaceAll('\r\n','\n');
-const modules={can:'packaging',cosmetic:'packaging',macbook:'macbook'};
 
 // The studio normally registers the entire catalog. Keep only the requested
 // model's registration in a single-ad build, without changing editor imports.
 function productPlugin(id) {
-  if (!Object.hasOwn(modules,id)) throw new Error('광고용 상품 모듈을 확인하세요.');
+  if (!Object.hasOwn(catalog,id)) throw new Error('광고용 상품 모듈을 확인하세요.');
   return {
     name:'selected-product',
     setup(builder) {
@@ -19,7 +19,7 @@ function productPlugin(id) {
         resolveDir:dirname(args.path),
         contents:[
           "import {registerProduct} from './registry.js';",
-          "import {"+id+"} from './"+modules[id]+"/index.js';",
+          "import {"+id+"} from './"+id+"/index.js';",
           'registerProduct('+id+');',
           "export {createProduct} from './registry.js';",
         ].join('\n'),

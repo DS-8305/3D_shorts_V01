@@ -1,0 +1,445 @@
+{
+  "browser": "158.0.8127.108",
+  "frames": [
+    {
+      "shot": {
+        "id": "macbook",
+        "aspect": "16:9",
+        "frame": 231,
+        "title": "MacBook Pro",
+        "width": 1920,
+        "height": 1080
+      },
+      "margin": 30.61,
+      "file": "macbook-16x9.jpg",
+      "sha256": "a9c63a94d536cdd263ed9adb7bf5a157a1429191df2b4a2dbdee6c57f172776a"
+    },
+    {
+      "shot": {
+        "id": "macbook",
+        "aspect": "9:16",
+        "frame": 231,
+        "title": "MacBook Pro",
+        "width": 1080,
+        "height": 1920
+      },
+      "margin": 16.88,
+      "file": "macbook-9x16.jpg",
+      "sha256": "1116ad369b25d2a611b089f86ffa7e2854a986855b723760fc6f161b02b2df22"
+    },
+    {
+      "shot": {
+        "id": "macbook",
+        "aspect": "1:1",
+        "frame": 231,
+        "title": "MacBook Pro",
+        "width": 1080,
+        "height": 1080
+      },
+      "margin": 16.12,
+      "file": "macbook-1x1.jpg",
+      "sha256": "e8194d092ff1594faee62b189c0ccc731b45793a72721ebf1dafb5cb4984c46a"
+    },
+    {
+      "shot": {
+        "id": "macbook",
+        "aspect": "4:5",
+        "frame": 231,
+        "title": "MacBook Pro",
+        "width": 1080,
+        "height": 1350
+      },
+      "margin": 17.12,
+      "file": "macbook-4x5.jpg",
+      "sha256": "5aaab551e0a5ee3ef92ae025b906b24cec3f3efbb475533305b517bb9bdc1556"
+    },
+    {
+      "shot": {
+        "id": "phone",
+        "aspect": "16:9",
+        "frame": 234,
+        "title": "오르빗 원",
+        "width": 1920,
+        "height": 1080
+      },
+      "margin": 18.57,
+      "file": "phone-16x9.jpg",
+      "sha256": "c8e1ef0ce1b546531fd8a23a2c86b4b3dc4bde76e31d9b27b3d731dcc5bacef2"
+    },
+    {
+      "shot": {
+        "id": "phone",
+        "aspect": "9:16",
+        "frame": 234,
+        "title": "오르빗 원",
+        "width": 1080,
+        "height": 1920
+      },
+      "margin": 11.77,
+      "file": "phone-9x16.jpg",
+      "sha256": "096d4c5e6e37a213fe024e5420ba73221eafa44b594bde38545306bb24dfac73"
+    },
+    {
+      "shot": {
+        "id": "phone",
+        "aspect": "1:1",
+        "frame": 234,
+        "title": "오르빗 원",
+        "width": 1080,
+        "height": 1080
+      },
+      "margin": 9.64,
+      "file": "phone-1x1.jpg",
+      "sha256": "e1c362ce009608e6d8bdf1c170ae9e305d47503c6be6eb70dc92252c81196e57"
+    },
+    {
+      "shot": {
+        "id": "phone",
+        "aspect": "4:5",
+        "frame": 234,
+        "title": "오르빗 원",
+        "width": 1080,
+        "height": 1350
+      },
+      "margin": 12.04,
+      "file": "phone-4x5.jpg",
+      "sha256": "32787103ea12339b23343937bb99fe6dec5d6c79eb4effa147c4ed342bd78ed6"
+    },
+    {
+      "shot": {
+        "id": "perfume",
+        "aspect": "16:9",
+        "frame": 230,
+        "title": "오 드 뉘",
+        "width": 1920,
+        "height": 1080
+      },
+      "margin": 11.25,
+      "file": "perfume-16x9.jpg",
+      "sha256": "eb1d64700692ed489933729e9df33ff769a22c40fb3f4bd2d18ec4cc9074dce4"
+    },
+    {
+      "shot": {
+        "id": "perfume",
+        "aspect": "9:16",
+        "frame": 230,
+        "title": "오 드 뉘",
+        "width": 1080,
+        "height": 1920
+      },
+      "margin": 22.69,
+      "file": "perfume-9x16.jpg",
+      "sha256": "a193c66298efb901bb0751410c44abbd078c193bb3f26cb0e5a7ca69c2453a83"
+    },
+    {
+      "shot": {
+        "id": "perfume",
+        "aspect": "1:1",
+        "frame": 230,
+        "title": "오 드 뉘",
+        "width": 1080,
+        "height": 1080
+      },
+      "margin": 12.8,
+      "file": "perfume-1x1.jpg",
+      "sha256": "1bebdb15a4638b269802d2f26715dcc76d5aa7cd03a4c4a297d1a70ec6d2d5a1"
+    },
+    {
+      "shot": {
+        "id": "perfume",
+        "aspect": "4:5",
+        "frame": 230,
+        "title": "오 드 뉘",
+        "width": 1080,
+        "height": 1350
+      },
+      "margin": 15.99,
+      "file": "perfume-4x5.jpg",
+      "sha256": "c29a4bf88f4c8eacfba388b1fcba98c61c88cb38ce788518be4ab71e061eeb40"
+    },
+    {
+      "shot": {
+        "id": "cosmetic",
+        "aspect": "16:9",
+        "frame": 231,
+        "title": "벨벳 수분 크림",
+        "width": 1920,
+        "height": 1080
+      },
+      "margin": 29.71,
+      "file": "cosmetic-16x9.jpg",
+      "sha256": "c0241d874b41ef519752bd0cc176b1dfbb186fba7372610b0612828955e08c86"
+    },
+    {
+      "shot": {
+        "id": "cosmetic",
+        "aspect": "9:16",
+        "frame": 231,
+        "title": "벨벳 수분 크림",
+        "width": 1080,
+        "height": 1920
+      },
+      "margin": 17,
+      "file": "cosmetic-9x16.jpg",
+      "sha256": "df38497033a76b990efbaae627a8719876564d6b919d59b863aad49b1ae786d8"
+    },
+    {
+      "shot": {
+        "id": "cosmetic",
+        "aspect": "1:1",
+        "frame": 231,
+        "title": "벨벳 수분 크림",
+        "width": 1080,
+        "height": 1080
+      },
+      "margin": 16.25,
+      "file": "cosmetic-1x1.jpg",
+      "sha256": "a11c000b9d9c197ba1887f417592e3c67b33f9257ab24aba5c89d62f594039f7"
+    },
+    {
+      "shot": {
+        "id": "cosmetic",
+        "aspect": "4:5",
+        "frame": 231,
+        "title": "벨벳 수분 크림",
+        "width": 1080,
+        "height": 1350
+      },
+      "margin": 20.32,
+      "file": "cosmetic-4x5.jpg",
+      "sha256": "03505db3950dc843db720d0e1507dc5302ea4487624fa6b240995ff28194282c"
+    },
+    {
+      "shot": {
+        "id": "can",
+        "aspect": "16:9",
+        "frame": 231,
+        "title": "유자 스파클링",
+        "width": 1920,
+        "height": 1080
+      },
+      "margin": 15.51,
+      "file": "can-16x9.jpg",
+      "sha256": "0b8e555c0f2c7570bd4a2b1d67cc7a9a463c0a8ff5c7c92512ed451a57978dbe"
+    },
+    {
+      "shot": {
+        "id": "can",
+        "aspect": "9:16",
+        "frame": 231,
+        "title": "유자 스파클링",
+        "width": 1080,
+        "height": 1920
+      },
+      "margin": 30.63,
+      "file": "can-9x16.jpg",
+      "sha256": "44e6f5662e16b7a7f8678fb87616bcbd90ceddd6a9201ee795c679f387dbafac"
+    },
+    {
+      "shot": {
+        "id": "can",
+        "aspect": "1:1",
+        "frame": 231,
+        "title": "유자 스파클링",
+        "width": 1080,
+        "height": 1080
+      },
+      "margin": 17.4,
+      "file": "can-1x1.jpg",
+      "sha256": "4eb123f6aea211014cdd7772615526aefb2e8f458b39c2cc3880f7b6abdeb6a3"
+    },
+    {
+      "shot": {
+        "id": "can",
+        "aspect": "4:5",
+        "frame": 231,
+        "title": "유자 스파클링",
+        "width": 1080,
+        "height": 1350
+      },
+      "margin": 21.75,
+      "file": "can-4x5.jpg",
+      "sha256": "422905050e4f272f9646c53a9fc219bb40e1a3123a28a9986a3e284cab154c37"
+    }
+  ],
+  "details": [
+    {
+      "file": "macro.jpg",
+      "sha256": "cc41e7b7b5e5733c64606a24656152232904aefcc1991ecb69847779a9f789d9"
+    },
+    {
+      "file": "phone-views.jpg",
+      "sha256": "5e50c3be8b3467d52c5cedd6c2f686b0135661c495244c311d359ebf3956e8b0"
+    },
+    {
+      "file": "perfume-fill.jpg",
+      "sha256": "f49231fc22d609d9518161e1b89cfa169e32a25b46f7ebe5df58be9781ec61ab"
+    },
+    {
+      "file": "cosmetic-finish.jpg",
+      "sha256": "53ac33f3f59bdfdd991f494219b8bd77646f5b529cbbb5540b69014c5037282c"
+    },
+    {
+      "file": "cosmetic-top.jpg",
+      "sha256": "457f9386e2335cbc3e21fc906d49a7d04ab6b754822c4f1d005904237dabbb91"
+    },
+    {
+      "file": "can-spin.jpg",
+      "sha256": "08faee9caa84abaaf63e55fdfb5a154cd60b164ca7b0eb42a65c1647dda15af5"
+    },
+    {
+      "file": "can-drops.jpg",
+      "sha256": "f84de39ef125c08d670adda1983d66f24d61f24028056e9e33941330672b9b59"
+    },
+    {
+      "file": "icon-macbook.jpg",
+      "sha256": "2833749a551a2f132c53ed80a9fb81730f699cf7c1d62c7e4dd71bc785771a74"
+    },
+    {
+      "file": "icon-phone.jpg",
+      "sha256": "e4623a882ab72f4d1b4f859d6b8519f8f2dcb46faef12b1477b644eb1f497769"
+    },
+    {
+      "file": "icon-perfume.jpg",
+      "sha256": "904116dadca58aada924fee88e3106fbf4e9a5e4c339200f57f11fd990309da1"
+    },
+    {
+      "file": "icon-cosmetic.jpg",
+      "sha256": "247c31b6ae7f76d99533b997dd023a327afb5d248f7c5fc806a9ca1929594406"
+    },
+    {
+      "file": "icon-can.jpg",
+      "sha256": "5b44d1662912f134e19fdeac29d7a4aca14cd36025fcef0db6d45d43d0d7e686"
+    },
+    {
+      "file": "timeline.jpg",
+      "sha256": "a2aeecc85ef0b45643e3ed9d3ab4f769a5aa9e1ef8a287f6fabc2650df8d9903"
+    },
+    {
+      "file": "overview.jpg",
+      "sha256": "5f3ab846e77ad6ac8e20bf46f6a9d65407a74365dd2e012383064353e482ec4c"
+    }
+  ],
+  "movies": [
+    {
+      "id": "macbook",
+      "file": "macbook.mp4",
+      "sha256": "7720e221d3dbbf121726215d14b3552b42176a2bff30e8d38f6f44d7e8c30385",
+      "bytes": 6496388,
+      "seconds": 5,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    },
+    {
+      "id": "phone",
+      "file": "phone.mp4",
+      "sha256": "331c734ef338a645711313736e2f6e58e79ce60bae3baafa69647408a7832f3b",
+      "bytes": 7134356,
+      "seconds": 5,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    },
+    {
+      "id": "perfume",
+      "file": "perfume.mp4",
+      "sha256": "6804078190e42323bfa6ae7c977e43c2cf5c26e6f068f074edefddcd02f3eba2",
+      "bytes": 5886654,
+      "seconds": 5,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic.mp4",
+      "sha256": "ccd4b16bb88bcb7969b20b9ba2b0429fb57c32ea308dcc808a245f6a24c17b52",
+      "bytes": 5292552,
+      "seconds": 5,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    },
+    {
+      "id": "can",
+      "file": "can.mp4",
+      "sha256": "a5839c6eba00d2cdec6d7a9457e15c34b482c2e2ed16059c0dde6691648e8385",
+      "bytes": 6556521,
+      "seconds": 5,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    }
+  ]
+}

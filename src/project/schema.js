@@ -2,7 +2,7 @@ import { overrideIssues } from '../direction/overrides.js';
 import { styles, backgrounds } from '../direction/looks.js';
 import { profileIssues } from './profile.js';
 import { isUint32 } from './seed.js';
-import { catalog } from '../products/catalog.js';
+import { catalog, optionIssues } from '../products/catalog.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' && value.trim().length > 0;
@@ -35,14 +35,9 @@ export function parseProject(raw) {
   if (fields('product', product, ['id', 'options'])) {
     const allowed = direction?.duration === 'v2' ? ['macbook'] : Object.keys(catalog);
     requireValue('product.id', allowed.includes(product.id), allowed.join(', ') + ' 중 하나를 선택하세요.');
-    const dims = ['widthMm', 'depthMm', 'heightMm'];
-    const options = product.options;
-    if (fields('product.options', options, [...dims, 'color'])) {
-      for (const key of dims) {
-        requireValue('product.options.' + key, Number.isFinite(options[key]) && options[key] > 0,
-          '0보다 큰 치수를 mm 단위로 입력하세요.');
-      }
-      requireValue('product.options.color', color(options.color), '#RRGGBB 형식으로 입력하세요.');
+    if (typeof product.id==='string' && Object.hasOwn(catalog,product.id)) {
+      if (object(product.options)) issues.push(...optionIssues(product.id,product.options));
+      else issue('product.options','상품 옵션이 없습니다.','상품별 치수와 색상을 확인하세요.');
     }
   }
   const labels = ['name', 'productName', 'tagline', 'wordmark'];

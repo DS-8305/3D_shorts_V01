@@ -50,10 +50,17 @@
 
 - `src/engine/studio.js`의 `createStudio(canvas, project, quality)`는 제품 ID로 인스턴스를 만든다. 각 캔버스가 장면, 셰이더 값, 렌즈와 반사 버퍼를 소유한다. `drawFrame(index)`와 `drawAt(seconds)`는 같은 장면 평가 경로를 사용한다. `resize`는 미리보기 크기를 조절하고 `output`에서는 설정 해상도를 유지한다. 교체 시 `dispose()`를 호출한다.
 - 치수 입력은 mm이며 세계 좌표 1단위는 1cm다. +X는 오른쪽, +Y는 위, +Z는 정면 카메라 쪽이다. 캔은 Y축을 중심으로 회전하고 노트북 힌지는 X축 음의 방향으로 열린다. 함께 움직이는 형상끼리만 병합한다.
-- `src/products/catalog.js`에 상품 ID, 이름, 기본 치수와 색을 넣는다. `src/products/index.js`에서 `{ id, defaults, validate, create }`를 등록한다. 등록 중복과 잘못된 옵션은 생성 전에 검사한다. [캔과 크림 용기](src/products/packaging/index.js)를 예시로 쓸 수 있다.
+- `src/products/catalog.js`에 상품 ID, 이름, 옵션별 기본값·단위·범위·선택지를 넣는다. `productDefinition`이 생성기의 기본값과 검증 함수를 구성한다. `src/products/index.js`에서 `{ id, defaults, validate, create }`를 등록한다. 등록 중복과 잘못된 옵션은 생성 전에 검사한다. 모듈 경로는 `src/products/<id>/index.js`이고 같은 ID로 정의를 내보낸다. 단일 광고 빌드는 이 경로를 이용해 선택한 형상만 등록한다. [캔](src/products/can/index.js)과 [향수](src/products/perfume/index.js)는 [공통 변환과 셔터](src/products/packaging/index.js)를 이용한다.
 - `create(context, options)`가 반환할 필수 항목은 `root`, `bounds`, `anchors.full`, `actions`, `apply`, `dispose`다. 일반 광고용 촬영 지점, 동작과 최대 이동 경계는 [상품별 촬영 정보](src/products/shots.js)에 정의한다. 원본 시간표인 `sequence`는 V2 비교에서만 사용한다. 매 시각에 관절과 경계를 다시 계산해야 역순 이동도 일치한다.
 - 전체 컷의 `fitCamera`는 경계 상자의 여덟 모서리와 제목 여백을 기준으로 거리를 조정한다. 접사는 `detail`로 구분한다. `support`는 바닥 접점, `look`은 조명과 배경, `motion`은 셔터 구간 양쪽 자세를 제공한다. 부팅과 화면 반사 처리는 노트북 모듈에서만 생성한다.
-- 상품별 기본 JSON을 `fixtures/projects/`와 `src/editor/main.js`의 편집 목록에 추가한다. `src/editor/form.js`에 문구 예시를 추가하고 선택 이미지 생성과 포함 경로를 `test/renderer-browser.js`, `tools/compare-reference.mjs`, `tools/build-review.mjs`에서 확인한다. 실제 렌더링과 프로젝트 저장·복구를 모두 검사한다.
+- 상품별 기본 JSON을 `fixtures/projects/`와 `src/editor/main.js`의 편집 목록에 추가한다. `src/editor/form.js`에 문구 예시를 추가하고 선택 이미지 생성과 포함 경로를 `test/products-browser.js`, `test/flows/five-products.mjs`, `tools/build-review.mjs`에서 확인한다. 실제 렌더링과 프로젝트 저장·복구를 모두 검사한다.
+
+### 상품별 설정과 전환
+
+- [옵션 정의](src/products/catalog.js)를 입력 검증과 편집기에서 공유한다. 단위는 mm와 %이고 `color`는 RGB 16진수다. 원형 상품은 지름에 맞춰 깊이를 갱신한다. 기존 v1의 네 필드만 있어도 새 선택 필드에는 기본값을 적용한다. 캔의 비율, 원형 상품의 지름과 깊이, 치수 범위는 읽기와 생성 양쪽에서 검사한다.
+- [상품 전환](src/editor/options.js)은 공통 문구와 연출, 오디오, 출력 설정을 복사한다. 전용 옵션을 새로 만들고 촬영 지점이 달라지는 카메라 키를 비운다. 이 변경도 한 번에 취소할 수 있다. 편집기는 원래 예시 문구를 그대로 둔 상태에서만 새 상품 예시로 교체한다. 일반 광고와 V2의 편집 이력은 별개다.
+- 스마트폰은 자체 화면 텍스처와 회전각, 향수는 유리벽과 액체 수위 및 캡, 크림 용기는 나선과 각인, 캔은 회전 단면과 인스턴스 물방울을 사용한다. 모든 동작은 절대 시각을 기준으로 샘플링한다. 재질 비교와 지원하지 않는 동작은 [검수표](evidence/products/five.md)에 있다.
+- 같은 캔버스를 재사용할 때 이전 2D 텍스처의 상하 뒤집기와 알파 설정이 남지 않도록 WebGL 수명 종료 시 초기화한다. 인스턴스 버퍼와 라벨 텍스처도 함께 해제한다.
 
 ### 일반 광고의 자동 연출
 
@@ -79,7 +86,7 @@
 - `src/audio/score.js`와 `events.js`는 같은 길이와 시드에서 각각 음악과 효과음을 합성한다. 트랙은 `pulse`, `ambient`, `none` 세 가지다. `none`은 음악을 비운다. `muted`는 전체 소리를 끈다. 각 신호를 0.67과 0.31 이내로 제한한다. `mixFilmAudio`는 두 음량을 적용한 좌우 교차 Float32 배열을 반환한다.
 - `tools/build-review.mjs`가 합성용 워커와 화면 코드를 단일 HTML에 넣는다. 브라우저는 편집 중 워커에서 48kHz 신호를 준비하고 첫 재생 동작에서 Web Audio를 연결한다. 네 채널 버퍼 하나를 스테레오 두 쌍으로 나눠 음량을 조절한다. 곡·시드·시간표가 같으면 음량과 카메라를 바꿔도 신호를 재사용한다.
 - `src/player/transport.js`는 재생 위치와 반복을 관리한다. 탐색 시 이전 소스를 멈추고 대기 중이던 재생을 무효화한다. 프레임 간격은 화면 갱신 시각에서 계산하고 음향 시계와 한 프레임 이상 벌어지면 다시 맞춘다. 탭을 숨기면 멈춘다. V2 비교용 미리보기는 무음 시계를 사용한다.
-- `src/editor/state.js`와 `history.js`가 상품별로 유효한 설정과 최근 변경 100개를 관리한다. 입력 중인 값과 저장할 값을 분리한다. 드래그하는 동안 같은 3D 장면에 임시 카메라를 적용하고 마우스를 놓으면 한 번 기록한다. JSON은 검증 후 적용한다.
+- `src/editor/state.js`와 `history.js`가 일반 프로젝트와 V2를 구분해 유효한 설정과 최근 변경 100개를 관리한다. 입력 중인 값과 저장할 값을 분리한다. 드래그하는 동안 같은 3D 장면에 임시 카메라를 적용하고 마우스를 놓으면 한 번 기록한다. JSON은 검증 후 적용한다.
 - `src/editor/preview.js`가 표시 프레임 수를 측정한다. 자동 모드에서 느려지면 미리보기의 두 변을 62%로 낮춘다. 안전선은 캔버스 바깥의 별도 요소다. 설정 파일에는 출력 규격과 연출·음향이 들어가며 임시 보기 옵션과 편집 이력은 제외한다.
 - `tools/start.mjs`는 127.0.0.1의 빈 포트를 사용한다. 편집기 파일은 루트에서 GET과 HEAD로 제공하고, 브라우저에서 읽거나 저장할 JSON은 운영체제의 파일 선택과 다운로드를 이용한다.
 

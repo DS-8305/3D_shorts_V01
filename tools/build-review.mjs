@@ -5,15 +5,16 @@ import { playerTemplate } from '../src/export/html.mjs';
 
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const shots = JSON.parse(read('evidence/reference/shots.json'));
-const { samples } = JSON.parse(read('evidence/renderer/comparison.json'));
+const products = JSON.parse(read('evidence/products/results.json'));
 const worker = await build({
   entryPoints: ['src/audio/worker.js'], bundle: true, format: 'iife', target: 'es2022', write: false, minify: true,
 });
 const data = {
   offlinePlayer: await playerTemplate(),
   worker: worker.outputFiles[0].text,
-  icons: Object.fromEntries(Object.entries({ can: 'icon-can', cosmetic: 'icon-cream', macbook: 'icon-mac' })
-    .map(([id, key]) => [id, 'data:image/jpeg;base64,' + verified(samples[key], '.').toString('base64')])),
+  icons: Object.fromEntries(products.details.filter(i=>i.file.startsWith('icon-')).map(i=>[
+    i.file.slice(5,-4),'data:image/jpeg;base64,'+verified({...i,path:i.file},'evidence/products').toString('base64'),
+  ])),
   frames: shots.frames.map(f => ({
     name: f.name, frame: f.frame, seconds: f.seconds,
     image: 'data:image/jpeg;base64,' + verified(f, '.').toString('base64'),

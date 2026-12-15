@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { createParts } from './parts.js';
-import { productOptions, validDimensions } from '../catalog.js';
+import { productDefinition } from '../catalog.js';
 import { disposeTree } from '../../engine/context.js';
 import { buildBody } from './body.js';
 import { createReflection, updateDisplay } from './reflection.js';
@@ -89,4 +89,4 @@ function create(context, options) {
   };
 }
 
-export const macbook = { id: 'macbook', defaults: productOptions('macbook'), validate: validDimensions, create };
+export const macbook = productDefinition('macbook',create);

@@ -84,7 +84,7 @@ export function createStudio(canvas, project, quality = 'preview') {
     lights.renderReflection(camera, product.reflect?.(s, live) ?? true);
     renderer.setRenderTarget(lens.target);
     renderer.clear();
-    lights.draw(camera);
+    lights.draw(camera,product.look?.roundBase ? 0 : product.root.rotation.y);
     renderer.render(scene, camera);
     renderLens(context, { lens, camera, second, pose, sign, motion: product.motion?.(s, adjacent) });
     title.draw(renderer, camera, titleOpacity ?? s.title);

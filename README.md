@@ -2,7 +2,21 @@
 
 상품과 광고 레시피를 고르면 카메라와 장면 순서가 자동으로 구성됩니다. 브랜드와 색상을 바꾸고, 카메라를 드래그해 구도를 잡고, 음악과 효과음을 조절할 수 있습니다. **[스튜디오 HTML 다운로드](https://github.com/DS-8305/3D_shorts_V01/raw/refs/heads/main/preview/3D_shorts_V01.html)** 후 WebGL 2를 지원하는 Chrome이나 Edge로 여세요. 이 파일 하나로 오프라인에서도 실행됩니다.
 
-![유자 스파클링 세로 광고와 세 가지 상품 선택 화면](evidence/review.jpg)
+![유자 스파클링 세로 광고와 다섯 가지 상품 선택 화면](evidence/review.jpg)
+
+## 상품별 5초 쇼츠
+
+**[실제 영상에서 뽑은 25장면](evidence/products/decoded.jpg)** · [네 가지 화면비로 비교하기](evidence/products/overview.jpg) · [모든 설정과 검수 기록](evidence/products/five.md)
+
+| 상품 | 설정에서 바꿀 수 있는 것 | 세로 영상 | 편집용 설정 |
+| --- | --- | --- | --- |
+| 스마트폰 | 두께와 모서리 반경, 화면의 브랜드와 문자 로고 | [렌즈에서 화면으로](evidence/products/phone.mp4) | [열기](fixtures/projects/phone.json) |
+| 향수 | 병의 폭과 깊이, 액체 색상과 채움 비율 | [캡과 노즐](evidence/products/perfume.mp4) | [열기](fixtures/projects/perfume.json) |
+| 크림 용기 | 지름과 높이, 무광·유광·금속 테두리 | [회전 뚜껑과 크림](evidence/products/cosmetic.mp4) | [열기](fixtures/projects/cosmetic.json) |
+| 음료 캔 | 지름과 높이, 인쇄 색상과 물방울 표시 | [손잡이와 곡면 인쇄](evidence/products/can.mp4) | [열기](fixtures/projects/can.json) |
+| 노트북 | 가로·깊이·두께와 금속 색상 | [펼치기와 화면 켜짐](evidence/products/macbook.mp4) | [열기](fixtures/projects/mac-vertical.json) |
+
+원하는 JSON을 내려받아 편집기의 **설정 열기**에서 불러오세요. 다섯 상품은 코드로 만든 3D 모델입니다. 상세페이지 사진을 자동으로 모델로 변환하는 기능은 없습니다.
 
 ## 광고 파일 만들기
 
@@ -16,7 +30,7 @@
 4. MP4는 **시간 측정**으로 현재 PC의 처리 속도와 대략적인 시간·여유 공간을 확인할 수 있습니다. **내보내기 시작** 후 창을 닫아도 로컬 작업은 계속됩니다. 제출한 설정은 그대로 유지됩니다. 다시 열면 진행률, 취소 버튼 또는 완료 파일을 볼 수 있습니다.
 5. 로컬 작업은 검증을 마치면 자동 저장됩니다. **다운로드**는 사본을 추가로 받는 버튼입니다. 파일로 직접 연 편집기에서는 결과마다 **다운로드**를 눌러 보관하세요.
 
-### 5초 광고 예시
+### 이전 출력 예시 · 영상, HTML, PNG 한 세트
 
 각 행의 세 파일은 독립적으로 열 수 있습니다. GitHub의 파일 화면에서는 원본 다운로드 버튼을 이용하세요.
 
@@ -41,13 +55,15 @@ npm run export -- fixtures/projects/mac-vertical.json "exports/세로" --formats
 
 ## 첫 쇼츠 만들기
 
-1. **상품 선택**에서 스파클링 캔, 크림 용기, 노트북을 고르세요. 처음에는 유자 스파클링의 5초 세로 광고가 제품 소개 장면에 멈춰 있습니다. 화면이나 재생 버튼을 누르면 처음부터 재생됩니다.
-2. **제품 색상**과 치수(mm)를 정하고 브랜드, 제품명, 문자 로고와 광고 문구를 입력하세요. **문구 예시**를 누르면 상품에 맞는 한글 예시가 채워집니다. 잘못 입력했다면 **입력 복구**로 마지막 유효한 상태로 돌아가세요. 캔과 크림 용기에는 라벨도 바뀝니다. **타이틀 시안**에서 글자 크기와 줄바꿈을 살펴보세요.
+1. **상품 선택**에서 음료 캔, 크림 용기, 노트북, 스마트폰, 향수 중 하나를 고르세요. 처음에는 유자 스파클링의 5초 세로 광고가 제품 소개 장면에 멈춰 있습니다. 화면이나 재생 버튼을 누르면 처음부터 재생됩니다.
+2. **제품 색상**과 치수(mm)를 정하고 브랜드, 제품명, 문자 로고와 광고 문구를 입력하세요. **문구 예시**를 누르면 상품에 맞는 한글 예시가 채워집니다. 잘못 입력했다면 **입력 복구**로 마지막 유효한 상태로 돌아가세요. 캔과 크림 용기, 향수는 라벨이 바뀌고 스마트폰에는 화면 문구가 반영됩니다. **타이틀 시안**에서 글자 크기와 줄바꿈을 살펴보세요.
 3. **광고 레시피**에서 5초, 15초, 30초 중 하나를 고르세요. **적용 전으로**를 누르면 이 상품에 첫 레시피를 적용하기 전의 길이·화면비·스타일·배경으로 돌아갑니다. 색상과 브랜드, 카메라 편집은 유지됩니다.
 4. **화면비**에서 9:16, 16:9, 1:1, 4:5 중 하나를 고르고 길이, 해상도와 FPS를 설정하세요. **3D 미리보기**에서 스페이스바로 재생과 정지, 좌우 방향키로 한 프레임씩 이동할 수 있습니다.
 5. **장면표**에서 컷별 시작·중간·마지막 장면을 비교하세요. 축소판을 누르면 해당 프레임에서 편집할 수 있습니다. **카메라 편집**에서 **회전**, **이동**, **확대**를 고르고 화면을 드래그하세요. 놓는 순간 현재 프레임에 키가 저장됩니다. **초점 선택**은 제품 표면을 클릭하세요. 화각과 가감속 등 숫자와 메뉴를 수정한 뒤에는 **현재 키 잠금**을 누르세요.
 6. **배경음악**에서 리듬 또는 잔잔한 곡을 고르고 음악과 효과음의 크기를 따로 조절하세요. **음악 끄기**를 고르면 효과음만 남습니다. **음소거**는 둘 다 끄고 기존 설정을 기억합니다. 재생 버튼을 누른 뒤부터 소리가 납니다.
-7. **JSON 저장**으로 현재 상품의 설정을 보관하고 **설정 열기**로 이어서 편집하세요. 같은 탭에서 상품을 바꿔도 편집값이 유지됩니다. 탭을 닫기 전에 저장하세요. 상단 화살표는 실행 취소와 다시 실행입니다. 입력칸 밖에서는 Ctrl+Z와 Ctrl+Shift+Z로도 조작할 수 있습니다.
+7. **JSON 저장**으로 현재 상품의 설정을 보관하고 **설정 열기**로 이어서 편집하세요. 상품을 전환하면 직접 편집한 문구와 스타일·출력·음향 설정이 유지됩니다. 기본 예시 문구는 새 상품에 맞춰 바뀝니다. 상품 치수와 전용 옵션은 기본값으로 바뀌고 카메라 키는 초기화됩니다. **실행 취소**로 이전 상품과 키를 복구할 수 있습니다. 탭을 닫기 전에 저장하세요. 상단 화살표는 실행 취소와 다시 실행입니다. 입력칸 밖에서는 Ctrl+Z와 Ctrl+Shift+Z로도 조작할 수 있습니다.
+
+원형 용기의 깊이는 지름과 같습니다. 캔 높이는 지름의 1.5~3.5배로 입력하세요. 이 범위를 벗어나거나 다른 상품의 옵션이 들어간 JSON은 열 때 해당 항목을 알려 줍니다. **새로 만들기**는 선택한 상품의 초기 예시로 돌아갑니다. [작은 화면](evidence/products/mobile.jpg)에서는 상단 **+** 버튼입니다.
 
 ### 편집 예시와 소리 듣기
 
@@ -59,6 +75,8 @@ npm run export -- fixtures/projects/mac-vertical.json "exports/세로" --formats
 두 파일은 각각 5초, 48kHz 스테레오 WAV입니다. 편집기는 음악과 효과음을 직접 합성하므로 별도 다운로드가 필요 없습니다.
 
 ## 레시피 고르기
+
+모든 상품에서 공통으로 쓸 수 있습니다. 아래 세 상품의 장면표는 레시피의 구성 예시입니다.
 
 | 레시피 | 구성 | 연출 | 스파클링 캔 | 크림 용기 | 노트북 |
 | --- | --- | --- | --- | --- | --- |
@@ -74,12 +92,14 @@ npm run export -- fixtures/projects/mac-vertical.json "exports/세로" --formats
 
 | 예시 설정 | 주요 장면 | 해상도 | FPS | 길이 | 프레임 |
 | --- | --- | --- | ---: | ---: | ---: |
-| [스파클링 캔](fixtures/projects/can.json) | [캔 윗면 접사](evidence/renderer/can-tab.jpg)와 [회전](evidence/renderer/can-spin.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
-| [크림 용기](fixtures/projects/cosmetic.json) | [뚜껑 열기](evidence/renderer/open.jpg)와 [제품 소개](evidence/renderer/cream.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
+| [스마트폰](fixtures/projects/phone.json) | [후면 렌즈와 화면](evidence/products/phone-views.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
+| [향수](fixtures/projects/perfume.json) | [액체와 유리](evidence/products/perfume-fill.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
+| [스파클링 캔](fixtures/projects/can.json) | [캔 윗면 접사](evidence/products/macro.jpg)와 [회전](evidence/products/can-spin.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
+| [크림 용기](fixtures/projects/cosmetic.json) | [뚜껑 열기](evidence/products/cosmetic-top.jpg)와 [제품 소개](evidence/products/cosmetic-9x16.jpg) | 1080 × 1920 | 60 | 5초 | 300 |
 | [노트북 일반 광고](fixtures/projects/mac-default.json) | 화면 펼치기와 부팅 | 1920 × 1080 | 60 | 15초 | 900 |
 | [노트북 V2 기준](fixtures/projects/mac-reference.json) | 원래 10컷과 고정 타이틀 | 1920 × 1080 | 120 | 약 20.767초 | 2,492 |
 
-**0.5.0**에서는 세 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
+**0.6.0**에서는 다섯 상품의 3D 미리보기와 소리, 장면표, 카메라 편집과 JSON 저장을 지원합니다. **미리보기**의 자동·고화질·경량은 화면에 그리는 해상도를 바꿉니다. 자동 모드는 기기가 느리면 경량으로 전환합니다. **안전선**을 켜면 마무리 장면의 제목과 제품 영역이 보입니다. 이 설정들은 화면 아래의 실제 재생 속도와 함께 편집기에만 표시됩니다. 프로젝트의 출력 해상도와 FPS는 오른쪽 설정에서 정합니다. 개별 광고를 HTML·MP4·PNG로 저장할 수 있습니다.
 
 ## 기준 영상과 비교하기
 
@@ -105,7 +125,7 @@ npm run check:review
 
 - `npm start`로 편집기를 빌드한 뒤 터미널에 표시되는 로컬 주소를 여세요. 서버는 이 PC의 127.0.0.1에서 단일 HTML만 제공합니다. Ctrl+C로 종료합니다.
 - `npm run preflight`는 패키지 버전, 브라우저, WebGL 2, FFmpeg, FFprobe, libx264, AAC를 점검합니다. Edge만 쓰려면 `$env:BROWSER = 'msedge'`를 지정합니다. FFmpeg와 FFprobe가 PATH에 없으면 각각 `FFMPEG_PATH`와 `FFPROBE_PATH`로 실행 파일 위치를 지정할 수 있습니다. 이 두 도구 없이도 HTML 검수는 가능합니다.
-- `npm test`는 S001–S050의 테스트 51개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다.
+- `npm test`는 S001–S060의 테스트 61개를 실행합니다. 설정, 형상, 프레임 계산과 저장된 비교 자료를 점검합니다. 표준 160종은 화면비 4종 × 크기 2종 × FPS 4종 × 길이 5종의 계산 검사입니다. 다섯 상품에 이 규격을 적용해 총 800개 조합의 컷별 시작·중간·끝을 점검합니다.
 - `npm run check:project`는 노트북 일반 광고와 V2의 규격을 비교합니다. 다른 상품은 `npm run check:project -- fixtures/projects/can.json`처럼 개별 검사할 수 있습니다.
 - `npm run check:reference`는 [기준 소스](reference/manifest.json)의 해시를 확인한 뒤 임시 폴더에서 오프라인 설치와 빌드, V2 단위 검사 11개와 브라우저 검사 2종을 수행합니다. 성공하면 단독·비교용 HTML을 `dist/reference/`에 만들고 [검사 기록](evidence/reference/tests.json)을 갱신합니다.
 - `npm run check:renderer`는 WebGL 2에서 세 상품을 실제로 그리고 기준 11장, 전체 시간표, 컷 전환과 자원 해제를 검사합니다. `evidence/renderer/`의 이미지와 결과를 갱신합니다. 원본 기준 이미지를 다시 정할 때만 이 명령 전에 `npm run reference:frames`를 실행하세요.
@@ -114,11 +134,12 @@ npm run check:review
 - FFmpeg와 FFprobe는 PATH 또는 환경 변수로 지정합니다. 이 PC에서만 쓸 FFmpeg 절대 경로를 프로젝트의 `.work/ffmpeg-path.txt`에 한 줄로 적을 수도 있습니다. FFprobe는 같은 폴더에서 찾습니다. 이 파일과 개인 출력 폴더는 Git에서 제외됩니다.
 - `npm run check:export`는 캔과 크림의 실제 영상, 독립 HTML, 수동 포스터와 역탐색을 검사합니다. `npm run benchmark`는 노트북의 FHD 60과 4K 120 설정에서 장면별 12장씩 캡처하고 인코딩합니다.
 - `npm run check:delivery`는 로컬 편집기에서 중단·재시도·세로와 가로 광고 저장·새 폴더 재생을 검사합니다. 세 명령의 새 결과는 `dist/내보내기 검사`의 고유 폴더에 남습니다.
+- `npm run check:products`는 MP4 다섯 편과 대표 이미지 20장, 접사와 재질 비교를 `dist/products/`에 만듭니다. 사진만 다시 그리려면 `npm run check:products -- --stills`를 사용하세요. `npm run check:videos`는 저장소에 보관한 영상 다섯 편에서 총 25장면을 해독해 새 렌더와 비교합니다.
 - `npm run check:review`는 `dist/3D_shorts_V01.html`을 만들고 오프라인 편집, 재생과 저장을 브라우저에서 검사합니다. 검증된 V2 단독 HTML이 있을 때 원본 재생도 포함합니다. 빌드만 하려면 `npm run review`를 사용하세요.
 - 새 빌드를 배포할 때는 검사 후 `Copy-Item -LiteralPath 'dist/3D_shorts_V01.html' -Destination 'preview/3D_shorts_V01.html'`로 교체하세요.
 
 ## 프로젝트 자료
 
-[전체 계획](MASTER_PLAN.md) · [설계와 상품 추가 방법](ARCHITECTURE.md) · [프로젝트 규격](docs/superpowers/plans/01-baseline.md) · [공통 렌더러](docs/superpowers/plans/02-renderer.md) · [자동 연출](docs/superpowers/plans/03-direction.md) · [음향과 편집기](docs/superpowers/plans/04-editor.md) · [파일 내보내기](docs/superpowers/plans/05-export.md) · [인수인계](HANDOFF.md)
+[전체 계획](MASTER_PLAN.md) · [설계와 상품 추가 방법](ARCHITECTURE.md) · [프로젝트 규격](docs/superpowers/plans/01-baseline.md) · [공통 렌더러](docs/superpowers/plans/02-renderer.md) · [자동 연출](docs/superpowers/plans/03-direction.md) · [음향과 편집기](docs/superpowers/plans/04-editor.md) · [파일 내보내기](docs/superpowers/plans/05-export.md) · [다섯 상품](docs/superpowers/plans/06-everyday.md) · [인수인계](HANDOFF.md)
 
 맥북 M6 Pro 영상은 비공식 콘셉트 필름입니다. [보관한 V2 소스와 원래 설명서](reference/v2/README.md)는 비교용으로 유지합니다. 상품 선택 아이콘과 비교 화면에는 미리 캡처한 이미지를 사용합니다. 광고 장면은 Three.js로 그리며 HTML에 Three.js의 MIT 라이선스를 포함합니다.

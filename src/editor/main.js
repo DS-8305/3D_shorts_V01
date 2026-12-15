@@ -1,5 +1,8 @@
 import can from '../../fixtures/projects/can.json';
 import cosmetic from '../../fixtures/projects/cosmetic.json';
+import phone from '../../fixtures/projects/phone.json';
+import perfume from '../../fixtures/projects/perfume.json';
+import { switchProduct } from './options.js';
 import { catalog } from '../products/catalog.js';
 import * as transport from './transport.js';
 import { attachStoryboard } from './storyboard.js';
@@ -28,10 +31,10 @@ const canvas = el('preview');
 const ctx = canvas.getContext('2d');
 let project = structuredClone(can);
 transport.initAudio(worker);
-const defaults = { macbook: standard, v2: reference, can, cosmetic };
-const states = Object.fromEntries(Object.entries(defaults).map(([k,p])=>[k,createEditorState(p)]));
-const keyOf = p=>p.direction.duration==='v2' ? 'v2' : p.product.id;
-let state=states.can;
+const defaults = { macbook: standard, v2: reference, can, cosmetic, phone, perfume };
+const states = {standard:createEditorState(can), v2:createEditorState(reference)};
+const keyOf = p=>p.direction.duration==='v2' ? 'v2' : 'standard';
+let state=states.standard;
 let current = frames.findIndex(f => f.name === 'hero');
 let mode = 'live';
 
@@ -152,6 +155,7 @@ function update(group) {
   for (const button of el('products').children) pressed(button, button.dataset.product === id);
   el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
     : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
+    : id === 'phone' ? '브랜드와 문자 로고가 스마트폰 화면에 표시됩니다.'
     : '문구를 바꾸면 상품 라벨과 타이틀에 반영됩니다.';
   for (const button of el('ratios').children) pressed(button, button.value === output.aspect);
   el('size').value = output.size;
@@ -192,11 +196,31 @@ function refresh(group,at,returning=false) {
 }
 
 function loadProject(next,at) {
+  el('switchNote').hidden=true;
   state=states[keyOf(next)];
   state.finish();
   project=structuredClone(next);
   form.fill();
   selectView('live',at);
+}
+
+function changeProduct(id) {
+  // V2 has a separate, fixed timeline. Return to the regular project before
+  // changing products, so its reference copy and frame rate cannot leak.
+  const previous=states.standard.current;
+  if (id===previous.product.id) return loadProject(previous);
+  const next=switchProduct(previous,id);
+  const example=defaults[previous.product.id].brand;
+  const untouched=Object.keys(example).every(k=>example[k]===previous.brand[k]);
+  if (untouched) next.brand=structuredClone(defaults[id].brand);
+  panel.forget(id);
+  loadProject(next);
+  const note=el('switchNote');
+  note.hidden=false;
+  note.textContent=previous.direction.overrides.length
+    ? '상품이 바뀌어 카메라 키를 초기화했습니다. 실행 취소로 이전 상품과 키를 복구할 수 있어요.'
+    : untouched ? '상품에 맞는 예시 문구를 불러왔습니다. 직접 편집한 문구는 다음 상품에도 유지됩니다.'
+    : '편집한 문구와 스타일을 유지했습니다. 문구 예시로 이 상품에 맞는 내용을 채울 수 있어요.';
 }
 
 for (const [id, item] of Object.entries(catalog)) {
@@ -208,12 +232,12 @@ for (const [id, item] of Object.entries(catalog)) {
   button.append(image, item.name);
   button.onclick = () => {
     if (id === project.product.id && project.direction.duration !== 'v2') selectView('live');
-    else loadProject(states[id].current);
+    else changeProduct(id);
   };
   el('products').append(button);
 }
 el('v2').onclick = () => { if (project.direction.duration !== 'v2') loadProject(states.v2.current); };
-el('standard').onclick = () => { if (project.direction.duration === 'v2') loadProject(states.macbook.current); };
+el('standard').onclick = () => { if (project.direction.duration === 'v2') changeProduct('macbook'); };
 for (const aspect of aspects) {
   const button = document.createElement('button');
   const glyph = document.createElement('span');
@@ -240,6 +264,7 @@ el('size').onchange = () => { project.output.size = el('size').value; selectView
 el('fps').onchange = () => { project.output.fps = Number(el('fps').value); selectView('live'); };
 const finish=()=>state.finish();
 const form=bindForm(()=>project,group=>{
+  el('switchNote').hidden=true;
   if (mode==='shot' || !group) return selectView('live');
   refresh(group);
 },finish);
@@ -263,7 +288,7 @@ bindFiles({
 el('recover').onclick=()=>loadProject(state.current,el('seek').valueAsNumber);
 el('new').onclick=()=>{
   panel.forget(project.product.id);
-  loadProject(defaults[keyOf(project)]);
+  loadProject(defaults[project.direction.duration==='v2'?'v2':project.product.id]);
 };
 function restoreHistory(direction) {
   if (el(direction).disabled) return;

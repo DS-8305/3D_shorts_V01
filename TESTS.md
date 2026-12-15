@@ -2,6 +2,18 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S060
+
+[다섯 상품과 옵션](evidence/products/five.md) · [MP4 규격과 20장 대표 이미지](evidence/products/results.json) · [해독한 장면 25개](evidence/products/decoded.jpg) · [픽셀 비교값](evidence/products/decoded.json)
+
+2026-12-15 KST · 0.6.0 · Windows x64, Node.js 22.23.2, Chrome 158, Intel UHD 630, FFmpeg·FFprobe 8.0.1. S051–S060의 10개를 포함해 전체 61개 통과, 실패와 생략 0개다.
+
+- `node --test test/plan/06-everyday.test.mjs`는 두께와 모서리 제한, 렌즈 위치와 유효한 정점·법선, 화면 켜짐, 유리 내부의 액체 수위, 캡·뚜껑의 접점과 복귀, 용기 마감, 캔 단면과 물방울 시드, 상품 전환과 JSON, 파일 해시를 확인한다. 5종 × 화면비 4종 × 해상도 2종 × FPS 4종 × 길이 5종의 800개 시간표에서 각 컷의 처음·중간·끝 카메라와 동작 이름을 검사한다.
+- `npm run check:products`는 실제 WebGL에서 상품의 방향, 채움 3종과 배경 2종, 마감 3종과 지름 2종, 캔 2종의 360도 회전과 접합부를 그린다. 같은 캔버스를 재사용해 WebGL 오류와 자원 해제, 정방향과 역방향 화면 일치를 확인한다. 대표 이미지 20장과 5초 세로 광고 5편을 만들고 전체 영상의 표시 시각, 해상도와 음향을 검사한다. 800개 조합 중 실제 동영상 출력은 이 5편이다.
+- `npm run check:videos`는 보관한 MP4에서 영상마다 첫·끝과 동작 컷 3개 시점을 해독한다. 새 출력용 렌더와 같은 크기로 축소한 216×384 RGB 평균 절대 오차가 모두 5 미만이었다.
+- `npm run check:review`는 390px 화면의 상품 전환, 문구·스타일 유지, 키 초기화 안내, 취소와 재실행, 파일 재열기와 오프라인 HTML·PNG 출력을 검사했다. `npm run check:editor`에서 카메라 드래그와 이전 편집 흐름을 확인했다.
+- Git에 추가한 파일만 복사해 `npm ci --offline` 후 재빌드했다. 배포 HTML이 바이트 단위로 일치했다. `npm run check:reference`와 `npm run check:renderer`에서 V2 2,492프레임·10컷과 11개 시점을 재확인했다. 가장 높은 평균 절대 오차는 0.008420, 단일 채널 최대 차이는 6이었다. 사람 검수는 보류했다.
+
 ## S050
 
 [검사 기록과 표본](evidence/export/macbook.md) · [캔과 크림](evidence/export/results.json) · [노트북 세로판과 가로판](evidence/export/delivery.json) · [처리 속도](evidence/export/performance.json)

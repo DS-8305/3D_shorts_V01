@@ -1,3 +1,5 @@
+import { samplePhone } from '../products/phone/actions.js';
+
 const smooth = (a,b,t) => {
   const x = Math.min(1,Math.max(0,(t-a)/(b-a)));
   return x*x*x*(10+x*(6*x-15));
@@ -18,6 +20,7 @@ export function sampleAction(action, phase, product, {opened,hold,lower,fullTurn
     : -1.86*(1-smooth(0,.87,phase))+.24*Math.sin(Math.PI*phase);
   return {
     angle: turn ? angle : 0,
+    ...(has('flip') ? samplePhone(action==='flip'?smooth(.025,.8,phase):1,action==='flip'?smooth(.54,.83,phase):Number(Boolean(opened))) : {}),
     lift,
     separation: action==='explode' && has('explode') ? pulse : 0,
     lid:106*progress(0,.63), power:progress(.38,.55), boot:progress(.47,.76),
