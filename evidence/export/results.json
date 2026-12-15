@@ -1,0 +1,133 @@
+{
+  "offline": {
+    "files": 1,
+    "externalRequests": 0,
+    "played": true,
+    "seek": true,
+    "stereo": true,
+    "literalTitle": true
+  },
+  "movies": [
+    {
+      "product": "can",
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    },
+    {
+      "product": "cosmetic",
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1350,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/export/can.html",
+      "sha256": "85d259ae65cb8978d4bd68fb94e4a116da07fea6f6982761382102d8aedb4b4d"
+    },
+    {
+      "path": "evidence/export/can.png",
+      "sha256": "eeed93756ea593308eb7d5b04616005d17f31bf4af24ab128ec19346c2b61119",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "evidence/export/can.mp4",
+      "sha256": "441cb45cc174b9a4a704b9ae0d1aca12601bee8486b1dfdec257dcb16671c008",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "path": "evidence/export/cream.html",
+      "sha256": "7ba68be9490a8227efa0864fe59b800c42d71c6ad32b4ae85de611e8696e28e3"
+    },
+    {
+      "path": "evidence/export/cream.png",
+      "sha256": "e0ef47772e0ca6fefdd1a99279536c19243a79444b5c6ffc047af2d4c0497aa6",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "path": "evidence/export/cream.mp4",
+      "sha256": "d030c9417d0a88e934dd8eff487793e2dc6746c679a8816d13aa6efb289f99c4",
+      "width": 1080,
+      "height": 1350
+    }
+  ],
+  "capture": {
+    "frameOrderHash": "fbaa4ac0996dee6f72b16b60f849326b2a744f41778dc2972d269633f1ddd900",
+    "inFlight": 1,
+    "repeatedFrameEqual": true
+  },
+  "posters": {
+    "frames": [
+      231,
+      0,
+      299
+    ],
+    "titleSwitch": true,
+    "guideSwitch": true,
+    "repeatedFrameEqual": true,
+    "hashes": [
+      {
+        "frame": 0,
+        "title": "auto",
+        "guides": false,
+        "sha256": "0505f07d1adfcc1e1b3d55b32bb746d144229b9245c709311a51ea48d0cde932"
+      },
+      {
+        "frame": 299,
+        "title": "auto",
+        "guides": false,
+        "sha256": "f371e51113324b1a4b7b6833e2c3c4266a80e56940d7e84a11d87b5aa71de8a9"
+      },
+      {
+        "frame": 299,
+        "title": "off",
+        "guides": false,
+        "sha256": "4c791c8751ce55b9d4a1beb22a2dd16b9f5055c537f759fce821972c9d5df508"
+      },
+      {
+        "frame": 299,
+        "title": "auto",
+        "guides": true,
+        "sha256": "87873da7af665dbb66cb505785fdb97c3787dc1439178677bfcf357d1c3d6c42"
+      },
+      {
+        "frame": 231,
+        "title": "auto",
+        "guides": false,
+        "sha256": "eeed93756ea593308eb7d5b04616005d17f31bf4af24ab128ec19346c2b61119"
+      }
+    ]
+  }
+}

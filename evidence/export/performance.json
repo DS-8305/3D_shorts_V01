@@ -1,0 +1,96 @@
+{
+  "product": "macbook",
+  "platform": "win32 10.0.26300 x64",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108",
+    "webgl2": true,
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "node": "v22.23.2",
+  "ffmpeg": "8.0.1-essentials_build-www.gyan.dev",
+  "runs": [
+    {
+      "profile": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 60,
+        "frameCount": 300,
+        "duration": 5
+      },
+      "samples": [
+        {
+          "cut": "hero",
+          "start": 225,
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 12,
+          "elapsedMs": 1818,
+          "bytes": 325794,
+          "rate": 6.6
+        },
+        {
+          "cut": "action",
+          "start": 96,
+          "width": 1080,
+          "height": 1920,
+          "fps": 60,
+          "frames": 12,
+          "elapsedMs": 1611,
+          "bytes": 250818,
+          "rate": 7.45
+        }
+      ],
+      "estimate": {
+        "measured": true,
+        "minSeconds": 35,
+        "maxSeconds": 63,
+        "freeBytes": 56651042,
+        "minRate": 6.600660066006601,
+        "maxRate": 7.4487895716946
+      }
+    },
+    {
+      "profile": {
+        "width": 2160,
+        "height": 3840,
+        "fps": 120,
+        "frameCount": 600,
+        "duration": 5
+      },
+      "samples": [
+        {
+          "cut": "hero",
+          "start": 458,
+          "width": 2160,
+          "height": 3840,
+          "fps": 120,
+          "frames": 12,
+          "elapsedMs": 4645,
+          "bytes": 603948,
+          "rate": 2.58
+        },
+        {
+          "cut": "action",
+          "start": 199,
+          "width": 2160,
+          "height": 3840,
+          "fps": 120,
+          "frames": 12,
+          "elapsedMs": 4019,
+          "bytes": 463882,
+          "rate": 2.99
+        }
+      ],
+      "estimate": {
+        "measured": true,
+        "minSeconds": 171,
+        "maxSeconds": 305,
+        "freeBytes": 113987672,
+        "minRate": 2.583423035522067,
+        "maxRate": 2.9858173675043544
+      }
+    }
+  ]
+}

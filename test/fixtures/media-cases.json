@@ -1,0 +1,6 @@
+[
+  {"case":"missing-frame","code":"frameCount"},
+  {"case":"duplicate-time","code":"timestamps"},
+  {"case":"wrong-sample-rate","code":"sampleRate"},
+  {"case":"wrong-color","code":"color"}
+]

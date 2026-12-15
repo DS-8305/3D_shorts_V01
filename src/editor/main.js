@@ -10,12 +10,13 @@ import { createEditorState } from './state.js';
 import { bindFiles } from './project-io.js';
 import { bindForm } from './form.js';
 import { bindAudio } from './audio-panel.js';
+import { bindExport } from './export-panel.js';
 import { aspects, sizes, rates, durations, resolveProfile } from '../project/profile.js';
 import { layoutBrand } from '../brand/layout.js';
 import { paintBrand, canvasMetrics } from '../brand/paint.js';
 
 const el = id => document.getElementById(id);
-const { frames, player, icons, worker } = JSON.parse(el('data').textContent);
+const { frames, player, icons, worker, offlinePlayer } = JSON.parse(el('data').textContent);
 const captions = {
   satin: '알루미늄 표면', inlay: '상판 로고', ports: '포트 접사',
   unfold: '화면 열림', keys: '키보드 각인', desktop: '앱 실행', spill: '화면 반사광',
@@ -93,7 +94,7 @@ el('prev').onclick = () => showFrame(current - 1);
 el('next').onclick = () => showFrame(current + 1);
 el('wipe').oninput = () => el('stage').style.setProperty('--split', el('wipe').value + '%');
 document.addEventListener('keydown', event => {
-  if (el('boardDialog').open || event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (el('boardDialog').open || el('exportDialog').open || event.target.matches('input,textarea,select') || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.code === 'Space' && mode === 'live' && !event.target.matches('button:focus-visible')) {
     event.preventDefault();
     transport.toggle();
@@ -130,6 +131,7 @@ function update(group) {
   const issues=state.apply(project,group);
   historyButtons();
   el('save').disabled=Boolean(issues.length);
+  el('export').disabled=Boolean(issues.length) && !el('export').hasAttribute('data-busy');
   if (issues.length) {
     displayIssues(issues);
     return;
@@ -271,7 +273,7 @@ function restoreHistory(direction) {
 el('undo').onclick=()=>restoreHistory('undo');
 el('redo').onclick=()=>restoreHistory('redo');
 document.addEventListener('keydown',event=>{
-  if ((!event.ctrlKey && !event.metaKey) || el('boardDialog').open) return;
+  if ((!event.ctrlKey && !event.metaKey) || el('boardDialog').open || el('exportDialog').open) return;
   if (event.target.matches('input[type=text],textarea,input[type=number]')) return;
   if (!['KeyZ','KeyY'].includes(event.code)) return;
   event.preventDefault();
@@ -287,4 +289,5 @@ const panel = createDirectionPanel({
 });
 
 attachStoryboard();
+bindExport({read:()=>state.current,pause:transport.pause,offlinePlayer,worker});
 loadProject(can);

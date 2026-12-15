@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { verified, manifest } from './reference.mjs';
+import { playerTemplate } from '../src/export/html.mjs';
 
 const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const shots = JSON.parse(read('evidence/reference/shots.json'));
@@ -9,6 +10,7 @@ const worker = await build({
   entryPoints: ['src/audio/worker.js'], bundle: true, format: 'iife', target: 'es2022', write: false, minify: true,
 });
 const data = {
+  offlinePlayer: await playerTemplate(),
   worker: worker.outputFiles[0].text,
   icons: Object.fromEntries(Object.entries({ can: 'icon-can', cosmetic: 'icon-cream', macbook: 'icon-mac' })
     .map(([id, key]) => [id, 'data:image/jpeg;base64,' + verified(samples[key], '.').toString('base64')])),

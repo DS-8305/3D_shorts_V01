@@ -2,6 +2,17 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S050
+
+[검사 기록과 표본](evidence/export/macbook.md) · [캔과 크림](evidence/export/results.json) · [노트북 세로판과 가로판](evidence/export/delivery.json) · [처리 속도](evidence/export/performance.json)
+
+2026-12-15 KST에 Windows x64, Node 22.23.2, Chrome 158, Intel UHD 630, FFmpeg·FFprobe 8.0.1에서 51개 테스트를 확인했다. S041–S050은 10개다. 실패·생략 0개다.
+
+- `node --test test/plan/05-export.test.mjs`는 경로와 이름, 충돌 방지, 단독 HTML 구성, 소비자 대기, 오디오 길이와 인코더 실패, PNG 설정, 표시 시각과 잘못된 규격을 검사한다. 이전 결과 보존과 동시 제출 제한도 확인한다. 파일 기반 검사는 저장된 결과와 실제 파일의 SHA-256을 대조한다.
+- `npm run check:export`는 캔 9:16과 크림 4:5를 60fps로 출력한다. 오프라인 HTML의 실제 좌우 음향, 90번 역탐색, 첫 장·마지막 장과 포스터 제목·안전선의 차이를 확인한다.
+- `npm run check:delivery`는 로컬 편집기에서 내보내기를 취소하고 재시도한다. 새 폴더에서 HTML·MP4·PNG를 열고 세로·가로 각각 다섯 프레임의 화면과 다섯 효과음의 표본 시각을 대조한다. `npm run check:review`는 별도 서버 없이 HTML·PNG를 다운로드하는 흐름도 확인한다.
+- `npm run benchmark`는 두 설정, 두 장면에 대해 12장씩 출력한다. 4K 120은 처리 속도 표본이다. 4K 전체 영상과 120fps 실시간 재생을 검증하지 않았다. 실제 디스크 고갈은 모의 오류로 대체했다.
+
 ## S040
 
 [초보자 편집 시나리오](evidence/editor/walkthrough.md) · [실행 기록](evidence/editor/results.json) · [저장한 프로젝트](fixtures/projects/editor-example.json) · [마우스 편집](evidence/editor/camera.jpg)

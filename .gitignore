@@ -2,8 +2,13 @@ node_modules/
 .work/
 checks/
 dist/
+exports/
 *.zip
 *.mp4
+!evidence/export/can.mp4
+!evidence/export/cream.mp4
+!evidence/export/notebook.mp4
+!evidence/export/notebook-wide.mp4
 *.f32
 .env*
 *.log

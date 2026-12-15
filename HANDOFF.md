@@ -2,7 +2,7 @@
 
 목표는 여러 종류의 상품을 골라 색상과 브랜드 문구를 바꾸고 3D 쇼핑 쇼츠를 제작하는 로컬 프로그램이다. 공통 기능은 상품 종류와 분리한다. 맥북 M6 Pro 콘셉트 필름 V2는 노트북의 품질 비교 기준이다.
 
-> **3D_shorts_V01** 0.4.0은 캔·크림 용기·노트북의 3D 미리보기, 음악과 효과음, 마우스 카메라 편집, 실행 취소와 JSON 저장을 지원한다. [진행 기록](PROGRESS.md), [사용 안내](README.md), [편집 검증](evidence/editor/walkthrough.md), [설계](ARCHITECTURE.md)를 확인한다. S040까지 구현하고 브라우저에서 첫 편집 흐름을 자동 검사했다. 독립적인 초보자 실사용 검수는 미실시이며 S004·S010·S020도 보류 중이다. 다음 개발 구간은 [S041–S050](docs/superpowers/plans/05-export.md)이다. 아래 복사용 문장은 최초 기획 시점의 예시다.
+> **3D_shorts_V01** 0.5.0은 세 상품을 편집하고 독립 HTML·MP4·PNG로 출력한다. [시작 방법](README.md), [진행 기록](PROGRESS.md), [실제 광고 파일과 검증](evidence/export/macbook.md), [구조](ARCHITECTURE.md)를 확인한다. S050까지 구현 및 자동 검사했다. S004·S010·S020의 사람 판정과 별도의 초보자 실사용 평가는 미실시다. 다음 개발 구간은 [S051–S060](docs/superpowers/plans/06-everyday.md)이다. 아래 복사용 문장은 최초 기획 시점의 예시다.
 
 ## 1. 이전 대화를 모르는 AI가 알아야 할 내용
 

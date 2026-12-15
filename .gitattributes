@@ -3,4 +3,7 @@ reference/v2/** -text
 *.jpg binary
 *.png binary
 *.wav binary
+*.mp4 binary
+evidence/export/*.html -text -diff linguist-generated=true
 preview/*.html -text -diff linguist-generated=true
+*.cmd text eol=crlf

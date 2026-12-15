@@ -20,7 +20,8 @@
     <button id="redo" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행" disabled><svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m5-6H9a6 6 0 0 0-5 9"/></svg></button>
     <input hidden id="file" type="file" accept=".json,application/json">
     <button id="open" aria-label="설정 열기"><svg viewBox="0 0 24 24"><path d="M3 16V5h6l2 2h9v3M2.5 19h17l2-8H5Z"/></svg><span>설정 열기</span></button>
-    <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>JSON 저장</button>
+    <button id="save" aria-label="JSON 저장" title="프로젝트 JSON 저장"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>JSON 저장</span></button>
+    <button id="export" class="primary" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span id="exportLabel">내보내기</span></button>
   </div>
 </header>
 <main>
@@ -153,6 +154,44 @@
     <div id="spec"></div>
   </aside>
 </main>
+<dialog id="exportDialog" aria-labelledby="exportTitle">
+  <div class="boardHead"><h2 id="exportTitle">광고 내보내기</h2><button id="closeExport" aria-label="내보내기 창 닫기">닫기</button></div>
+  <div id="exportBody">
+    <p id="exportSummary"></p>
+    <fieldset id="exportSettings">
+      <legend>저장할 파일</legend>
+      <div class="exportTypes">
+        <label><input type="checkbox" id="fmtHtml" value="html"><strong>HTML</strong>독립 재생</label>
+        <label><input type="checkbox" id="fmtMp4" value="mp4"><strong>MP4</strong>소리 포함 영상</label>
+        <label><input type="checkbox" id="fmtPng" value="png"><strong>PNG</strong>포스터</label>
+      </div>
+      <p id="availability" class="note"></p>
+      <div class="grid thirds">
+        <label>화면비<select id="exportAspect"></select></label>
+        <label>해상도<select id="exportSize"></select></label>
+        <label>영상 FPS<select id="exportFps"></select></label>
+      </div>
+      <div id="posterSettings">
+        <div class="grid thirds">
+          <label>포스터 장면<select id="posterMode"><option value="auto">자동 선택</option><option value="current">현재 장면</option><option value="manual">직접 지정</option></select></label>
+          <label>프레임 번호<input id="posterFrame" type="number" min="0" step="1" value="0" disabled></label>
+          <label>제목<select id="posterTitle"><option value="auto">장면대로</option><option value="on">표시</option><option value="off">숨기기</option></select></label>
+        </div>
+        <label class="guideCheck"><input id="posterGuides" type="checkbox">검토용 PNG에 안전선 표시</label>
+      </div>
+      <label id="folderLabel">저장할 하위 폴더<input id="exportFolder" type="text" placeholder="기본 위치에 저장" maxlength="46"></label>
+      <p id="destination" class="note"></p>
+      <div id="estimateBox"><span id="estimateText">제작 시간 미측정</span><button id="measureExport">시간 측정</button></div>
+    </fieldset>
+    <div id="jobProgress" hidden><progress max="100" id="exportProgress" value="0"></progress></div>
+    <div role="status" id="exportStatus"></div>
+    <div id="exportFiles"></div>
+    <div class="exportActions">
+      <button id="cancelExport" hidden>작업 취소</button>
+      <button id="submitExport" class="primary">내보내기 시작</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="boardDialog" aria-labelledby="boardTitle">
   <div class="boardHead"><h2 id="boardTitle">장면표</h2><span id="boardMeta"></span>
     <button id="closeBoard" aria-label="장면표 닫기" autofocus>닫기</button></div>

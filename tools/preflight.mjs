@@ -1,3 +1,4 @@
+import { ffmpegPath } from '../src/export/media-tools.mjs';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -69,7 +70,7 @@ async function probeBrowser(channels) {
 }
 
 export async function inspectTools({
-  ffmpeg = process.env.FFMPEG_PATH || 'ffmpeg',
+  ffmpeg = ffmpegPath(),
   ffprobe = process.env.FFPROBE_PATH || (dirname(ffmpeg) === '.' ? 'ffprobe' :
     join(dirname(ffmpeg), process.platform === 'win32' ? 'ffprobe.exe' : 'ffprobe')),
   browser = process.env.BROWSER ? [process.env.BROWSER] : ['chrome', 'msedge'],

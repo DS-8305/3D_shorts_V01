@@ -360,3 +360,56 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 @media (max-width:330px) {
   .logo svg { display:none; }
 }
+
+/* Export dialog */
+#save { border-color:#3b3d42; }
+#exportDialog { width:min(510px,94vw); max-height:92dvh; padding:0; color:#f4f5f6;
+  border-radius:16px; border:1px solid #42464c; background:#1b1d20; scrollbar-width:thin; }
+#exportDialog::backdrop { background:#040609ca; }
+#exportDialog .boardHead { padding:14px 22px; }
+#closeExport { margin-left:auto; padding:5px 9px; font-size:13px; color:#c7cbd1; }
+#exportBody { padding:18px 22px 20px; }
+#exportSummary { font-size:14px; font-weight:600; color:var(--green); margin-bottom:18px; overflow-wrap:anywhere; }
+#exportSettings .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:13px 0; }
+#exportSettings select, #exportSettings input[type=number] { height:38px; padding:6px; font-size:13px; }
+.exportTypes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:8px; }
+.exportTypes label { padding:11px; border:1px solid #414349; border-radius:8px; cursor:pointer; }
+.exportTypes label:has(:checked) { border-color:#87b95a; background:#253021; color:#d0dfc3; }
+.exportTypes label:has(:disabled) { opacity:.58; cursor:default; }
+.exportTypes strong { display:block; margin-bottom:5px; color:white; font-size:14px; }
+#exportDialog input[type=checkbox] { margin:2px 0; accent-color:var(--green); width:16px; height:16px; cursor:pointer; }
+.exportTypes input { float:right; }
+#posterSettings { padding:0 0 13px; border-block:1px solid var(--border); }
+.guideCheck, #estimateBox, .exportActions, #exportFiles { display:flex; align-items:center; gap:8px; }
+#folderLabel { margin-top:13px; }
+#exportDialog .note { margin-top:6px; line-height:1.55; overflow-wrap:anywhere; }
+#availability { color:#efc69d; }
+#estimateBox { justify-content:space-between; margin-top:13px; border-radius:7px; padding:10px;
+  background:#141619; font-size:12px; color:#c3c8ce; }
+#measureExport, #exportFiles a, #exportFiles button { border:1px solid #474b50; border-radius:7px; padding:6px 9px; color:var(--green); font:inherit; text-decoration:none; }
+#measureExport:disabled { opacity:.5; }
+#exportStatus:not(:empty) { font-size:13px; margin-top:14px; line-height:1.6; overflow-wrap:anywhere; white-space:pre-line; }
+#exportStatus[data-state=failed] { color:#ffb693; }
+#exportProgress { width:100%; height:10px; accent-color:var(--green); margin-top:15px; }
+#exportFiles { flex-wrap:wrap; font-size:12px; }
+#exportFiles:not(:empty) { margin-top:10px; }
+.exportActions { margin-top:16px; justify-content:flex-end; }
+.exportActions button { padding:9px 16px; }
+#cancelExport { color:#f3bf9d; border-color:#755444; }
+@media (max-width:720px) {
+  #save span, #new { display:none; }
+  #save svg { display:block; }
+  .actions button { padding:7px; font-size:12px; }
+  .actions { gap:3px; }
+}
+@media (max-width:480px) {
+  #exportBody { padding:14px; }
+  #exportDialog .boardHead { padding:10px 14px; }
+  .exportTypes label { padding:7px; font-size:11px; }
+  .exportTypes strong { font-size:12px; }
+  #exportSettings .grid { gap:6px; }
+  #exportSettings select { padding:4px; font-size:12px; }
+  #export svg { display:none; }
+}
+@media (max-width:390px) { #undo, #redo, #open, #save { padding:4px; } }
+@media (max-width:360px) { .logo svg { display:none; } .actions { gap:1px; } }

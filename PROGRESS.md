@@ -6,15 +6,15 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.4.0 · S040까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `7d4d396` |
-| 완료 | **37/100** · S001–003, S005–009, S011–019, S021–040 · S040은 편집 시나리오 자동화 기준 |
+| 기록 기준 | 2026-12-15 KST · 0.5.0 · S050까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `640872b` |
+| 완료 | **47/100** · S001–003, S005–009, S011–019, S021–050 · S040·S050은 자동 시나리오와 실파일 검사 기준 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 테스트 41/41, [편집기 검사](evidence/editor/walkthrough.md), [세 상품의 480개 시간표](evidence/direction/profiles.json), [음향 포함 실시간 재생](evidence/direction/review.md), [V2 비교](evidence/renderer/comparison.json) 통과 |
+| 실제 검사 | 51/51 통과 · [실제 광고 4편](evidence/export/macbook.md) · [세로·가로 비교와 음향](evidence/export/delivery.json) · [FHD와 4K 표본](evidence/export/performance.json) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 세 상품의 3D 연출, 브랜드와 치수, 마우스 카메라 편집, 합성 음악과 효과음, 실행 취소·복구, [프로젝트 저장과 재열기](fixtures/projects/editor-example.json) |
-| 이후 구간 | [S041–S050 · 광고 파일 내보내기](docs/superpowers/plans/05-export.md#s041) 미착수. 작업별 저장 경로와 파일 이름부터 정하고 개별 광고용 HTML·MP4·PNG로 이어진다. |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 세 상품의 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
+| 이후 구간 | [S051–S060](docs/superpowers/plans/06-everyday.md#s051) 미착수. 다음 개발 항목은 S051이다. |
 | 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
@@ -80,16 +80,16 @@
 
 ### 05 · 첫 광고 파일 내보내기
 
-- [ ] [S041](docs/superpowers/plans/05-export.md#s041) 작업별 저장 공간과 파일 이름
-- [ ] [S042](docs/superpowers/plans/05-export.md#s042) 오프라인 단일 HTML 묶기
-- [ ] [S043](docs/superpowers/plans/05-export.md#s043) 정확한 프레임 단위 캡처
-- [ ] [S044](docs/superpowers/plans/05-export.md#s044) MP4 인코딩과 스테레오 합치기
-- [ ] [S045](docs/superpowers/plans/05-export.md#s045) 포스터 프레임 저장
-- [ ] [S046](docs/superpowers/plans/05-export.md#s046) 미디어 실제 규격과 시각 검사
-- [ ] [S047](docs/superpowers/plans/05-export.md#s047) 진행률·취소·완료 처리
-- [ ] [S048](docs/superpowers/plans/05-export.md#s048) 편집기에 내보내기 연결
-- [ ] [S049](docs/superpowers/plans/05-export.md#s049) 고해상도 성능 사전 측정
-- [ ] [S050](docs/superpowers/plans/05-export.md#s050) 맥북 첫 광고 종단 검수
+- [x] [S041](docs/superpowers/plans/05-export.md#s041) 작업별 저장 공간과 파일 이름
+- [x] [S042](docs/superpowers/plans/05-export.md#s042) 오프라인 단일 HTML 묶기
+- [x] [S043](docs/superpowers/plans/05-export.md#s043) 정확한 프레임 단위 캡처
+- [x] [S044](docs/superpowers/plans/05-export.md#s044) MP4 인코딩과 스테레오 합치기
+- [x] [S045](docs/superpowers/plans/05-export.md#s045) 포스터 프레임 저장
+- [x] [S046](docs/superpowers/plans/05-export.md#s046) 미디어 실제 규격과 시각 검사
+- [x] [S047](docs/superpowers/plans/05-export.md#s047) 진행률·취소·완료 처리
+- [x] [S048](docs/superpowers/plans/05-export.md#s048) 편집기에 내보내기 연결
+- [x] [S049](docs/superpowers/plans/05-export.md#s049) 고해상도 성능 사전 측정
+- [x] [S050](docs/superpowers/plans/05-export.md#s050) 맥북 첫 광고 종단 검수
 
 ### 06 · 스마트폰·향수·화장품·음료 캔
 
@@ -157,6 +157,14 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 05 · S041–S050
+
+- `640872b`에서 시작했다. 사용자가 S045에서 S050까지로 범위를 넓혔다. [배포용 편집기](preview/3D_shorts_V01.html)의 SHA-256은 `26ed2de04b11e417905b0e04e9c7f84b62f21dad5aa08ac8d9328256c4761131`다. 버전은 0.5.0이다.
+- 상품 공통으로 독립 HTML·MP4·PNG를 저장한다. Windows [실행 파일](Start-3D-Shorts.cmd) 또는 `npm start`로 로컬 편집기를 열 수 있다. 편집기 HTML을 직접 열면 HTML과 PNG를 다운로드한다. 파일 위치와 사용법은 [README](README.md)에 정리했다.
+- 세로 캔과 4:5 크림, 노트북 세로·가로 4편을 실제 제작했다. 각 5초 60fps 300장, AAC 48kHz 스테레오다. 초기 캔 파일에서 두 색상 태그가 누락되어 FFmpeg 필터에 BT.709를 지정하고 다시 제작했다.
+- `npm test` 51개와 편집기 오프라인 검사, 실제 제작 검사, 속도 표본 측정을 수행했다. 취소·재시도, 한글 경로, 300개 표시 시각, 제목·안전선, 독립 파일 재생, 세로·가로 효과음 확인은 [검사 기록](evidence/export/macbook.md)을 참조한다.
+- 예시 광고 네 세트와 측정값을 저장했다. 사용자 경로와 임시 작업은 Git에서 제외했다. 전체 4K 영상과 실시간 120fps 재생, 독립적인 초보자 평가, 기존 V2 사람 판정은 미실시다. S051 이후는 시작하지 않았다.
 
 ### 2026-12-15 KST · 회차 04 · S031–S040
 

@@ -1,0 +1,201 @@
+{
+  "browser": "158.0.8127.108",
+  "cancelled": true,
+  "singleSubmit": true,
+  "snapshot": true,
+  "previousKept": true,
+  "ads": [
+    {
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "played": true,
+      "isolated": true,
+      "posterMatches": true,
+      "comparisons": [
+        {
+          "index": 0,
+          "cut": "intro",
+          "title": 0,
+          "yaw": 147,
+          "meanError": 3.863
+        },
+        {
+          "index": 90,
+          "cut": "action",
+          "title": 0,
+          "yaw": -27.06,
+          "meanError": 3.701
+        },
+        {
+          "index": 150,
+          "cut": "action",
+          "title": 0,
+          "yaw": 4.38,
+          "meanError": 3.991
+        },
+        {
+          "index": 231,
+          "cut": "hero",
+          "title": 1,
+          "yaw": 0,
+          "meanError": 4.007
+        },
+        {
+          "index": 299,
+          "cut": "hero",
+          "title": 1,
+          "yaw": 0,
+          "meanError": 4.03
+        }
+      ],
+      "audioEvents": [
+        {
+          "type": "hinge",
+          "frame": 61,
+          "lagSamples": 0,
+          "correlation": 0.9767
+        },
+        {
+          "type": "open",
+          "frame": 94,
+          "lagSamples": 0,
+          "correlation": 0.9868
+        },
+        {
+          "type": "boot",
+          "frame": 106,
+          "lagSamples": 0,
+          "correlation": 0.9994
+        },
+        {
+          "type": "key",
+          "frame": 131,
+          "lagSamples": 0,
+          "correlation": 0.9976
+        },
+        {
+          "type": "title",
+          "frame": 151,
+          "lagSamples": 0,
+          "correlation": 0.9999
+        }
+      ],
+      "audioLagFrames": 0,
+      "files": [
+        {
+          "path": "evidence/export/notebook.html",
+          "sha256": "5cbf6112608d0d89dfc53422189177c5c46371b4b265a2ec0282fd30eba20ca3"
+        },
+        {
+          "path": "evidence/export/notebook.png",
+          "sha256": "3dc2c30588af9968aff699db85980dec0b9c8117d2a02933e938e9970f05f657",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "path": "evidence/export/notebook.mp4",
+          "sha256": "974d7f17a4e0ee480c195116006f388a7eb9122361e2027ff562a729a18bccaf",
+          "width": 1080,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "frames": 300,
+      "played": true,
+      "isolated": true,
+      "posterMatches": true,
+      "comparisons": [
+        {
+          "index": 0,
+          "cut": "intro",
+          "title": 0,
+          "yaw": 147,
+          "meanError": 3.85
+        },
+        {
+          "index": 90,
+          "cut": "action",
+          "title": 0,
+          "yaw": -27.06,
+          "meanError": 3.791
+        },
+        {
+          "index": 150,
+          "cut": "action",
+          "title": 0,
+          "yaw": 4.38,
+          "meanError": 4.063
+        },
+        {
+          "index": 231,
+          "cut": "hero",
+          "title": 1,
+          "yaw": 0,
+          "meanError": 3.972
+        },
+        {
+          "index": 299,
+          "cut": "hero",
+          "title": 1,
+          "yaw": 0,
+          "meanError": 3.972
+        }
+      ],
+      "audioEvents": [
+        {
+          "type": "hinge",
+          "frame": 61,
+          "lagSamples": 0,
+          "correlation": 0.9767
+        },
+        {
+          "type": "open",
+          "frame": 94,
+          "lagSamples": 0,
+          "correlation": 0.9868
+        },
+        {
+          "type": "boot",
+          "frame": 106,
+          "lagSamples": 0,
+          "correlation": 0.9994
+        },
+        {
+          "type": "key",
+          "frame": 131,
+          "lagSamples": 0,
+          "correlation": 0.9976
+        },
+        {
+          "type": "title",
+          "frame": 151,
+          "lagSamples": 0,
+          "correlation": 0.9999
+        }
+      ],
+      "audioLagFrames": 0,
+      "files": [
+        {
+          "path": "evidence/export/notebook-wide.html",
+          "sha256": "51299d074fd76381b184ecf4f7dd4144405c0f48442b6b51b51a483abebcb5ce"
+        },
+        {
+          "path": "evidence/export/notebook-wide.png",
+          "sha256": "6d29a4f9abce5b01eca83ed88aec975d025097ae3ffa0d971ec5a23e0b127efe",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "path": "evidence/export/notebook-wide.mp4",
+          "sha256": "7f9db3e37258d85d2aa60dbb3e74319503c0104a342df32d249514c8d1b019e1",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    }
+  ]
+}

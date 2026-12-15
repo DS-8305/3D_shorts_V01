@@ -50,29 +50,29 @@ export function createStudio(canvas, project, quality = 'preview') {
     return size;
   }
 
-  function drawAt(seconds) {
+  function drawAt(seconds, titleOpacity) {
     if (closed) throw new Error('종료한 스튜디오입니다.');
     if (!(Number.isFinite(seconds) && seconds >= 0 && seconds < profile.duration)) {
       throw new RangeError('프로젝트 시간 범위를 확인하세요.');
     }
-    if (!reference) return drawFrame(Math.min(profile.frameCount-1, Math.floor(seconds*profile.fps+1e-8)));
+    if (!reference) return drawFrame(Math.min(profile.frameCount-1, Math.floor(seconds*profile.fps+1e-8)),film,titleOpacity);
     const s = sequence.sample(seconds);
     const interval = { start:sequence.cuts[s.part], end:sequence.cuts[s.part+1] };
     const { other, sign } = shutterRange(s,interval,exposure);
-    return draw(s,sequence.sample(other),sign);
+    return draw(s,sequence.sample(other),sign,titleOpacity);
   }
 
-  function drawFrame(frame, timeline = film) {
+  function drawFrame(frame, timeline = film, titleOpacity) {
     if (closed) throw new Error('종료한 스튜디오입니다.');
     const seconds = timeAt(frame,profile);
-    if (reference) return drawAt(seconds);
+    if (reference) return drawAt(seconds,titleOpacity);
     const s = sampleFilm(timeline,frame);
     const { startFrame:start, endFrame:end } = timeline.cuts[s.part];
     const { other, sign } = shutterRange({t:frame},{start,end},exposure);
-    return draw(s,sampleFilm(timeline,other),sign);
+    return draw(s,sampleFilm(timeline,other),sign,titleOpacity);
   }
 
-  function draw(s,adjacent,sign) {
+  function draw(s,adjacent,sign,titleOpacity) {
     positionCamera(second,adjacent);
     product.apply(s);
     const pose = s;
@@ -87,7 +87,7 @@ export function createStudio(canvas, project, quality = 'preview') {
     lights.draw(camera);
     renderer.render(scene, camera);
     renderLens(context, { lens, camera, second, pose, sign, motion: product.motion?.(s, adjacent) });
-    title.draw(renderer, camera, s.title);
+    title.draw(renderer, camera, titleOpacity ?? s.title);
     return pose;
   }
 

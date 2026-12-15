@@ -166,6 +166,19 @@ try {
   await click('#openBoard');
   assert.ok(await page.locator('#boardDialog').evaluate(d=>d.scrollWidth<=d.clientWidth));
   await click('#closeBoard');
+  await click('#export');
+  assert.ok(await page.isDisabled('#fmtMp4'));
+  assert.ok(await page.locator('#exportDialog').evaluate(d=>d.scrollWidth<=d.clientWidth));
+  await click('#submitExport');
+  await page.locator('#exportStatus[data-state="complete"]').waitFor();
+  for (const type of ['HTML','PNG']) {
+    const event=page.waitForEvent('download');
+    await page.locator('#exportFiles a').filter({hasText:type}).click();
+    const bytes=readFileSync(await (await event).path());
+    if (type==='PNG') assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[1080,1920]);
+    else assert.ok(bytes.includes('벨벳 수분 크림') && !bytes.includes('/*DATA*/'));
+  }
+  await click('#closeExport');
   assert.deepEqual(errors, []);
   console.log('PASS: offline frames, keyboard, profiles, canvas, JSON download/reopen, invalid input, mobile');
 } finally {
