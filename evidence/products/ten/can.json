@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "can",
+    "options": {
+      "widthMm": 66,
+      "depthMm": 66,
+      "heightMm": 145,
+      "color": "#ef9734",
+      "drops": "on"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "유자 스파클링",
+    "wordmark": "YUZU",
+    "tagline": "한 모금에 퍼지는 상큼함",
+    "color": "#ffe188"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "minimal",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

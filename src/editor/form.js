@@ -1,6 +1,8 @@
 import { describeOptions } from './options.js';
 
 const examples={
+  sneaker:['모루','플로우 러너','FLOW','한 걸음 더 가볍게'],
+  car:['루멘','아크 GT','ARC','길 위에 그리는 빛'],
   smartwatch:['리프','리프 액티브','LIFT','손목 위 작은 변화'],
   earbuds:['이음','이음 미니','IEUM','귀를 채우는 한 곡'],
   watch:['윤슬','윤슬 클래식','YUNSEUL','시선이 머무는 시간'],

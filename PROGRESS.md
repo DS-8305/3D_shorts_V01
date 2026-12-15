@@ -6,16 +6,16 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.7.0 · S070까지 구현 및 자동 검사 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `05737e8` |
-| 완료 | **67/100** · S001–003, S005–009, S011–019, S021–070 · S040·S050·S060·S070은 자동 시나리오와 실파일 검사 기준 |
+| 기록 기준 | 2026-12-15 KST · 0.8.0 · S080까지 구현 및 자동 검사 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `a9700d7` |
+| 완료 | **77/100** · S001–003, S005–009, S011–019, S021–080 · S040·S050·S060·S070·S080은 자동 시나리오와 실파일 검사 기준 |
 | 검증 대기 | 사용자 요청으로 **S004** 사람 검수를 연기했다. **S010·S020**은 기술 검사를 통과했고 선행 검수 확정을 기다린다. 독립적인 초보자 실사용 평가는 아직 진행하지 않았다. |
 | 다음 한 가지 | [S004](docs/superpowers/plans/01-baseline.md#s004) 검수 시 [5.06초 키보드 반사](evidence/reference/frames/0607-unfold.jpg)와 [16.25초 제목](evidence/reference/frames/1950-hero.jpg)에 대한 사람의 판정을 이 문서에 기록한다. |
-| 실제 검사 | 71/71 통과 · [기존 5종](evidence/products/five.md) · [새 3종의 영상 7편](evidence/products/eight.md) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) · [시각·영상·효과음 측정](evidence/products/eight.json) |
+| 실제 검사 | 81/81 통과 · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 여덟 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
-| 이후 구간 | [S071–S080](docs/superpowers/plans/08-complex.md#s071) 미착수. 요청 범위는 S070까지다. |
-| 아직 정하지 않은 사항 | 제품 10종의 최종 명단, 실제 작업 시간, 성능 목표, 검수용 PC와 결과 경로 |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사 |
+| 이후 구간 | [S081–S090](docs/superpowers/plans/09-batch.md#s081) 미착수. 요청 범위는 S080까지다. |
+| 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
 ## 기록하는 법
 
@@ -119,16 +119,16 @@
 
 ### 08 · 스니커즈·자동차와 10종 통합
 
-- [ ] [S071](docs/superpowers/plans/08-complex.md#s071) 스니커즈 밑창 윤곽
-- [ ] [S072](docs/superpowers/plans/08-complex.md#s072) 스니커즈 갑피와 안감
-- [ ] [S073](docs/superpowers/plans/08-complex.md#s073) 신발끈과 직물·고무 표현
-- [ ] [S074](docs/superpowers/plans/08-complex.md#s074) 신발 한 켤레 배치와 공개
-- [ ] [S075](docs/superpowers/plans/08-complex.md#s075) 자동차 비례와 차체 곡면
-- [ ] [S076](docs/superpowers/plans/08-complex.md#s076) 자동차 유리와 패널·조명
-- [ ] [S077](docs/superpowers/plans/08-complex.md#s077) 타이어와 차륜 움직임
-- [ ] [S078](docs/superpowers/plans/08-complex.md#s078) 차량 공개와 반사광 이동
-- [ ] [S079](docs/superpowers/plans/08-complex.md#s079) 열 제품의 카탈로그 통합
-- [ ] [S080](docs/superpowers/plans/08-complex.md#s080) 열 제품 통합 품질 검수
+- [x] [S071](docs/superpowers/plans/08-complex.md#s071) 스니커즈 밑창 윤곽
+- [x] [S072](docs/superpowers/plans/08-complex.md#s072) 스니커즈 갑피와 안감
+- [x] [S073](docs/superpowers/plans/08-complex.md#s073) 신발끈과 직물·고무 표현
+- [x] [S074](docs/superpowers/plans/08-complex.md#s074) 신발 한 켤레 배치와 공개
+- [x] [S075](docs/superpowers/plans/08-complex.md#s075) 자동차 비례와 차체 곡면
+- [x] [S076](docs/superpowers/plans/08-complex.md#s076) 자동차 유리와 패널·조명
+- [x] [S077](docs/superpowers/plans/08-complex.md#s077) 타이어와 차륜 움직임
+- [x] [S078](docs/superpowers/plans/08-complex.md#s078) 차량 공개와 반사광 이동
+- [x] [S079](docs/superpowers/plans/08-complex.md#s079) 열 제품의 카탈로그 통합
+- [x] [S080](docs/superpowers/plans/08-complex.md#s080) 열 제품 통합 품질 검수
 
 ### 09 · 여러 버전 일괄 생성
 
@@ -157,6 +157,14 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-15 KST · 회차 08 · S071–S080
+
+- `a9700d7`에서 시작했다. 버전 0.8.0 [배포용 편집기](preview/3D_shorts_V01.html)의 SHA-256은 `e9a616f42738dfd18998f8c0e0534fa44fff3ab0e2efa1e1cf26a606a576bf42`다.
+- [스니커즈](fixtures/projects/sneaker.json)는 좌우 비대칭 밑창, 갑피·안감·혀, 끈과 직물, 한 짝·한 켤레를 지원한다. 길이에 비해 발등이 높은 경우에 끈이 닿던 현상을 보정했다. [콘셉트 자동차](fixtures/projects/car.json)는 차체 단면, 창·실내·패널, 휠, 램프와 반사광을 갖췄다. 주행 거리와 카메라 회전을 분리했다.
+- [카탈로그](fixtures/catalog/index.json)에 총 10종의 상품과 예시 설정을 연결했다. S071–S080의 10개와 전체 81개 검사가 통과했다. 1,600개 조합을 계산하고 390px 화면에서 10종을 저장하고 역순으로 복구했다.
+- [같은 브랜드의 10종 비교](evidence/products/ten.md)에서 4가지 비율의 마무리 컷 40장과 직접 조정한 구도를 대조했다. 실제 출력은 세로 FHD 5초 60fps 10편과 가로 FHD 15초 30fps 자동차 1편이다. 표시 시각 3,450개, 화면 69개와 상품 효과음 24곳을 확인했다. 5초 광고는 이 PC에서 각 34.21~37.52초 걸렸다.
+- Git에 추가한 파일을 임시 설치해 편집기와 V2 2,492프레임, 새 모델 두 개의 HTML·PNG를 확인했다. S004의 사람 판정과 이에 의존하는 S010·S020은 사용자 요청에 따라 대기 중이다. 10종 전체의 4K 120fps 출력을 시험하지 않았다. S081은 시작하지 않았다.
 
 ### 2026-12-15 KST · 회차 07 · S061–S070
 
@@ -248,3 +256,4 @@
 | 2026-12-15 | S028·S030 | 기존 v1의 빈 편집 목록에 컷별 상대 프레임 키를 지원하고 스튜디오에서 장면표 확인 | 길이 변경 중 데이터 유실을 막고 편집한 광고를 직접 검토 | JSON 저장·복구, 범위 경고, 축소판 탐색 |
 | 2026-12-15 | S051–S060 | 상품 전환을 일반 편집 이력에 포함하고 전용 옵션과 카메라 키를 분리 | 상품별 모델과 문구 재사용 요구를 함께 반영 | 5종 전환·실행 취소·JSON·영상·V2 회귀 |
 | 2026-12-15 | S061–S070 | 공통 밴드 곡선과 프레임 기반 시각을 도입하고 20초 120fps FHD 예제 추가 | 상품 8종 지원 및 사용자가 문의한 출력 규격 확인 | 8종 순환·관절·시계·영상 7편·V2 회귀 |
+| 2026-12-15 | S071–S080 | 복수의 바닥 접점과 선택 시 설정을 여는 상품 목록을 도입하고 차량은 1:12로 렌더링 | 신발 두 짝의 그림자와 공통 카메라 범위에 맞춘 차량 촬영 | 10종·4비율·수동 카메라·MP4 11편·V2 회귀 |

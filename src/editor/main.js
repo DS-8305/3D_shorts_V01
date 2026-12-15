@@ -1,16 +1,8 @@
-import smartwatch from '../../fixtures/projects/smartwatch.json';
-import earbuds from '../../fixtures/projects/earbuds.json';
-import watch from '../../fixtures/projects/watch.json';
-import can from '../../fixtures/projects/can.json';
-import cosmetic from '../../fixtures/projects/cosmetic.json';
-import phone from '../../fixtures/projects/phone.json';
-import perfume from '../../fixtures/projects/perfume.json';
 import { switchProduct } from './options.js';
-import { catalog } from '../products/catalog.js';
+import { listTemplates,templateProject } from './gallery.js';
 import * as transport from './transport.js';
 import { attachStoryboard } from './storyboard.js';
 import { createDirectionPanel } from './direction.js';
-import standard from '../../fixtures/projects/mac-default.json';
 import reference from '../../fixtures/projects/mac-reference.json';
 import { createEditorState } from './state.js';
 import { bindFiles } from './project-io.js';
@@ -22,7 +14,7 @@ import { layoutBrand } from '../brand/layout.js';
 import { paintBrand, canvasMetrics } from '../brand/paint.js';
 
 const el = id => document.getElementById(id);
-const { frames, player, icons, worker, offlinePlayer } = JSON.parse(el('data').textContent);
+const { frames, player, icons, worker, offlinePlayer, examples } = JSON.parse(el('data').textContent);
 const captions = {
   satin: '알루미늄 표면', inlay: '상판 로고', ports: '포트 접사',
   unfold: '화면 열림', keys: '키보드 각인', desktop: '앱 실행', spill: '화면 반사광',
@@ -32,9 +24,11 @@ const number = n => n.toLocaleString('ko-KR');
 const pressed = (button, on) => button.setAttribute('aria-pressed', String(on));
 const canvas = el('preview');
 const ctx = canvas.getContext('2d');
+const exampleFor=id=>templateProject(id,examples);
+const can=exampleFor('can');
 let project = structuredClone(can);
 transport.initAudio(worker);
-const defaults = { macbook: standard, v2: reference, can, cosmetic, phone, perfume, smartwatch, earbuds, watch };
+
 const states = {standard:createEditorState(can), v2:createEditorState(reference)};
 const keyOf = p=>p.direction.duration==='v2' ? 'v2' : 'standard';
 let state=states.standard;
@@ -158,6 +152,8 @@ function update(group) {
   for (const button of el('products').children) pressed(button, button.dataset.product === id);
   el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
     : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
+    : id==='sneaker' ? '배치에서 한 짝이나 한 켤레를 고르세요. 브랜드는 안창에 표시됩니다.'
+    : id==='car' ? '차량 동작에서 정차를 고르면 카메라와 조명만 움직입니다.'
     : id==='earbuds' ? '공개 후 설정에서 양쪽 유닛이 돌아가고 케이스가 닫히도록 선택할 수 있습니다.'
     : id==='watch' || id==='smartwatch' ? '시계는 설정한 시작 시각부터 영상 시간에 맞춰 움직입니다.'
     : id === 'phone' ? '브랜드와 문자 로고가 스마트폰 화면에 표시됩니다.'
@@ -215,9 +211,9 @@ function changeProduct(id) {
   const previous=states.standard.current;
   if (id===previous.product.id) return loadProject(previous);
   const next=switchProduct(previous,id);
-  const example=defaults[previous.product.id].brand;
+  const example=exampleFor(previous.product.id).brand;
   const untouched=Object.keys(example).every(k=>example[k]===previous.brand[k]);
-  if (untouched) next.brand=structuredClone(defaults[id].brand);
+  if (untouched) next.brand=exampleFor(id).brand;
   panel.forget(id);
   loadProject(next);
   const note=el('switchNote');
@@ -228,13 +224,17 @@ function changeProduct(id) {
     : '편집한 문구와 스타일을 유지했습니다. 문구 예시로 이 상품에 맞는 내용을 채울 수 있어요.';
 }
 
-for (const [id, item] of Object.entries(catalog)) {
+for (const item of listTemplates()) {
+  const {id}=item;
   const button = document.createElement('button');
   button.dataset.product = id;
+  button.title = item.shots.join(' → ')+' · '+item.unsupported+' 미지원';
   const image = new Image();
   image.alt = '';
+  image.decoding='async';
   image.src = icons[id];
-  button.append(image, item.name);
+  button.setAttribute('aria-label',item.name);
+  button.append(image,id==='watch'?'바늘시계':item.name);
   button.onclick = () => {
     if (id === project.product.id && project.direction.duration !== 'v2') selectView('live');
     else changeProduct(id);
@@ -293,7 +293,7 @@ bindFiles({
 el('recover').onclick=()=>loadProject(state.current,el('seek').valueAsNumber);
 el('new').onclick=()=>{
   panel.forget(project.product.id);
-  loadProject(defaults[project.direction.duration==='v2'?'v2':project.product.id]);
+  loadProject(project.direction.duration==='v2'?reference:exampleFor(project.product.id));
 };
 function restoreHistory(direction) {
   if (el(direction).disabled) return;

@@ -2,12 +2,13 @@
 
 목표는 여러 종류의 상품을 골라 색상과 브랜드 문구를 바꾸고 3D 쇼핑 쇼츠를 제작하는 로컬 프로그램이다. 공통 기능은 상품 종류와 분리한다. 맥북 M6 Pro 콘셉트 필름 V2는 노트북의 품질 비교 기준이다.
 
-> **3D_shorts_V01** 0.7.0은 여덟 상품을 편집하고 독립 HTML·MP4·PNG로 출력한다. [시작 방법](README.md), [진행 기록](PROGRESS.md), [기존 상품 광고 5편](evidence/products/five.md), [시계·이어버드 광고 7편](evidence/products/eight.md), [구조](ARCHITECTURE.md)를 확인한다. S070까지 구현 및 자동 검사했다. S004·S010·S020의 사람 판정과 별도의 초보자 실사용 평가는 미실시다. 다음 개발 구간은 [S071–S080](docs/superpowers/plans/08-complex.md)이다. 아래 복사용 문장은 최초 기획 시점의 예시다.
+> **3D_shorts_V01** 0.8.0은 열 상품을 편집하고 독립 HTML·MP4·PNG로 출력한다. [시작 방법](README.md), [진행 기록](PROGRESS.md), [같은 브랜드의 10종 영상과 설정](evidence/products/ten.md), [구조](ARCHITECTURE.md)를 확인한다. S080까지 구현 및 자동 검사했다. S004·S010·S020의 사람 판정과 별도의 초보자 실사용 평가는 미실시다. 다음 개발 구간은 [S081–S090](docs/superpowers/plans/09-batch.md)이다. 아래 복사용 문장은 최초 기획 시점의 예시다.
 
 ## 1. 이전 대화를 모르는 AI가 알아야 할 내용
 
-- 0.7.0의 여덟 상품은 노트북·스마트폰·향수·크림 용기·음료 캔·스마트워치·이어버드·아날로그 시계다. 카탈로그와 편집 옵션은 [상품 설정](src/products/catalog.js)에서 관리한다. 새 상품에 맞지 않는 옵션과 카메라 키는 이전 상품에만 남기고 실행 취소로 복구한다. 일반 광고와 V2의 이력은 구분한다.
-- [20초 120fps 시계 설정](fixtures/projects/watch-20s-120.json)은 세로 FHD 2,400프레임이다. `npm run check:wearables -- --checked-in`으로 새 영상 7편을 검사한다. 옵션 없이 실행하면 영상도 다시 만든다. [측정 기록](evidence/products/eight.json)에 제품 전환 후 자원 수, 경첩과 밴드의 간격, 프레임별 화면 비교와 효과음 수치를 남겼다.
+- 0.8.0의 열 상품은 노트북·스마트폰·향수·크림 용기·음료 캔·스마트워치·이어버드·아날로그 시계·스니커즈·콘셉트 자동차다. 카탈로그와 편집 옵션은 [상품 설정](src/products/catalog.js)에서 관리한다. 새 상품에 맞지 않는 옵션과 카메라 키는 이전 상품에만 남기고 실행 취소로 복구한다. 일반 광고와 V2의 이력은 구분한다.
+- [카탈로그 색인](fixtures/catalog/index.json)은 ID와 예시 설정, 추천 장면, 미지원 동작을 연결한다. `npm run check:catalog -- --checked-in`으로 [실제 출력물](evidence/products/ten/report.json)을 재검사한다. `npm run check:catalog`는 MP4 11편을 다시 만든다. S080의 검사용 출력 스크립트는 개발용이다. 편집기의 여러 버전 일괄 생성은 S081 이후 범위다.
+- [20초 120fps 시계 설정](fixtures/projects/watch-20s-120.json)은 세로 FHD 2,400프레임이다. `npm run check:wearables -- --checked-in`으로 S070 영상 7편을 검사한다. 옵션 없이 실행하면 영상도 다시 만든다. [측정 기록](evidence/products/eight.json)에 제품 전환 후 자원 수, 경첩과 밴드의 간격, 프레임별 화면 비교와 효과음 수치를 남겼다.
 - 기존 5종의 5초 MP4와 대표 이미지의 재현 명령은 `npm run check:products`다. 보관한 MP4의 장면 비교는 `npm run check:videos`로 한다. [비교표](evidence/products/five.md)에 설정 JSON, 전용 옵션, 미지원 동작을 기록했다. 상세페이지 사진에서 자동으로 새 형상을 생성하는 기능은 구현되지 않았다.
 
 - V2는 Three.js 코드로 맥북이 열리고 부팅되고 앱이 실행되는 모습을 그린다. 원본은 120fps, 2,492프레임, 10컷이다. 기준 자료는 [V2 식별 정보](ARCHITECTURE.md#v2)에 있다.

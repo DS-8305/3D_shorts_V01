@@ -30,7 +30,7 @@ export function compileFilm(project, product = describeProduct(project.product))
     const minDistance=cut.detail ? 4 : 4+box.max.distanceTo(box.min)*.5;
     Object.assign(cut,{ target, bounds, minDistance, opened, hold, lower, fullTurn:duration>=15, locked:false });
     const variation=(seedFor(seed,id)/4294967296-.5)*8;
-    const config={ ...cut, profile, variation, speed:look.speed, heroAngle:product.heroAngle };
+    const config={ ...cut, profile, variation, speed:look.speed, heroAngle:product.heroAngle,heroYaw:product.heroYaw,orbits:product.orbits };
     cut.keys=makeMove(cut.move,target,config,bounds);
     cut.automatic=cut.keys;
     if (action==='open' || action==='flip' || (id==='action' && product.sustained)) opened=true;

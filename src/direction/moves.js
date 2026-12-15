@@ -17,7 +17,7 @@ export function makeMove(kind, anchor, cut, bounds) {
   // the full target width on tall formats, even at the end of the push.
   const macroDist=span/(2*Math.tan(lens*Math.PI/360)*Math.min(1,profile.width/profile.height));
   const dist = cut.detail ? Math.max(5.4,macroDist) : cut.minDistance;
-  const orbit = {
+  const orbit = cut.orbits?.[id] || {
     action:cut.action==='reveal' ? [-24,10,29,12]
       : ['wind','illuminate'].includes(cut.action) ? [44,-14,14,6]
       : cut.action==='flip' ? [13,-9,6,4] : cut.action==='lift' ? [-40,8,13,25] : [-39,6,20,heroAngle+3],
@@ -25,7 +25,7 @@ export function makeMove(kind, anchor, cut, bounds) {
     orbit:[42,-29,heroAngle+2,heroAngle],
   }[id] || [-32,30,17,10];
   function key(end) {
-    let yaw=anchor.yaw ?? 0, el=anchor.el ?? heroAngle, fov=lens, distance=dist, roll=0;
+    let yaw=anchor.yaw ?? (hero ? cut.heroYaw ?? 0 : 0), el=anchor.el ?? heroAngle, fov=lens, distance=dist, roll=0;
     if (kind==='orbit') {
       yaw=orbit[end]+variation*(end ? .5 : 1);
       el=orbit[2+end];

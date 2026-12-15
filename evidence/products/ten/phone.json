@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "phone",
+    "options": {
+      "widthMm": 74,
+      "depthMm": 8.2,
+      "heightMm": 156,
+      "color": "#6597c1",
+      "cornerMm": 10
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "프리즘 폰",
+    "wordmark": "PRISM",
+    "tagline": "빛을 담는 새로운 시선",
+    "color": "#9edfff"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "future",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

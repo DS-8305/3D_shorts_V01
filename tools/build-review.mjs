@@ -7,14 +7,17 @@ const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const shots = JSON.parse(read('evidence/reference/shots.json'));
 const products = JSON.parse(read('evidence/products/results.json'));
 const wearables = JSON.parse(read('evidence/products/eight.json'));
+const templates=JSON.parse(read('fixtures/catalog/index.json'));
+const icons=JSON.parse(read('evidence/products/ten/icons.json'));
 const worker = await build({
   entryPoints: ['src/audio/worker.js'], bundle: true, format: 'iife', target: 'es2022', write: false, minify: true,
 });
 const data = {
   offlinePlayer: await playerTemplate(),
+  examples:Object.fromEntries(templates.map(({example})=>[example,read('fixtures/projects/'+example+'.json')])),
   worker: worker.outputFiles[0].text,
-  icons: Object.fromEntries([...products.details,...wearables.images].filter(i=>i.file.startsWith('icon-')).map(i=>[
-    i.file.slice(5,-4),'data:image/jpeg;base64,'+verified({...i,path:i.file},'evidence/products').toString('base64'),
+  icons: Object.fromEntries([...products.details,...wearables.images,...icons].filter(i=>i.file.startsWith('icon-')).map(i=>[
+    i.file.slice(5,-4),'data:image/jpeg;base64,'+verified({...i,path:i.file},icons.includes(i)?'evidence/products/ten':'evidence/products').toString('base64'),
   ])),
   frames: shots.frames.map(f => ({
     name: f.name, frame: f.frame, seconds: f.seconds,

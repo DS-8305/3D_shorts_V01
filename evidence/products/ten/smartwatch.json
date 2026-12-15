@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "smartwatch",
+    "options": {
+      "widthMm": 41,
+      "heightMm": 46,
+      "depthMm": 11,
+      "bandMm": 164,
+      "color": "#9dabb6",
+      "bandColor": "#274952",
+      "dialColor": "#51e1c2",
+      "face": "rings",
+      "startTime": "10:08:53"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "페이스 워치",
+    "wordmark": "PACE",
+    "tagline": "손목에서 시작하는 하루",
+    "color": "#83f2d6"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "future",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

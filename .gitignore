@@ -21,6 +21,17 @@ exports/
 !evidence/products/watch-9x16.mp4
 !evidence/products/watch-16x9.mp4
 !evidence/products/watch-20s-120.mp4
+!evidence/products/ten/can.mp4
+!evidence/products/ten/cosmetic.mp4
+!evidence/products/ten/macbook.mp4
+!evidence/products/ten/phone.mp4
+!evidence/products/ten/perfume.mp4
+!evidence/products/ten/smartwatch.mp4
+!evidence/products/ten/earbuds.mp4
+!evidence/products/ten/watch.mp4
+!evidence/products/ten/sneaker.mp4
+!evidence/products/ten/car.mp4
+!evidence/products/ten/car-wide.mp4
 *.f32
 .env*
 *.log

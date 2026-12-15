@@ -1,3 +1,5 @@
+import {carShots} from '../presets/car.js';
+import {sneakerShots} from '../presets/sneaker.js';
 import { wearableShots } from '../presets/wearables.js';
 import { productOptions } from './catalog.js';
 import { phoneSize } from './phone/body.js';
@@ -84,6 +86,8 @@ const definitions = {
 };
 
 export function describeProduct({ id, options }) {
+  if (id==='car') return carShots(options);
+  if (id==='sneaker') return sneakerShots(options);
   if (['smartwatch','earbuds','watch'].includes(id)) return wearableShots(id,{...productOptions(id),...options});
   if (!Object.hasOwn(definitions,id)) throw new RangeError('촬영 정보가 없는 상품 · ' + id);
   return definitions[id](options.widthMm/10, options.heightMm/10, options.depthMm/10, options);

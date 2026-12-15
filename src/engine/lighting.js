@@ -2,7 +2,7 @@ import * as T from 'three';
 import { disposeTree } from './context.js';
 import { reflectCamera } from './framing.js';
 import { pass } from './pass.js';
-import { floorShader } from './floor.js';
+import { floorShader,contactFloor } from './floor.js';
 
 export function footprint(bounds) {
   const origin = bounds.getCenter(new T.Vector3());
@@ -27,7 +27,12 @@ export function lightStudio(context, look, bounds) {
     mode: {value:look.mode ?? (look.backdrop ? 1 : 0)}, keyLight:u.keyLight, lightTint:u.lightTint,
     backdrop: { value: new T.Vector3(...(look.backdrop || [0,0,0])) },
   };
-  const floor = pass(floorShader, vars);
+  if (look.contacts) {
+    vars.patches={value:Array.from({length:5},()=>new T.Vector4())};
+    vars.axes={value:Array.from({length:5},()=>new T.Vector2())};
+    vars.patchCount={value:0};
+  }
+  const floor = pass(look.contacts?contactFloor:floorShader, vars);
   const scale = quality === 'preview' ? 0.34 : 0.5;
   let reflecting = false;
   return {
@@ -54,6 +59,14 @@ export function lightStudio(context, look, bounds) {
       }
     },
     draw(camera,angle=0) {
+      if (look.contacts) {
+        const patches=look.contacts();
+        vars.patchCount.value=patches.length;
+        patches.forEach(([x,z,l,w,a],i)=>{
+          vars.patches.value[i].set(x,z,l,w);
+          vars.axes.value[i].set(Math.cos(a),Math.sin(a));
+        });
+      }
       vars.baseAngle.value=angle;
       vars.fH.value = Math.tan(camera.fov * Math.PI / 360);
       renderer.render(floor, camera);

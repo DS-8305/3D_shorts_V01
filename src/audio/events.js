@@ -44,6 +44,10 @@ export function composeEffects(film,rate=48000) {
     const pan=frame%2 ? -.34 : .34;
     switch(type) {
       case 'cut': if (frame!==0) sweep(sample,.29,.097,pan); break;
+      case 'swish': sweep(sample,.49,.13,-.29); break;
+      case 'land': click(sample,.09,111,.14); break;
+      case 'ignition': s.pluck(sample,71+shift,.19,.21,.26); break;
+      case 'glide': sweep(sample,.68,.116,.21); break;
       case 'unseal': click(sample,0,309,.21); sweep(sample,.20,.09,0); break;
       case 'leftBud': case 'rightBud': {
         const left=type==='leftBud';

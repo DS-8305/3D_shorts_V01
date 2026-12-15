@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sneaker",
+    "file": "icon-sneaker.jpg",
+    "sha256": "93c5a8b07be2534e594a96ab3548b523e686c15a2c304f8fb48e3a3d4158119c"
+  },
+  {
+    "id": "car",
+    "file": "icon-car.jpg",
+    "sha256": "1f00d7deef1cb309e07e33d52901be30f92be6994d5eeb2e49ea1d6104f5394c"
+  }
+]

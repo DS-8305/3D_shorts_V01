@@ -2,6 +2,19 @@
 
 [실행 순서](README.md) · [진행 기록](PROGRESS.md) · [원본 V2 재현](evidence/reference/tests.json) · [기준 장면](evidence/reference/shots.json) · [프로젝트 비교](evidence/projects.json)
 
+## S080
+
+[상품별 영상·설정·40개 화면과 제한 사항](evidence/products/ten.md) · [전체 측정 기록](evidence/products/ten/report.json) · [편집기](evidence/products/ten/editor.jpg)
+
+2026-12-15 KST · 0.8.0 · Windows x64, Node.js 22.23.2, Chrome 158, Intel UHD 630, FFmpeg·FFprobe 8.0.1. S071–S080 10개, 전체 81개 통과. 실패와 생략은 0개다.
+
+- `node --test test/plan/08-complex.test.mjs`로 신발의 밑창·갑피와 끈, 차체·유리·차축·회전량, 설정과 동작을 검사했다. 길이·폭·높이·밑창 두께를 각 3종씩 선택하고 좌우 2종을 적용한 162개 조건에서 교차하는 끈마다 양쪽 121개 표본을 서로 대조했다. 최저 표본 여유는 약 0.20mm다. 전체 상품의 카메라 시간표는 10종 × 4비율 × 2크기 × 4프레임률 × 5길이로 1,600개다. 20초와 30초에서 캔·크림·스마트폰·향수는 분리 대신 회전 컷과 안내 문구를 제공한다.
+- `npm run check:review`에서 PC와 모바일의 상품 버튼, 10종 설정 저장과 역순 재열기, 전용 옵션, 실행 취소와 재실행, 20초 120fps 예시와 V2 재생을 확인했다. `npm run check:editor`는 카메라 조작, 재생과 탐색, 음량, 새 세션, 모바일 검사다.
+- `npm run check:catalog -- --stills`는 10종의 마무리 컷을 네 비율로 촬영한다. 같은 프레임에 자동 구도와 수동 키를 적용하고 실제 정점을 투영해 경계를 확인한다. 최소 안전 여백은 각각 9.85px와 15.55px였다. [자동차 흑백 배경](evidence/products/ten/car-light.jpg)과 [스니커즈 안감·직조 접사](evidence/products/ten/sneaker-detail.jpg)도 확인했다.
+- `npm run check:catalog`는 11개 영상을 새로 출력한다. 이번에는 `node test/flows/catalog-media.mjs`에 상품을 나눠 지정하고 `npm run check:catalog -- --verify --reuse-photos`로 직전에 찍은 사진을 재사용했다. `npm run check:catalog -- --checked-in`으로 보관본을 검사할 수 있다. 실제 MP4 69개 시점과 새 렌더의 축소본을 대조한 RGB 평균 절대 오차는 최대 4.1486으로 기준 5 미만이다.
+- 상품 효과음 24개는 같은 시작 시각에서 두 채널을 대조했다. 처음 100ms에 음량이 작은 회전·이동음 4종은 300ms 구간, 짧은 효과음은 100ms 구간을 썼다. 기준 상관계수 0.65를 유지했고 최저값은 0.94016이었다.
+- Git에 추가한 파일만 임시 설치해 양쪽 모델의 HTML과 PNG, 독립 편집기 재빌드, V2 2,492프레임과 기준 시점 11개를 대조했다. V2 최대 평균 절대 오차는 0.008420, 단일 채널 최대 차이는 6이었다.
+
 ## S070
 
 [시계와 이어버드의 7개 광고](evidence/products/eight.md) · [실제 MP4에서 뽑은 20초 광고 장면](evidence/products/decoded-watch-20s.jpg) · [측정 기록과 SHA-256](evidence/products/eight.json) · [편집기](evidence/products/wearable-editor.jpg)

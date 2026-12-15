@@ -55,3 +55,22 @@ void main(){
  c+=grain*.008;
  gl_FragColor=vec4(c,1.);
 }`;
+
+// Several moving contact patches use local ellipse axes on the floor plane.
+// Keep the original V2 shader byte-for-byte for models with one footprint.
+export const contactFloor=`
+uniform vec4 patches[5];
+uniform vec2 axes[5];
+uniform int patchCount;
+`+floorShader.replace('   c*=contact;',`
+   vec2 ground=cameraPosition.xz-cameraPosition.y*ray.xz/ray.y;
+   float nearest=20.;
+   for(int i=0;i<5;i++){
+     if(i>=patchCount)break;
+     vec2 a=axes[i],delta=ground-patches[i].xy;
+     vec2 local=mat2(a.x,a.y,-a.y,a.x)*delta;
+     nearest=min(nearest,length(local/patches[i].zw));
+   }
+   contact=mix(.93,1.,smoothstep(-1.,5.,edge))*mix(.165,1.,smoothstep(.61,1.43,nearest));
+   edge=(nearest-1.)*11.;
+   c*=contact;`);

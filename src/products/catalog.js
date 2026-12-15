@@ -36,6 +36,13 @@ export const catalog={
     select('band','밴드 재질','metal',{metal:'금속 링크',leather:'가죽'}),
     tint('bandColor','가죽 색상','#643724'),tint('dialColor','다이얼 색상','#103a37'),
     select('movement','바늘 동작','sweep',{sweep:'연속 이동',tick:'초 단위'}),clock('10:09:31')]},
+  sneaker:{name:'스니커즈',options:[
+    number('lengthMm','길이',275,230,310),number('widthMm','발볼',105,92,118),number('heightMm','높이',113,95,135),
+    number('soleMm','밑창 두께',32,24,38),color('#dce7df'),tint('accentColor','포인트 색상','#ff642e'),
+    tint('laceColor','끈 색상','#ffb68d'),{...select('pairs','배치','pair',{single:'한 짝',pair:'한 켤레'}),optional:false}]},
+  car:{name:'자동차',options:[
+    number('lengthMm','전장',4560,4100,4900),number('widthMm','전폭',1910,1750,2110),number('heightMm','전고',1390,1300,1550),
+    color('#317d9a'),tint('rimColor','휠 색상','#aebdc7'),{...select('drive','차량 동작','roll',{roll:'전진 후 정지',park:'정차'}),optional:false}]},
 };
 
 export function describeOptions(id) {

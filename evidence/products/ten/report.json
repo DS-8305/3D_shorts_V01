@@ -1,0 +1,1976 @@
+{
+  "photos": [
+    {
+      "id": "can",
+      "file": "can-16x9.jpg",
+      "sha256": "4947850f5c1143118263526df7ad7b04f3751fa8b45c2dcf3ad23abe4859f974",
+      "aspect": "16:9",
+      "margin": 9.86,
+      "customMargin": 31.26,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "can",
+      "file": "can-9x16.jpg",
+      "sha256": "ac9db0dd550d5ca0114fd91c8c6b1422bf7a05fcf7c7db68a3c2fa59bf7fca40",
+      "aspect": "9:16",
+      "margin": 28.45,
+      "customMargin": 65.69,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "can",
+      "file": "can-1x1.jpg",
+      "sha256": "f64854d304d49c77dd15d698b8922a716bee0c068b403c5b3a16ea67406fdfac",
+      "aspect": "1:1",
+      "margin": 15.99,
+      "customMargin": 37.99,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "can",
+      "file": "can-4x5.jpg",
+      "sha256": "1aa11614a6e9ed64be6f74e817e6c7e91d3f8bcd31eb20a041830eaa14020f91",
+      "aspect": "4:5",
+      "margin": 19.99,
+      "customMargin": 47.48,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic-16x9.jpg",
+      "sha256": "70d228b0e53a3e53c75ab58118436c125f567fd1b203b46acca1831f5101b8df",
+      "aspect": "16:9",
+      "margin": 96.85,
+      "customMargin": 68.52,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic-9x16.jpg",
+      "sha256": "bcc183dca972efaa6c916d614f5f89374a8b3bcf96807f388d024a21399b9821",
+      "aspect": "9:16",
+      "margin": 64.46,
+      "customMargin": 133.42,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic-1x1.jpg",
+      "sha256": "a848fb709c823074b003175911c8f009e1b29107bf7e582498d7e5395850dbcc",
+      "aspect": "1:1",
+      "margin": 28.36,
+      "customMargin": 65.55,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic-4x5.jpg",
+      "sha256": "c707d073ca9a2f5bc0dc90d752c66e6480b3457fd78917d94f36f4c039b07e95",
+      "aspect": "4:5",
+      "margin": 35.45,
+      "customMargin": 81.94,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "macbook",
+      "file": "macbook-16x9.jpg",
+      "sha256": "dea2851bcae00e0c624965d1603163e8ce178314ec389bc0b82beae72da43268",
+      "aspect": "16:9",
+      "margin": 67.67,
+      "customMargin": 15.55,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "macbook",
+      "file": "macbook-9x16.jpg",
+      "sha256": "965c2074fc2b9c392e36ec88d57644414fc5a41acf3fd3ad07a93101e98ca441",
+      "aspect": "9:16",
+      "margin": 32.96,
+      "customMargin": 48.57,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "macbook",
+      "file": "macbook-1x1.jpg",
+      "sha256": "a53e7d791109652172111a01f828c5c80b7f03316c9b1bcf04d6141a23483202",
+      "aspect": "1:1",
+      "margin": 22.32,
+      "customMargin": 37.3,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "macbook",
+      "file": "macbook-4x5.jpg",
+      "sha256": "5b3a7e198b078fdb938a4a5257cb7069b582d1cb2cc102fed4352fdcee894678",
+      "aspect": "4:5",
+      "margin": 33.15,
+      "customMargin": 53.57,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "phone",
+      "file": "phone-16x9.jpg",
+      "sha256": "c965d2dfa9d901e863d4f6cd45fd36cbec03095430eaf0ab54901b70ef6d59d2",
+      "aspect": "16:9",
+      "margin": 19.68,
+      "customMargin": 33.43,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "phone",
+      "file": "phone-9x16.jpg",
+      "sha256": "60452f20817cfd80ff7df4b68b937d673a700020d6d4e777e2f2c93af3122b5d",
+      "aspect": "9:16",
+      "margin": 12.22,
+      "customMargin": 33.27,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "phone",
+      "file": "phone-1x1.jpg",
+      "sha256": "fc532666db373f68070d0c9ed25c2440d7dd0ae2af484b5c2ca7cc5248068da0",
+      "aspect": "1:1",
+      "margin": 9.85,
+      "customMargin": 25.13,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "phone",
+      "file": "phone-4x5.jpg",
+      "sha256": "b6bb06b688ace05e552cc1e0fca3766b00a99835c092fc46b8cbf628b907f75c",
+      "aspect": "4:5",
+      "margin": 12.32,
+      "customMargin": 31.42,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "perfume",
+      "file": "perfume-16x9.jpg",
+      "sha256": "9c53bcb647f316b3ef39ab18ef69fa691570bbce1565d0894e655847bf514b95",
+      "aspect": "16:9",
+      "margin": 17.32,
+      "customMargin": 43.41,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "perfume",
+      "file": "perfume-9x16.jpg",
+      "sha256": "eddf5f511083093a0226952dc524e8494859382ced264c4c2f3ec5716f3dda9b",
+      "aspect": "9:16",
+      "margin": 30.74,
+      "customMargin": 74.34,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "perfume",
+      "file": "perfume-1x1.jpg",
+      "sha256": "28d5753fe0963a62cf46a847e3283f1a732a839c0bc6d9b9f6f295f46b357c61",
+      "aspect": "1:1",
+      "margin": 18.01,
+      "customMargin": 44.17,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "perfume",
+      "file": "perfume-4x5.jpg",
+      "sha256": "17eacb81ede86df823a887889888e33aa31a443bad92d2c9e57dc5f34b1e47ba",
+      "aspect": "4:5",
+      "margin": 22.51,
+      "customMargin": 55.21,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch-16x9.jpg",
+      "sha256": "519c9f063db5fd04c73986cb4f794e5a8ae803b2f637d4946649a421dd8d9856",
+      "aspect": "16:9",
+      "margin": 67.15,
+      "customMargin": 85.64,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch-9x16.jpg",
+      "sha256": "ae09218d37a6002ab30dc56b46a9b3ae3c3dd592f4c4e2ad8851a7f98469ef16",
+      "aspect": "9:16",
+      "margin": 78.49,
+      "customMargin": 93.4,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch-1x1.jpg",
+      "sha256": "7cefd51a87454cd4766fff8cdfa32de4cbab778b7b15ceceaf83cba0a40a21a3",
+      "aspect": "1:1",
+      "margin": 53.54,
+      "customMargin": 65.69,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch-4x5.jpg",
+      "sha256": "5fcb3c516143fcc5d1bdcbd7759edd628c2b8c1483acc6d5665d140fd1d5982f",
+      "aspect": "4:5",
+      "margin": 66.92,
+      "customMargin": 82.11,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds-16x9.jpg",
+      "sha256": "eea5ddad7c846f5d5b8083c6460cfbdf0d7525e092eba35fb99d742f5beca00a",
+      "aspect": "16:9",
+      "margin": 25.9,
+      "customMargin": 46.41,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds-9x16.jpg",
+      "sha256": "2b1c8ddf285a9d029d1e62677292d10598d914b2ec0a278fb78eb0ced1048812",
+      "aspect": "9:16",
+      "margin": 44.23,
+      "customMargin": 79.65,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds-1x1.jpg",
+      "sha256": "7db01653ff1401c4def1d1888d8e613bb1595af5895761e1eae95309c811d4d5",
+      "aspect": "1:1",
+      "margin": 26.24,
+      "customMargin": 47.16,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds-4x5.jpg",
+      "sha256": "2fa3e790c0f8e44d7a080e9ed444cb454bc5d1bcdccfb7d0f71751e6d9b905e9",
+      "aspect": "4:5",
+      "margin": 32.8,
+      "customMargin": 58.95,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "watch",
+      "file": "watch-16x9.jpg",
+      "sha256": "821e388f55c83ca58a77fddd0d86df2e8cf2b424e0583e798b30592d1969bcfe",
+      "aspect": "16:9",
+      "margin": 61.93,
+      "customMargin": 81.46,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "watch",
+      "file": "watch-9x16.jpg",
+      "sha256": "4384518125690c360ebf08a87ace4d01fd8523413db517a9628e6df07fb7075d",
+      "aspect": "9:16",
+      "margin": 76.52,
+      "customMargin": 92.93,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "watch",
+      "file": "watch-1x1.jpg",
+      "sha256": "e9575d6c1285ab8c13b5edbd475c96069bdda4ac88c2ad6488c347a943544f26",
+      "aspect": "1:1",
+      "margin": 51.71,
+      "customMargin": 64.39,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "watch",
+      "file": "watch-4x5.jpg",
+      "sha256": "366463f96687e726548fba2cfcbc5bb74a8d01cc6229704c962fe54a9af78b10",
+      "aspect": "4:5",
+      "margin": 64.63,
+      "customMargin": 80.49,
+      "changed": true,
+      "seek": true,
+      "frame": 230,
+      "autoYaw": 0,
+      "manualYaw": 14
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-16x9.jpg",
+      "sha256": "a655c37b59a2cef1940fa13b4a7847522ab1a2acf158c1e8dd9d78ec122c5222",
+      "aspect": "16:9",
+      "margin": 128.27,
+      "customMargin": 96.15,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 6,
+      "pairGap": 64.43
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-9x16.jpg",
+      "sha256": "d4403072fa920d7052fe75bbb2fc2ef08eeb00c033842da4eb94497eddc0050d",
+      "aspect": "9:16",
+      "margin": 91.33,
+      "customMargin": 112.29,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 6,
+      "pairGap": 102.62
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-1x1.jpg",
+      "sha256": "4b799e2c9e5f6fe0836566184aef176c12615553ffe2f841c8d11a4f201d156e",
+      "aspect": "1:1",
+      "margin": 69.29,
+      "customMargin": 87.46,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 6,
+      "pairGap": 72.67
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-4x5.jpg",
+      "sha256": "264258ff75609dc84e1ce9c3db9975fde76866bcccb0e8275064421a3e1c144e",
+      "aspect": "4:5",
+      "margin": 86.61,
+      "customMargin": 109.33,
+      "changed": true,
+      "seek": true,
+      "frame": 231,
+      "autoYaw": 0,
+      "manualYaw": 6,
+      "pairGap": 90.84
+    },
+    {
+      "id": "car",
+      "file": "car-16x9.jpg",
+      "sha256": "bdb8dbd3bfa1d31ca21b4845280c5b9382fac5572919c4f1d2c0231799bddc13",
+      "aspect": "16:9",
+      "margin": 61.81,
+      "customMargin": 91.93,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 30,
+      "manualYaw": 44
+    },
+    {
+      "id": "car",
+      "file": "car-9x16.jpg",
+      "sha256": "1ee92f38c230f5e3205af84a5577732bc8e3cd649f5b9720ca2bdca8d8d67218",
+      "aspect": "9:16",
+      "margin": 66.67,
+      "customMargin": 90.64,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 30,
+      "manualYaw": 44
+    },
+    {
+      "id": "car",
+      "file": "car-1x1.jpg",
+      "sha256": "7d611a505a43e02a037e05858b9f18759c6382aa0b82a81ee66c17ed46e29ba3",
+      "aspect": "1:1",
+      "margin": 64.46,
+      "customMargin": 92.14,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 30,
+      "manualYaw": 44
+    },
+    {
+      "id": "car",
+      "file": "car-4x5.jpg",
+      "sha256": "feade3829c8682d0945e0cfa7471b93145c75f2f70b0f0e171c7efb4a1389083",
+      "aspect": "4:5",
+      "margin": 65.47,
+      "customMargin": 91.48,
+      "changed": true,
+      "seek": true,
+      "frame": 234,
+      "autoYaw": 30,
+      "manualYaw": 44
+    }
+  ],
+  "sheets": [
+    {
+      "id": "can",
+      "file": "icon-can.jpg",
+      "sha256": "08f0a46c570bd5e2dcd68ffb52b3e88865fe560c76c52d9cfbfbecfb48d84a16"
+    },
+    {
+      "id": "can",
+      "file": "can-motion.jpg",
+      "sha256": "f60c072f8bb1405a7faa3431979d882e6a15435d42970590615598ae3402e201"
+    },
+    {
+      "id": "can",
+      "file": "edit-can.jpg",
+      "sha256": "0852237ef31ce7aeba0f0a1c30a30c1bf867bb564be360b150f3c41b910092f2"
+    },
+    {
+      "id": "cosmetic",
+      "file": "icon-cosmetic.jpg",
+      "sha256": "0976e2ad4a97aac8c2081b2097936eb7edf7854ee487f58a732d4b845abeec30"
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic-motion.jpg",
+      "sha256": "a7ab0730cbd61f93914f7e80d09f360f8a928a18a45acde6333b28ad9e8e5563"
+    },
+    {
+      "id": "cosmetic",
+      "file": "edit-cosmetic.jpg",
+      "sha256": "3f3b9f6fa8aa8931cc13bec47de4063b71e9ff50dcbf0f60e965b044ead27ce6"
+    },
+    {
+      "id": "macbook",
+      "file": "icon-macbook.jpg",
+      "sha256": "e5dbe6a0aa811a61d6535c40877234cfba6a0d45335a766e6868f672cdc05d75"
+    },
+    {
+      "id": "macbook",
+      "file": "macbook-motion.jpg",
+      "sha256": "f18d4fea00a8b787296b39e3937f949d5b3a9aa671fcfc0786443f63e4277b75"
+    },
+    {
+      "id": "macbook",
+      "file": "edit-macbook.jpg",
+      "sha256": "b3e48cbc76ca193089ef1632965a72722fc42089d672d83ecdf4b6633e21a6a6"
+    },
+    {
+      "id": "phone",
+      "file": "icon-phone.jpg",
+      "sha256": "96f4ca0d8fd0343b59b03718a815eee10c0034b6b24167bf0dedbbca65c8423d"
+    },
+    {
+      "id": "phone",
+      "file": "phone-motion.jpg",
+      "sha256": "3f40df9ca077cfbe5d4e50a2c5608b76cd148e4084c40e8f5976e74eb38ffc02"
+    },
+    {
+      "id": "phone",
+      "file": "edit-phone.jpg",
+      "sha256": "c704af83a73f6961e616c5d70403b78ca30ba6e4035efe3efa7bbf8ec8b7774f"
+    },
+    {
+      "id": "perfume",
+      "file": "icon-perfume.jpg",
+      "sha256": "c9beb486bf834fca7968186967bdbf1417bbc54b95f8aa65004fe065fc5656b8"
+    },
+    {
+      "id": "perfume",
+      "file": "perfume-motion.jpg",
+      "sha256": "3759146ae994ae4771ded825406203765b100596ced55f5a32c0dc4e2a2a82ff"
+    },
+    {
+      "id": "perfume",
+      "file": "edit-perfume.jpg",
+      "sha256": "35ac61e559bf1352a6d2bd7be3e4f9d5c9b2e8e1b88cde123764cbb4338ecbfd"
+    },
+    {
+      "id": "smartwatch",
+      "file": "icon-smartwatch.jpg",
+      "sha256": "412b8cc15dac39a8a6f35fe8e0ad5efd37410ba5dab9b10daf03811da1ec2676"
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch-motion.jpg",
+      "sha256": "c7b8b7be740ce78831c22bfe4451d13d7697379e2fd890fcec948eff276b1f9d"
+    },
+    {
+      "id": "smartwatch",
+      "file": "edit-smartwatch.jpg",
+      "sha256": "40eb70ae8113fe3dcff1dedb9a9629b4480f802a8675945dac73d23279d4185a"
+    },
+    {
+      "id": "earbuds",
+      "file": "icon-earbuds.jpg",
+      "sha256": "9106e39eb80b8f1e63c309448413163855d792de8d78b083bcb5b753541b09fe"
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds-motion.jpg",
+      "sha256": "26b5191c3ff55f16c9c5dfbc60f29abc07203e1c6d0cd610e5877fdffa5b78c7"
+    },
+    {
+      "id": "earbuds",
+      "file": "edit-earbuds.jpg",
+      "sha256": "11aece9cf16b9022662c6c16a57c0a77492160573c39c9baf6d1422f086d9224"
+    },
+    {
+      "id": "watch",
+      "file": "icon-watch.jpg",
+      "sha256": "acd9001d0f1a596001ed96e5c1c31b334fa5ed22622b452c5f89a3274becc9dd"
+    },
+    {
+      "id": "watch",
+      "file": "watch-motion.jpg",
+      "sha256": "71882c262162f4ee2ae9625af4511c644ce155264e6499729aa1759237bb47a4"
+    },
+    {
+      "id": "watch",
+      "file": "edit-watch.jpg",
+      "sha256": "4a1ee2f9393f55cca7e8bef91d3c1ab41f962fa5954570bf36043faea388ecd3"
+    },
+    {
+      "id": "sneaker",
+      "file": "icon-sneaker.jpg",
+      "sha256": "93c5a8b07be2534e594a96ab3548b523e686c15a2c304f8fb48e3a3d4158119c"
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-motion.jpg",
+      "sha256": "b5a117dcf123b1a18f998c78464243931c01d676a69f351a7c31ca18dc2c26c1"
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-views.jpg",
+      "sha256": "e39305c9c1a0a6d193efc61a43b0d2dcb95d3c56c78a0f16b7f060af0dc087aa"
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker-detail.jpg",
+      "sha256": "95129af507d709624c883d58d7ee4b5da001e238835d7402227caa385b207129"
+    },
+    {
+      "id": "sneaker",
+      "file": "edit-sneaker.jpg",
+      "sha256": "18627e0ea23d2c9ae93f406237f7aae43dd73519de70faaa0bd2a2e358a9c63e"
+    },
+    {
+      "id": "car",
+      "file": "icon-car.jpg",
+      "sha256": "1f00d7deef1cb309e07e33d52901be30f92be6994d5eeb2e49ea1d6104f5394c"
+    },
+    {
+      "id": "car",
+      "file": "car-motion.jpg",
+      "sha256": "37bd14d12dd401e12de35bed7207cee4c01949918aca2397087738dcefdcaa0b",
+      "fullShots": [
+        {
+          "ratio": "9:16",
+          "duration": 5,
+          "margin": 88.54
+        },
+        {
+          "ratio": "16:9",
+          "duration": 15,
+          "margin": 143.3
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "file": "car-views.jpg",
+      "sha256": "e3af046720953a486b5f4af4ac214cc5265c7475aa0b85dec45a2a1bab4b4253"
+    },
+    {
+      "id": "car",
+      "file": "car-detail.jpg",
+      "sha256": "6702f4bbae4dbe063c8a926a973e866bd3c469a51a1e8cec6ef88816e00e2f4e"
+    },
+    {
+      "id": "car",
+      "file": "car-light.jpg",
+      "sha256": "5206f8d5fdf5fa0b2b2ca388fcb405de5939a3142f80c662163481b338bafec4"
+    },
+    {
+      "id": "car",
+      "file": "edit-car.jpg",
+      "sha256": "3f22aaffd6fd4ce84e11149d65d19305a78ac34b2dcea5305dc12af56f5f4d4a"
+    },
+    {
+      "file": "ratios-1.jpg",
+      "sha256": "2677410095d9d3419584be52f1290288ef12c15c0fe3a9ba59c78da62d876fc4"
+    },
+    {
+      "file": "ratios-2.jpg",
+      "sha256": "89c9a5165a46f88d23a2dc81fbd43172ed396a3ff2b6b063a5d7abbba864800f"
+    },
+    {
+      "file": "edits.jpg",
+      "sha256": "2f92bd04ff6d6a0c37ddc733fd7e670e676a7cbcecb612343609239c8917b4f6"
+    },
+    {
+      "file": "decoded-wide.jpg",
+      "sha256": "b80c5a1ed2857deb7abe6f8efa43bcf8ee56b4a2a107fc9acd7730d1b144e423"
+    },
+    {
+      "file": "decoded-1.jpg",
+      "sha256": "885738eeb3adadecce11b53df3882054249c191b81986b9df546c204dd00899e"
+    },
+    {
+      "file": "decoded-2.jpg",
+      "sha256": "e28512d951e73d32fbbcdaec7b86fcce1986efb11cca7698b8e11c3277e33b2b"
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "projects": [
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "can",
+        "options": {
+          "widthMm": 66,
+          "depthMm": 66,
+          "heightMm": 145,
+          "color": "#ef9734",
+          "drops": "on"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "유자 스파클링",
+        "wordmark": "YUZU",
+        "tagline": "한 모금에 퍼지는 상큼함",
+        "color": "#ffe188"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "minimal",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "cosmetic",
+        "options": {
+          "widthMm": 84,
+          "depthMm": 84,
+          "heightMm": 67,
+          "color": "#c9adcf",
+          "finish": "metal"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "벨벳 수분 크림",
+        "wordmark": "DEW",
+        "tagline": "손끝에서 녹는 촉촉함",
+        "color": "#e4d3ff"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "minimal",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "macbook",
+        "options": {
+          "widthMm": 320,
+          "depthMm": 222,
+          "heightMm": 17.25,
+          "color": "#444852"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "슬림 노트북",
+        "tagline": "집중하는 순간을 가볍게",
+        "wordmark": "NOTE",
+        "color": "#8DD4FF"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "minimal",
+        "background": "black",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "phone",
+        "options": {
+          "widthMm": 74,
+          "depthMm": 8.2,
+          "heightMm": 156,
+          "color": "#6597c1",
+          "cornerMm": 10
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "프리즘 폰",
+        "wordmark": "PRISM",
+        "tagline": "빛을 담는 새로운 시선",
+        "color": "#9edfff"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "future",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "perfume",
+        "options": {
+          "widthMm": 78,
+          "depthMm": 58,
+          "heightMm": 118,
+          "color": "#e49055",
+          "fill": 68
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "오 드 뉘",
+        "wordmark": "NUIT",
+        "tagline": "저녁 공기에 남은 잔향",
+        "color": "#ffe2ba"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "luxury",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "ambient",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "smartwatch",
+        "options": {
+          "widthMm": 41,
+          "heightMm": 46,
+          "depthMm": 11,
+          "bandMm": 164,
+          "color": "#9dabb6",
+          "bandColor": "#274952",
+          "dialColor": "#51e1c2",
+          "face": "rings",
+          "startTime": "10:08:53"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "페이스 워치",
+        "wordmark": "PACE",
+        "tagline": "손목에서 시작하는 하루",
+        "color": "#83f2d6"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "future",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "earbuds",
+        "options": {
+          "widthMm": 64,
+          "depthMm": 39,
+          "heightMm": 38,
+          "color": "#c5cbe7",
+          "openingDeg": 106,
+          "leftColor": "#edefff",
+          "rightColor": "#edefff",
+          "caseMode": "show"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "에어 버즈",
+        "wordmark": "AIR",
+        "tagline": "두 귀에 담은 여유",
+        "color": "#d9cbff"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "minimal",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "watch",
+        "options": {
+          "widthMm": 42,
+          "heightMm": 42,
+          "depthMm": 11,
+          "color": "#c59b63",
+          "bandMm": 164,
+          "band": "metal",
+          "bandColor": "#643724",
+          "dialColor": "#103a37",
+          "movement": "sweep",
+          "startTime": "10:09:31"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "클래식 워치",
+        "wordmark": "TIME",
+        "tagline": "시간을 새기는 손끝",
+        "color": "#ffdfa4"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "luxury",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "ambient",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "sneaker",
+        "options": {
+          "lengthMm": 275,
+          "widthMm": 105,
+          "heightMm": 113,
+          "soleMm": 32,
+          "color": "#dce7df",
+          "accentColor": "#ff642e",
+          "laceColor": "#ffb68d",
+          "pairs": "pair"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "플로우 러너",
+        "wordmark": "FLOW",
+        "tagline": "발끝부터 가벼운 리듬",
+        "color": "#ffc9a4"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "minimal",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    },
+    {
+      "schemaVersion": 1,
+      "product": {
+        "id": "car",
+        "options": {
+          "lengthMm": 4560,
+          "widthMm": 1910,
+          "heightMm": 1390,
+          "color": "#317d9a",
+          "rimColor": "#aebdc7",
+          "drive": "roll"
+        }
+      },
+      "brand": {
+        "name": "MORU",
+        "productName": "루센트 GT",
+        "wordmark": "LUCENT",
+        "tagline": "빛을 따라 흐르는 곡선",
+        "color": "#9ce5ff"
+      },
+      "direction": {
+        "duration": 5,
+        "style": "future",
+        "background": "gradient",
+        "overrides": []
+      },
+      "audio": {
+        "track": "pulse",
+        "musicGain": 0.65,
+        "fxGain": 0.8,
+        "muted": false
+      },
+      "output": {
+        "aspect": "9:16",
+        "size": "fhd",
+        "fps": 60,
+        "formats": [
+          "html",
+          "mp4",
+          "png"
+        ]
+      },
+      "seed": 20261214
+    }
+  ],
+  "movies": [
+    {
+      "id": "can",
+      "file": "can.mp4",
+      "sha256": "65825ef2865c46534339d16df1d4e732d5abaf51607a0c7051ac3bec86e8dc64",
+      "aspect": "9:16",
+      "renderSeconds": 35.28,
+      "bytes": 6590458,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "turn",
+          "frame": 94,
+          "windowMs": 300,
+          "correlation": 0.98149
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.9044
+        },
+        {
+          "index": 69,
+          "mae": 4.0156
+        },
+        {
+          "index": 89,
+          "mae": 4.0794
+        },
+        {
+          "index": 105,
+          "mae": 4.148
+        },
+        {
+          "index": 129,
+          "mae": 4.1486
+        },
+        {
+          "index": 299,
+          "mae": 4.0765
+        }
+      ]
+    },
+    {
+      "id": "cosmetic",
+      "file": "cosmetic.mp4",
+      "sha256": "2226ee820d7e5ea5c1e6a2f31de5e4b628aa70250d065341d99ae38aa07cb72f",
+      "aspect": "9:16",
+      "renderSeconds": 35.23,
+      "bytes": 5359118,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "lift",
+          "frame": 94,
+          "windowMs": 100,
+          "correlation": 0.98966
+        },
+        {
+          "type": "lower",
+          "frame": 147,
+          "windowMs": 100,
+          "correlation": 0.99218
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.908
+        },
+        {
+          "index": 69,
+          "mae": 3.8685
+        },
+        {
+          "index": 89,
+          "mae": 3.8702
+        },
+        {
+          "index": 105,
+          "mae": 3.8676
+        },
+        {
+          "index": 129,
+          "mae": 3.9018
+        },
+        {
+          "index": 299,
+          "mae": 3.8613
+        }
+      ]
+    },
+    {
+      "id": "macbook",
+      "file": "macbook.mp4",
+      "sha256": "c57bb4925d130054cdea6684d2492b4e058b4cfed820b7a7afd903245915c1c8",
+      "aspect": "9:16",
+      "renderSeconds": 34.69,
+      "bytes": 6185354,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "hinge",
+          "frame": 61,
+          "windowMs": 100,
+          "correlation": 0.97831
+        },
+        {
+          "type": "open",
+          "frame": 94,
+          "windowMs": 100,
+          "correlation": 0.98835
+        },
+        {
+          "type": "boot",
+          "frame": 106,
+          "windowMs": 100,
+          "correlation": 0.9993
+        },
+        {
+          "type": "key",
+          "frame": 131,
+          "windowMs": 100,
+          "correlation": 0.99737
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.629
+        },
+        {
+          "index": 69,
+          "mae": 3.3911
+        },
+        {
+          "index": 89,
+          "mae": 3.4653
+        },
+        {
+          "index": 105,
+          "mae": 3.4269
+        },
+        {
+          "index": 129,
+          "mae": 3.6047
+        },
+        {
+          "index": 299,
+          "mae": 3.8105
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "file": "phone.mp4",
+      "sha256": "72930448ca6179d02c7f8a08b87798ee6ea4fbb4a160a36c6fbff65d4381809c",
+      "aspect": "9:16",
+      "renderSeconds": 34.69,
+      "bytes": 7148608,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "flip",
+          "frame": 87,
+          "windowMs": 300,
+          "correlation": 0.97316
+        },
+        {
+          "type": "wake",
+          "frame": 118,
+          "windowMs": 100,
+          "correlation": 0.99999
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.9015
+        },
+        {
+          "index": 56,
+          "mae": 3.664
+        },
+        {
+          "index": 82,
+          "mae": 3.9029
+        },
+        {
+          "index": 101,
+          "mae": 3.8487
+        },
+        {
+          "index": 130,
+          "mae": 3.9698
+        },
+        {
+          "index": 299,
+          "mae": 4.0499
+        }
+      ]
+    },
+    {
+      "id": "perfume",
+      "file": "perfume.mp4",
+      "sha256": "1b45dc7498f743f406a3b2999dab7109822213317ee15c5de6b6e5f33af9f6e1",
+      "aspect": "9:16",
+      "renderSeconds": 34.99,
+      "bytes": 5816404,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "lift",
+          "frame": 103,
+          "windowMs": 100,
+          "correlation": 0.96027
+        },
+        {
+          "type": "lower",
+          "frame": 146,
+          "windowMs": 100,
+          "correlation": 0.99437
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.7452
+        },
+        {
+          "index": 83,
+          "mae": 3.6992
+        },
+        {
+          "index": 100,
+          "mae": 3.5875
+        },
+        {
+          "index": 113,
+          "mae": 3.6849
+        },
+        {
+          "index": 131,
+          "mae": 3.7163
+        },
+        {
+          "index": 299,
+          "mae": 3.7209
+        }
+      ]
+    },
+    {
+      "id": "smartwatch",
+      "file": "smartwatch.mp4",
+      "sha256": "0488351cc906e2049ac29fc7fac26172e111f178528fe601e5df2c2576f2ab46",
+      "aspect": "9:16",
+      "renderSeconds": 34.32,
+      "bytes": 6408782,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "crown",
+          "frame": 63,
+          "windowMs": 100,
+          "correlation": 0.97174
+        },
+        {
+          "type": "pulseLight",
+          "frame": 98,
+          "windowMs": 100,
+          "correlation": 0.99999
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.9554
+        },
+        {
+          "index": 56,
+          "mae": 3.8346
+        },
+        {
+          "index": 82,
+          "mae": 3.8395
+        },
+        {
+          "index": 101,
+          "mae": 4.0441
+        },
+        {
+          "index": 130,
+          "mae": 3.9846
+        },
+        {
+          "index": 299,
+          "mae": 4.1461
+        }
+      ]
+    },
+    {
+      "id": "earbuds",
+      "file": "earbuds.mp4",
+      "sha256": "d14ac4fba4c91ebf93d8d724e20c18e95a729373b83a633b853b6c5f0ae873e6",
+      "aspect": "9:16",
+      "renderSeconds": 34.21,
+      "bytes": 5826992,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "unseal",
+          "frame": 55,
+          "windowMs": 100,
+          "correlation": 0.98175
+        },
+        {
+          "type": "leftBud",
+          "frame": 78,
+          "windowMs": 100,
+          "correlation": 0.99971
+        },
+        {
+          "type": "rightBud",
+          "frame": 99,
+          "windowMs": 100,
+          "correlation": 0.99946
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.8183
+        },
+        {
+          "index": 69,
+          "mae": 3.8132
+        },
+        {
+          "index": 89,
+          "mae": 3.7964
+        },
+        {
+          "index": 105,
+          "mae": 3.8404
+        },
+        {
+          "index": 129,
+          "mae": 3.7608
+        },
+        {
+          "index": 299,
+          "mae": 3.8746
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "file": "watch.mp4",
+      "sha256": "aa33d6eed4997bd620a01d343966d65b36018ed7e59440978c710cad5b89a4a2",
+      "aspect": "9:16",
+      "renderSeconds": 37.52,
+      "bytes": 8886654,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "wind",
+          "frame": 90,
+          "windowMs": 100,
+          "correlation": 0.94207
+        },
+        {
+          "type": "escapement",
+          "frame": 108,
+          "windowMs": 100,
+          "correlation": 0.97711
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 4.0962
+        },
+        {
+          "index": 83,
+          "mae": 4.0194
+        },
+        {
+          "index": 100,
+          "mae": 3.8654
+        },
+        {
+          "index": 113,
+          "mae": 3.9752
+        },
+        {
+          "index": 131,
+          "mae": 4.0931
+        },
+        {
+          "index": 299,
+          "mae": 4.0975
+        }
+      ]
+    },
+    {
+      "id": "sneaker",
+      "file": "sneaker.mp4",
+      "sha256": "64da3f15ddd3dba32a9995c5a1376cbf52c705715386ec4ed1747581f110bac1",
+      "aspect": "9:16",
+      "renderSeconds": 35.53,
+      "bytes": 7271556,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "swish",
+          "frame": 70,
+          "windowMs": 300,
+          "correlation": 0.95519
+        },
+        {
+          "type": "land",
+          "frame": 132,
+          "windowMs": 100,
+          "correlation": 0.97294
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.7996
+        },
+        {
+          "index": 69,
+          "mae": 3.8813
+        },
+        {
+          "index": 89,
+          "mae": 3.8812
+        },
+        {
+          "index": 105,
+          "mae": 3.8837
+        },
+        {
+          "index": 129,
+          "mae": 3.9086
+        },
+        {
+          "index": 299,
+          "mae": 3.9417
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "file": "car.mp4",
+      "sha256": "a2435cb69296c75eade15564c2b75bdde0f4b5c3af56da3520b1f3cd25908204",
+      "aspect": "9:16",
+      "renderSeconds": 35.84,
+      "bytes": 6042025,
+      "ok": true,
+      "issues": [],
+      "width": 1080,
+      "height": 1920,
+      "frames": 300,
+      "fps": 60,
+      "timestamps": 300,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 5,
+      "audioSeconds": 5,
+      "cues": [
+        {
+          "type": "ignition",
+          "frame": 57,
+          "windowMs": 100,
+          "correlation": 0.999
+        },
+        {
+          "type": "glide",
+          "frame": 83,
+          "windowMs": 300,
+          "correlation": 0.98337
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.7877
+        },
+        {
+          "index": 56,
+          "mae": 3.7071
+        },
+        {
+          "index": 82,
+          "mae": 3.7335
+        },
+        {
+          "index": 101,
+          "mae": 3.8384
+        },
+        {
+          "index": 130,
+          "mae": 3.7714
+        },
+        {
+          "index": 299,
+          "mae": 3.9407
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "file": "car-wide.mp4",
+      "sha256": "0976d9b521fc41c674078085fc1e20c5c2fe34fc6b431db65d6d3dc731b84d9e",
+      "aspect": "16:9",
+      "renderSeconds": 52.13,
+      "bytes": 15751875,
+      "ok": true,
+      "issues": [],
+      "width": 1920,
+      "height": 1080,
+      "frames": 450,
+      "fps": 30,
+      "timestamps": 450,
+      "video": "h264",
+      "pixelFormat": "yuv420p",
+      "color": "bt709",
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "audio": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "videoSeconds": 15,
+      "audioSeconds": 15,
+      "cues": [
+        {
+          "type": "ignition",
+          "frame": 115,
+          "windowMs": 100,
+          "correlation": 1
+        },
+        {
+          "type": "glide",
+          "frame": 148,
+          "windowMs": 300,
+          "correlation": 0.94016
+        }
+      ],
+      "comparisons": [
+        {
+          "index": 0,
+          "mae": 3.8219
+        },
+        {
+          "index": 24,
+          "mae": 3.834
+        },
+        {
+          "index": 68,
+          "mae": 3.8242
+        },
+        {
+          "index": 113,
+          "mae": 3.8296
+        },
+        {
+          "index": 165,
+          "mae": 3.8404
+        },
+        {
+          "index": 229,
+          "mae": 3.827
+        },
+        {
+          "index": 283,
+          "mae": 3.7883
+        },
+        {
+          "index": 387,
+          "mae": 3.7501
+        },
+        {
+          "index": 449,
+          "mae": 3.8894
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "can.json",
+      "sha256": "29ef83f602b14ae318c87961bc7bd529c34b23696fb441dae995fbb2db900e96"
+    },
+    {
+      "file": "cosmetic.json",
+      "sha256": "c7baee07025f1910b0d4e57be2a1d749dd330cfd0b31f76e4957105352eb1f42"
+    },
+    {
+      "file": "macbook.json",
+      "sha256": "ec667f4147618b74ac870ac0ae65f8e713e183dc496847bfb1fbd9e2be930ad7"
+    },
+    {
+      "file": "phone.json",
+      "sha256": "51d0433087a507ac275b01db18e9421e82203d1fb184d2aef60b5af34c8a4289"
+    },
+    {
+      "file": "perfume.json",
+      "sha256": "31389f35c403559750874b23454f490b6e45ca2d289f0b2d6cac78ed17e9e405"
+    },
+    {
+      "file": "smartwatch.json",
+      "sha256": "25d3d3d12a45d05e2452235a8a9990d59bacec153bdf14bfe00287632dc5e555"
+    },
+    {
+      "file": "earbuds.json",
+      "sha256": "b859cc4c0dae4cab986585d7c83cd7c051c427ff21232481c008ee1711a4d812"
+    },
+    {
+      "file": "watch.json",
+      "sha256": "b5ad34dc651bda3a9605c1cf73b84979130a6f5eb7a57c8ad849878584e679ac"
+    },
+    {
+      "file": "sneaker.json",
+      "sha256": "c9397b178a0b0262e8e3135a4ff8a4212569f00b1df68e3507f59d1cc688a253"
+    },
+    {
+      "file": "car.json",
+      "sha256": "6c12aad2ab8837e2ec49baebbe2497ad4eec6c6b6cc4d815477fc85a79d495fc"
+    },
+    {
+      "file": "car-wide.json",
+      "sha256": "97c5cd27b5ad79db80d6fbfb1605a4398baa10bfe187e1f5f734cd2a5bf3fa5d"
+    }
+  ]
+}

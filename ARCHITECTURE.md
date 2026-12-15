@@ -170,7 +170,15 @@
 - [케이스](src/products/earbuds/hinge.js)는 덮개 피벗과 유닛의 출발점·도착점을 계산한다. [동작](src/products/earbuds/actions.js)은 개방, 왼쪽·오른쪽 인출, 선택적 역순 복귀와 닫힘을 한 컷에 배치한다. 왼쪽과 오른쪽의 색상과 각인은 독립적으로 처리한다.
 - [추천 촬영 지점](src/presets/wearables.js)에 크라운과 문자판, 밴드 연결부, 경첩, 유닛을 등록한다. [효과음](src/audio/events.js)과 화면은 같은 프레임 시간표를 참조한다. [검사](test/flows/eight-products.mjs)는 8종 전환, [파일 대조](test/flows/wearable-verify.mjs)는 영상과 소리를 확인한다. [출력 사례](evidence/products/eight.md)에 제약과 재현 방법을 기록했다.
 
-## 제품 10종 초안
+## 스니커즈와 콘셉트 자동차 · S071–S080
+
+- [공통 곡면](src/products/shared/surface.js)은 두 매개 변수로 표면을 나누고 좌우 면의 삼각형 순서를 정한다. [밑창](src/products/sneaker/sole.js)과 [갑피](src/products/sneaker/upper.js)가 같은 테두리 좌표를 사용한다. [끈](src/products/sneaker/laces.js) 경로는 구멍 위치를 공유하고 교차 위치에서 높이 차를 둔다. [직조 무늬](src/products/sneaker/fabric.js)는 물체에 고정하고 픽셀 변화율에 따라 줄인다.
+- [차체](src/products/car/body.js)는 입력한 mm 치수를 1:12로 축소해 스튜디오의 cm 좌표에 맞춘다. 차축과 타이어 반경으로 휠 아치를 계산한다. [유리](src/products/car/glazing.js), [도장과 램프](src/products/car/trim.js), [바퀴](src/products/car/wheels.js)는 같은 기준점을 쓴다. 회전각은 각 차륜의 로컬 축에서 부호를 정하고 주행 거리를 반경으로 나눈 값이다.
+- [바닥](src/engine/floor.js)은 신발과 차륜의 현재 위치를 받아 그림자를 그린다. 다른 모델과 V2는 기존 바닥 렌더링을 사용한다. [스니커즈](src/presets/sneaker.js)와 [자동차](src/presets/car.js)의 촬영 위치와 동작은 제품별 치수에 맞춰 정한다.
+- [상품 목록](fixtures/catalog/index.json)은 예시 경로와 추천 장면, 미지원 동작, 검사용 브랜드 문구를 연결한다. [편집기](src/editor/gallery.js)는 오프라인 HTML에 포함한 예시 중 선택한 설정을 파싱한다. 상품을 선택할 때 해당 3D 모델과 텍스처를 생성한다. 모든 상품의 코드와 축소판은 HTML에 들어 있다.
+- [카탈로그 검사](test/flows/catalog.mjs)는 제품별로 한 프로젝트씩 일반 내보내기를 호출한다. [10종 결과와 제약](evidence/products/ten.md)에서 같은 제품의 비율별 구도와 카메라 편집 전후를 확인할 수 있다.
+
+## 제품 10종
 
 | ID | 제품 | 가장 중요한 표현 | 카드 |
 | --- | --- | --- | --- |
@@ -182,7 +190,7 @@
 | `smartwatch` | 스마트워치 | 점등과 밴드 곡률 | S061–062 |
 | `earbuds` | 무선 이어버드와 케이스 | 좌우 형상과 순차 인출 | S063–065 |
 | `watch` | 아날로그 시계 | 눈금, 바늘, 링크와 가죽 밴드 | S066–068 |
-| `sneaker` | 스니커즈 | 곡면과 직물, 끈, 좌우 한 켤레 | S071–074 |
+| `sneaker` | 스니커즈 | 곡면과 직물, 끈, 한 짝·한 켤레 | S071–074 |
 | `car` | 콘셉트 자동차 | 차체 곡면, 유리, 조명, 바퀴 | S075–078 |
 
 모든 제품을 같은 시간과 품질로 완성할 수 있다고 가정하지 않는다. S050에서 실제 제작 비용과 우선순위를 재평가한다. 제품을 바꿀 때는 해당 카드와 비교 기준, 카탈로그 예제, 테스트 행렬을 함께 조정한다.

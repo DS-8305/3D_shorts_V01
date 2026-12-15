@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "sneaker",
+    "options": {
+      "lengthMm": 275,
+      "widthMm": 105,
+      "heightMm": 113,
+      "soleMm": 32,
+      "color": "#dce7df",
+      "accentColor": "#ff642e",
+      "laceColor": "#ffb68d",
+      "pairs": "pair"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "플로우 러너",
+    "wordmark": "FLOW",
+    "tagline": "발끝부터 가벼운 리듬",
+    "color": "#ffc9a4"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "minimal",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

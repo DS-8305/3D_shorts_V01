@@ -20,7 +20,8 @@ try {
   const label = selector => page.locator(selector).innerText();
   const click = selector => page.locator(selector).click();
   assert.equal(await page.isVisible('#live'), true);
-  assert.equal(await page.locator('#products button').count(),8);
+  assert.equal(await page.locator('#products button').count(),10);
+  assert.deepEqual(await page.locator('#products button').evaluateAll(items=>items.filter(b=>b.scrollWidth>b.clientWidth).map(b=>b.textContent)),[]);
   assert.ok(await page.locator('#products img').evaluateAll(images=>images.every(i=>i.naturalWidth>0)));
   assert.equal(await page.inputValue('#name'), 'LUMO');
   assert.match(await label('#spec'), /1080 × 1920.*300/);
@@ -226,7 +227,7 @@ try {
   await page.locator('#drops').waitFor();
   assert.deepEqual(JSON.parse(await saveConfig()),JSON.parse(roundTrip));
   await checkWearableEditor(page,saveConfig,open);
-  console.log('PASS eight products, undo, redo, dedicated controls and re-open');
+  console.log('PASS ten products, undo, redo, dedicated controls and re-open');
   assert.deepEqual(errors, []);
   console.log('PASS: offline frames, keyboard, profiles, canvas, JSON download/reopen, invalid input, mobile');
 } finally {

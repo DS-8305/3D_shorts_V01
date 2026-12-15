@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "earbuds",
+    "options": {
+      "widthMm": 64,
+      "depthMm": 39,
+      "heightMm": 38,
+      "color": "#c5cbe7",
+      "openingDeg": 106,
+      "leftColor": "#edefff",
+      "rightColor": "#edefff",
+      "caseMode": "show"
+    }
+  },
+  "brand": {
+    "name": "MORU",
+    "productName": "에어 버즈",
+    "wordmark": "AIR",
+    "tagline": "두 귀에 담은 여유",
+    "color": "#d9cbff"
+  },
+  "direction": {
+    "duration": 5,
+    "style": "minimal",
+    "background": "gradient",
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "output": {
+    "aspect": "9:16",
+    "size": "fhd",
+    "fps": 60,
+    "formats": [
+      "html",
+      "mp4",
+      "png"
+    ]
+  },
+  "seed": 20261214
+}

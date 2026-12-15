@@ -1,3 +1,5 @@
+import {sampleCar} from '../products/car/actions.js';
+import {sampleSneaker} from '../products/sneaker/actions.js';
 import { sampleSmartwatch } from '../products/smartwatch/actions.js';
 import { sampleEarbuds } from '../products/earbuds/actions.js';
 import { samplePhone } from '../products/phone/actions.js';
@@ -21,6 +23,8 @@ export function sampleAction(action, phase, product, {opened,hold,lower,fullTurn
   const angle = fullTurn ? -2*Math.PI*(1-smooth(0,.76,phase))
     : -1.86*(1-smooth(0,.87,phase))+.24*Math.sin(Math.PI*phase);
   let pose={};
+  if (has('cruise')) pose=sampleCar(product.car,action==='cruise'?phase:Number(Boolean(opened)),product.drive);
+  if (has('stride')) pose={shoes:sampleSneaker(product.shoeOptions,action==='stride'?phase:Number(Boolean(opened)))};
   if (has('illuminate')) pose=sampleSmartwatch(action==='illuminate'?smooth(.21,.77,phase):Number(Boolean(opened)));
   if (has('wind')) pose={crown:-Math.PI*1.65*(action==='wind'?smooth(.13,.84,phase):Number(Boolean(opened)))};
   if (has('reveal')) pose=sampleEarbuds(action==='reveal'?phase:Number(Boolean(opened)),product.caseMode);
