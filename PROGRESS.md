@@ -6,14 +6,14 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-16 KST · 0.12.0 · 사진 쇼츠 자동 구성 5항목 구현, 인수 보류 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `28630d2` |
+| 기록 기준 | 2026-12-17 KST · 0.13.0 · 투명 립 틴트 구현과 실제 상세페이지 사진 시험, 인수 보류 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `4593df1` |
 | 완료 | **94/100** · S001–003, S005–009, S011–019, S021–093, S095–097, S099 |
 | 검증 대기 | 요청으로 연기한 S004와 연계된 S010·S020, S094 사람 검토, S098 신규 사용자 확인, S100 최종 판정 |
 | 다음 한 가지 | 사람 검토 시 [검수표](evidence/qa/review.html)를 로컬에서 열어 제품별 5개 항목과 두 기준 장면의 판정을 별도 JSON으로 보관한다. |
-| 실제 검사 | 115/115 통과 · [사진 3장 20초 120fps](evidence/photos/story.mp4) · [추가 회귀 시험과 사진 광고](evidence/photos/README.md) · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
+| 실제 검사 | 118/118 통과 · [실제 상세페이지 시험과 틴트](docs/tint.md) · [사진 3장 20초 120fps](evidence/photos/story.mp4) · [추가 회귀 시험과 사진 광고](evidence/photos/README.md) · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · [사진으로 20초 쇼츠](docs/story.md), [사진 선택과 색상 추출](docs/photos.md), 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · [사진으로 20초 쇼츠](docs/story.md), [립 틴트와 색 선택](docs/tint.md), [사진 선택과 색상 추출](docs/photos.md), 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
 | 인계 | [최종 판정](docs/acceptance.md) · [다음 담당자](docs/next-maintainer.md) · [첫 광고 안내서](docs/first-ad.md) |
 | 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
@@ -157,6 +157,12 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-17 KST · 회차 13 · 실제 상품 사진과 투명 립 틴트
+
+- 첨부 이미지와 브랜드 공식몰의 겹친 상품, 단독 접사에서 틴트를 추천했다. 내부 색을 따로 계산하고 사진에서 원하는 색을 선택할 수 있다. 긴 원본 1,000×17,580에서 624×780 영역을 선택해 그대로 저장했다.
+- 기존 화장품 분류에 폭과 높이, 투명 외벽 굴곡과 캡 마감이 있는 모형을 추가했다. 로컬 20초 120fps 영상 2,400프레임 전체를 디코딩하고 오프라인 HTML의 모든 컷, 편집용 JSON의 재저장 결과를 확인했다.
+- [시험 기록](docs/tint.md)과 [상점 사진 없는 예제](examples/tint.json)를 제공한다. 기존 10종 추천, 118개 자동 테스트, 전달본 266개 파일을 검증했다. 이전 사람 검수 상태는 유지했다.
 
 ### 2026-12-16 KST · 회차 12 · 사진으로 20초 쇼츠
 

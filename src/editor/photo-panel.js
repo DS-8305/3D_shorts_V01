@@ -59,7 +59,7 @@ export function bindPhotoPanel({read,change,pause,multiple}) {
       pause();
       source=image;
       dialog.showModal();
-      placement(el('cropMode'),id,read().photo?.mode??'ending');
+      placement(el('cropMode'),read().product.options.container==='tint'?null:id,read().photo?.mode??'ending');
       crop.init(image);
     } catch (error) {
       if (request===revision) hint.textContent=error.message;
@@ -117,7 +117,7 @@ export function bindPhotoPanel({read,change,pause,multiple}) {
     el('photoRemove').hidden=el('photoTools').hidden=!photo;
     panel.classList.toggle('attached',!!photo);
     el('photoPickLabel').textContent=photo?'상품 사진 교체':'상품 사진 넣기';
-    if (photo) placement(el('photoMode'),product.id,photo.mode);
+    if (photo) placement(el('photoMode'),product.options.container==='tint'?null:product.id,photo.mode);
     if (last===photo?.src) return;
     last=photo?.src;
     const buttons=el('photoColors');

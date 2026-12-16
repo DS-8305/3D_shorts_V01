@@ -22,6 +22,7 @@ export function planCuts(product, profile, style) {
     }
     if (action==='primary') action = product.action;
     if (id==='feature' && product.actions.inspect) action='inspect';
+    if(product.tint && product.anchors[anchor] && anchor!=='full') label=product.anchors[anchor].label;
     const choice = resolveAnchor(product,{anchor,action});
     if (choice.action === 'orbit' && choice.reason) label='둘러보기';
     if (id==='action') label = product.label || ({turn:'회전',lift:'열기',open:'펼치기',flip:'뒤집기'})[choice.action] || label;

@@ -32,7 +32,7 @@ export function createStudio(canvas, project, quality = 'preview') {
     lights = lightStudio(context,look,product.support || product.bounds);
     lens = createLens(context);
     title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film,
-      project.story ? photoImage(project.story.items[0]) : project.photo?.mode==='ending' ? image : null);
+      project.story && (!film.product.tint || project.story.photosOnly) ? photoImage(project.story.items[0]) : project.photo?.mode==='ending' ? image : null);
     if (project.story) photoSet=createPhotoSet(project,film);
   } catch (error) {
     dispose();

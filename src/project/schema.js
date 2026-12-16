@@ -45,7 +45,7 @@ export function parseProject(raw) {
     const {src,mode}=raw.photo;
     requireValue('photo.src',validPhoto(src),'편집기에서 선택 영역을 다시 저장하세요.');
     requireValue('photo.mode',direction?.duration!=='v2' && (mode==='ending' ||
-      (mode==='surface' && Object.hasOwn(surfaces,product?.id))),'일반 광고에서 지원하는 사진 위치를 선택하세요.');
+      (mode==='surface' && product?.options?.container!=='tint' && Object.hasOwn(surfaces,product?.id))),'일반 광고에서 지원하는 사진 위치를 선택하세요.');
   }
   if (Object.hasOwn(raw,'story') && fields('story',raw.story,['items','photosOnly'])) {
     const {items,photosOnly}=raw.story;

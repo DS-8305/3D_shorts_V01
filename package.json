@@ -1,6 +1,6 @@
 {
   "name": "3d-shorts-v01",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
@@ -19,6 +19,7 @@
     "benchmark": "node tools/benchmark.mjs",
     "check:stability": "npm run review && node test/flows/stability.mjs",
     "check:story:catalog": "node test/flows/story-catalog.mjs",
+    "check:tint": "npm run review && node test/flows/tint.mjs",
     "check:story": "npm run review && node test/flows/story.mjs",
     "check:photos": "npm run review && node test/flows/photos.mjs",
     "check:editor": "npm run review && node test/flows/editor.mjs",

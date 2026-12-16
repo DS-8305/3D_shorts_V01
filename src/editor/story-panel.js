@@ -29,25 +29,27 @@ function reopen(photo) {
 
 // Map pointer positions through letterboxing to the working raster.
 function bindRegion(canvas,commit) {
-  let start,source;
+  let start,source,view,selectionRect;
+  const offset=el('Offset');
   function point(event) {
     const {left,top,width,height}=canvas.getBoundingClientRect();
-    const k=Math.min(width/source.width,height/source.height);
+    const k=Math.min(width/view.w,height/view.h);
     const pos=(n,space,max)=>Math.round(Math.min(max,Math.max(0,(n-space/2)/k+max/2)));
-    return {x:pos(event.clientX-left,width,source.width),y:pos(event.clientY-top,height,source.height)};
+    return {x:pos(event.clientX-left,width,view.w),y:view.y+pos(event.clientY-top,height,view.h)};
   }
   function paint({x,y,w,h}) {
     const g=canvas.getContext('2d');
-    g.clearRect(0,0,canvas.width,canvas.height);
-    g.drawImage(source,0,0);
+    g.setTransform(canvas.width/view.w,0,0,canvas.height/view.h,0,0);
+    g.clearRect(0,0,view.w,view.h);
+    g.drawImage(source,0,view.y,view.w,view.h,0,0,view.w,view.h);
     g.fillStyle='#080a12ad';
     g.beginPath();
-    g.rect(0,0,source.width,source.height);
-    g.rect(x,y,w,h);
+    g.rect(0,0,view.w,view.h);
+    g.rect(x,y-view.y,w,h);
     g.fill('evenodd');
-    g.lineWidth=Math.max(1,Math.max(source.width,source.height)/180);
+    g.lineWidth=Math.max(1,Math.max(view.w,view.h)/180);
     g.strokeStyle='#c0f584';
-    g.strokeRect(x,y,w,h);
+    g.strokeRect(x,y-view.y,w,h);
   }
   function selection(event) {
     const {x,y}=point(event);
@@ -64,15 +66,30 @@ function bindRegion(canvas,commit) {
     const rect=selection(e);
     start=null;
     if(rect.w>=8 && rect.h>=8) commit(rect);
-    else paint(full(source));
+    else paint(selectionRect);
   };
-  canvas.onpointercancel=()=>{start=null;};
+  canvas.onpointercancel=()=>{start=null;paint(selectionRect);};
+  offset.oninput=()=>{
+    start=null;
+    view.y=offset.valueAsNumber;
+    paint(full(source));
+  };
   return item=>{
     start=null;
     source=item?.source;
+    el('Position').hidden=!item?.page;
     if(!source) return;
-    canvas.width=source.width;
-    canvas.height=source.height;
+    view=full(source);
+    selectionRect=item.rect;
+    if(item.page){
+      view.h=Math.min(source.height,Math.round(source.width*1.6));
+      offset.max=source.height-view.h;
+      offset.value=item.rect.h===source.height?0:Math.round(item.rect.y+(item.rect.h-view.h)/2);
+      view.y=offset.valueAsNumber;
+    }
+    const k=Math.min(1,1440/Math.max(view.w,view.h));
+    canvas.width=Math.max(1,Math.round(view.w*k));
+    canvas.height=Math.max(1,Math.round(view.h*k));
     paint(item.rect);
   };
 }
@@ -85,6 +102,7 @@ export function bindStory({read,pause,load,movie}) {
   const chooseRegion=bindRegion(region,rect=>change({rect}));
   const quick=document.getElementById('quickStory');
   for(const [id,product] of Object.entries(catalog)) model.add(new Option(product.name,id));
+  model.add(new Option('립 틴트 · 투명 사각','lipTint'));
   for(const rate of rates) speed.add(new Option(rate+' fps',rate));
   el('Movie').hidden=el('Scan').hidden=!token;
 
@@ -98,12 +116,52 @@ export function bindStory({read,pause,load,movie}) {
     el('Apply').disabled=el('Movie').disabled=on||!items.length;
     speed.disabled=on;
   }
+  function sampling(on) {
+    el('Sample').setAttribute('aria-pressed',String(on));
+    el('Sample').textContent=on?'취소':'색 찍기';
+    image.classList.toggle('sample',on);
+    if(on) note('사진에서 제품 색상으로 쓸 부분을 누르세요.');
+    else if(image.dataset.picking) note();
+    image.dataset.picking=on?'1':'';
+  }
+  el('Sample').onclick=()=>sampling(!image.dataset.picking);
+  image.onclick=e=>{
+    if(!image.dataset.picking || !image.naturalWidth || busy) return;
+    const {left,top,width,height}=image.getBoundingClientRect();
+    const w=image.naturalWidth,h=image.naturalHeight,k=Math.min(width/w,height/h);
+    const x=Math.floor((e.clientX-left-width/2)/k+w/2);
+    const y=Math.floor((e.clientY-top-height/2)/k+h/2);
+    if(x<0||y<0||x>=w||y>=h) return note('제품 안쪽을 선택하세요.');
+    const c=Object.assign(document.createElement('canvas'),{width:5,height:5});
+    const g=c.getContext('2d');
+    g.drawImage(image,2-x,2-y);
+    const alpha=g.getImageData(0,0,5,5).data;
+    if(alpha[51]<128) return note('투명한 영역입니다. 다른 지점을 선택하세요.');
+    const item=items[index],rect=item.sampleRect??item.rect;
+    const sx=Math.floor(rect.x+(x+.5)*rect.w/w),sy=Math.floor(rect.y+(y+.5)*rect.h/h);
+    g.clearRect(0,0,5,5);
+    g.drawImage(item.source,2-sx,2-sy);
+    const data=g.getImageData(0,0,5,5).data;
+    const channels=[[],[],[]];
+    for(let i=0;i<data.length;i+=4){
+      if(data[i+3]<128) continue;
+      for(let j=0;j<3;j++) channels[j].push(data[i+j]);
+    }
+    if(!channels[0].length) return note('투명한 영역입니다. 다른 지점을 선택하세요.');
+    const hex='#'+channels.map(a=>a.sort((b,c)=>b-c)[Math.floor(a.length/2)].toString(16).padStart(2,'0')).join('');
+    el('Color').value=hex;
+    custom=true;
+    sampling(false);
+    note('사진에서 선택한 제품 색상 '+hex.toUpperCase());
+  };
   function crop(on) {
+    sampling(false);
+    el('Sample').disabled=on;
     region.hidden=!on;
     image.hidden=on || !items.length;
     el('Crop').setAttribute('aria-pressed',String(on));
     el('Crop').textContent=on?'선택 취소':'영역 지정';
-    if(on) chooseRegion(items[index]);
+    chooseRegion(on?items[index]:null);
     el('Info').textContent=on?'사용할 영역을 드래그하세요.':items[index]?.info??'';
   }
   function show(i) {
@@ -155,7 +213,9 @@ export function bindStory({read,pause,load,movie}) {
     const {id,reason}=suggestProduct(description.value,items[0]?.shape);
     model.value=id??'';
     el('Reason').textContent=reason;
-    if(items[0]?.colors) el('Color').value=items[0].colors[0];
+    const cover=items[0];
+    if(cover?.colors) el('Color').value=(id==='lipTint' && cover.shape?.pigment?.color)||cover.colors[0];
+    if(id==='lipTint') el('Reason').textContent+=' · 내용물 색상 '+el('Color').value.toUpperCase();
     variant=0;
     fill(composeCopy(description.value,id));
   }
@@ -217,6 +277,7 @@ export function bindStory({read,pause,load,movie}) {
         texts.some(Boolean)?'Windows에서 읽은 글입니다. 잘못 읽은 부분을 고치고 다시 분석하세요.':'글자가 보이지 않습니다. 상품 설명을 입력해 보세요.';
       if(!custom) suggest();
       show(first);
+      if(items[first].page) crop(true);
       note(custom?'편집한 문구와 모델을 유지했습니다. 새로 추천받으려면 다시 분석하세요.':'');
     } catch(e) {
       if(ticket===revision) note(e.message,true);
@@ -234,7 +295,7 @@ export function bindStory({read,pause,load,movie}) {
     custom=!!base.story;
     variant=0;
     if(custom){
-      model.value=base.story.photosOnly?'':base.product.id;
+      model.value=base.story.photosOnly?'':base.product.options.container==='tint'?'lipTint':base.product.id;
       el('Color').value=base.product.options.color;
       fill(base.brand);
       el('Reason').textContent='저장한 설정입니다. 원본부터 다시 자르려면 사진을 교체하세요.';
@@ -318,7 +379,11 @@ export function bindStory({read,pause,load,movie}) {
   };
   for(const input of [...Object.values(inputs),el('Color')]) input.oninput=()=>{custom=true;};
   model.onchange=()=>{
-    if(!custom) fill(composeCopy(description.value,model.value));
+    if(!custom) {
+      fill(composeCopy(description.value,model.value));
+      const cover=items[0];
+      if(cover?.colors) el('Color').value=(model.value==='lipTint' && cover.shape?.pigment?.color)||cover.colors[0];
+    }
     custom=true;
     el('Reason').textContent=model.value?'직접 선택한 모델입니다.':'사진과 문구로만 구성합니다.';
   };

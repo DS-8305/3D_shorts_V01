@@ -1,3 +1,4 @@
+import { createTint } from './tint.js';
 import * as T from 'three';
 import { productDefinition } from '../catalog.js';
 import { mesh } from '../../engine/geometry.js';
@@ -8,6 +9,7 @@ import { jarMaterials } from './materials.js';
 import { jarLabel } from './label.js';
 
 export const cosmetic=productDefinition('cosmetic',(context,options)=>{
+  if(options.container==='tint') return createTint(context,options);
   const root=new T.Group(),size=jarSize(options);
   const {radius:r,shoulder:s,neckRadius:n,lidInner:i,h}=size;
   const {side,top}=jarLabel(context.project.brand,options.color,context.artwork);

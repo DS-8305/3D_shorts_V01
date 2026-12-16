@@ -1,5 +1,6 @@
 import { describeOptions } from './options.js';
 
+export const tintCopy={name:'ROSA STUDIO',productName:'로즈 글로우',wordmark:'LIP TINT',tagline:'투명한 빛에 담은 로즈',color:'#f8dce4'};
 const examples={
   sneaker:['모루','플로우 러너','FLOW','한 걸음 더 가볍게'],
   car:['루멘','아크 GT','ARC','길 위에 그리는 빛'],
@@ -37,16 +38,17 @@ export function bindForm(read,edit,finish) {
   }
   bind('product.options.color','finish',p=>p.product.options.color,(p,i)=>p.product.options.color=i.value);
   function options(id) {
-    if (shown===id) return;
-    shown=id;
+    const variant=id+'-'+(read().product.options.container??'');
+    if (shown===variant) return;
+    shown=variant;
     const pane=el('dimensions');
     pane.replaceChildren();
     for (const key of inputs.keys()) {
       if (key.startsWith('product.') && key!=='product.options.color') inputs.delete(key);
     }
-    const specs=describeOptions(id);
+    const specs=describeOptions(id,read().product.options);
     for (const o of specs) {
-      if (o.key==='color' || o.linked) continue;
+      if (o.key==='color' || o.key==='container' || o.linked) continue;
       const label=document.createElement('label');
       label.textContent=o.label+(o.unit?' ('+o.unit+')':'');
       const select=o.type==='select';
@@ -76,7 +78,7 @@ export function bindForm(read,edit,finish) {
   el('example').onclick=()=>{
     const project=read();
     const [name,productName,wordmark,tagline]=examples[project.product.id];
-    Object.assign(project.brand,{name,productName,wordmark,tagline});
+    Object.assign(project.brand,project.product.options.container==='tint'?tintCopy:{name,productName,wordmark,tagline});
     fill();
     edit();
   };

@@ -4,7 +4,7 @@ export function configureBackdrop(context,film,base={}) {
   const { look, product }=film;
   context.uniforms.keyLight.value=look.key;
   context.uniforms.lightTint.value.fromArray(look.tint);
-  return { ...base, backdrop: product.color, mode:{ gradient:1,black:2,white:3 }[look.background] };
+  return { ...base, crystal:product.tint, backdrop: product.color, mode:{ gradient:1,black:2,white:3 }[look.background] };
 }
 
 export const backdropShader=`

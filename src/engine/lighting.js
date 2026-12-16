@@ -2,7 +2,7 @@ import * as T from 'three';
 import { disposeTree } from './context.js';
 import { reflectCamera } from './framing.js';
 import { pass } from './pass.js';
-import { floorShader,contactFloor } from './floor.js';
+import { floorShader,contactFloor,crystalFloor } from './floor.js';
 
 export function footprint(bounds) {
   const origin = bounds.getCenter(new T.Vector3());
@@ -32,7 +32,7 @@ export function lightStudio(context, look, bounds) {
     vars.axes={value:Array.from({length:5},()=>new T.Vector2())};
     vars.patchCount={value:0};
   }
-  const floor = pass(look.contacts?contactFloor:floorShader, vars);
+  const floor = pass(look.crystal?crystalFloor:look.contacts?contactFloor:floorShader, vars);
   const scale = quality === 'preview' ? 0.34 : 0.5;
   let reflecting = false;
   return {

@@ -1,3 +1,40 @@
+// A translucent base needs a wider, softer contact patch than an opaque box.
+// The mirror contains the actual scene, including the open applicator.
+export const crystalFloor=`
+varying vec2 uv0;
+uniform float fH,light,aspect,baseAngle,mode;
+uniform vec3 origin,backdrop;
+uniform vec2 scale;
+uniform sampler2D reflection;
+float soft(vec2 p){return exp(-dot(p,p));}
+void main(){
+  vec2 a=(uv0-.5)*vec2(aspect,1.);
+  vec3 ray=vec3(2.*a*fH,-1.)*mat3(viewMatrix);
+  float key=soft((a-vec2(.16-.18*light,-.12))*vec2(2.65,2.1));
+  float strip=soft(vec2((a.x-.5+.29*a.y)*5.,(a.y+.19)*2.7));
+  float top=smoothstep(.025,.52,a.y);
+  vec3 c=mix(vec3(.51,.386,.465),vec3(.84,.706,.76),key)+.18*strip;
+  c=mix(c,vec3(.298,.176,.273),top);
+  if(mode>1.5) c=vec3(.043,.038,.056)+vec3(.18,.119,.166)*key+.067*strip;
+  if(mode>2.5) c=vec3(.811,.79,.818)+.092*key+.055*strip+.035*top;
+  if(ray.y<0.){
+    vec2 at=(cameraPosition.xz-origin.xz-(cameraPosition.y-origin.y)*ray.xz/ray.y)/scale;
+    float ca=cos(baseAngle),sa=sin(baseAngle);
+    vec2 unit=mat2(ca,sa,-sa,ca)*at/vec2(16.,11.);
+    float edge=max(abs(unit.x),abs(unit.y))-1.;
+    float reach=length(at/vec2(16.,11.));
+    float glass=1.-smoothstep(0.,2.8,reach);
+    c+=.037*glass;
+    float shadow=soft((unit+vec2(.11,-.12))*vec2(.71,.62));
+    c*=1.-.19*shadow-.175*(1.-smoothstep(-.13,.18,edge));
+    float fade=exp(-max(0.,edge)*.56)*smoothstep(.01,.135,edge);
+    vec3 ref=textureLod(reflection,vec2(1.-uv0.x,uv0.y),min(5.,.78+reach*.23)).rgb;
+    float intensity=max(max(ref.r,ref.g),ref.b);
+    c=mix(c,ref,.37*fade*smoothstep(.005,.27,intensity));
+  }
+  gl_FragColor=vec4(c,1.);
+}`;
+
 import { backdropShader } from './backdrop.js';
 export const floorShader=`
 varying vec2 uv0;

@@ -450,6 +450,10 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 #storyDialog button[aria-pressed=true] { border-color:var(--green);color:var(--green) }
 #storyTools { display:grid;gap:8px;min-width:0 }
 #storyControl { white-space:nowrap }
+#cosmeticChooser { margin-top:12px }
+#storyImage.sample { cursor:crosshair;outline:2px solid var(--green);outline-offset:-2px }
+#storyTools .storyRow:first-child { flex-wrap:wrap }
+#storyTools #storyInfo { flex:1 1 76px }
 #storyControl input { accent-color:var(--green) }
 #storyControl output { width:25px;text-align:right }
 #storyDialog #storyStatus { margin:0 22px 10px;color:var(--green) }

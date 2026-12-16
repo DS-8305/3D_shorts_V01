@@ -116,6 +116,9 @@
       <label class="color">제품 색상<input type="color" id="finish"></label>
     </div>
     <div id="products" role="group" aria-label="상품 선택"></div>
+    <label id="cosmeticChooser" hidden>화장품 용기
+      <select id="cosmeticShape"><option value="jar">크림 용기</option><option value="tint">립 틴트 · 투명 사각</option></select>
+    </label>
     <div class="storyRow" id="storyStart">
       <button id="quickStory" aria-haspopup="dialog">
         <strong>사진으로 20초 쇼츠</strong>
@@ -204,10 +207,14 @@
         <img id="storyImage" hidden alt="선택한 사진의 적용 결과">
         <canvas id="storyRegion" hidden aria-label="사용할 영역을 드래그하세요"></canvas>
       </div>
+      <label id="storyPosition" hidden>상세페이지 위치 · 이동 후 사진 영역을 드래그하세요
+        <input id="storyOffset" type="range" min="0" step="1" aria-label="상세페이지 위치">
+      </label>
       <div id="storyStrip" aria-label="사진 순서"></div>
       <div id="storyTools" hidden>
         <div class="storyRow">
           <span class="note" id="storyInfo"></span>
+          <button id="storySample" aria-pressed="false">색 찍기</button>
           <button id="storyLeft" aria-label="앞으로 이동">←</button>
           <button id="storyRight" aria-label="뒤로 이동">→</button>
           <button id="storyDelete">삭제</button>

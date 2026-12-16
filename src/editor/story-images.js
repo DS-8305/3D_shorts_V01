@@ -1,3 +1,4 @@
+import { pigmentProfile } from '../brand/pigment.js';
 import { detectSubject,removeBackground } from '../brand/subject.js';
 import { palette,maxSide } from '../brand/photo.js';
 import { openImage } from './photo-panel.js';
@@ -10,6 +11,13 @@ const scaled=(v,k)=>Math.max(1,Math.round(v*k));
 export async function importPhoto(file) {
   const image=await openImage(file);
   try {
+    // A reduced full-page screenshot would lose print and details permanently.
+    // Keep the decoded source for native crops, never a page-sized GPU canvas.
+    if(image.height>image.width*2.6) {
+      const item={source:image,rect:whole(image),page:true,mode:'original',tolerance:62,caption:''};
+      processPhoto(item);
+      return item;
+    }
     const scale=Math.min(1,2600/Math.max(image.width,image.height));
     const source=canvas(scaled(image.width,scale),scaled(image.height,scale));
     const g=source.getContext('2d');
@@ -80,6 +88,10 @@ export function processPhoto(item,autoTune=false) {
     }
     if(Math.min(subject.stripes[0],subject.stripes[9])<.035) item.mode='trim';
   }
+  const pigment=pigmentProfile(bitmap);
+  // In a composed photo the cap and applicator can be disconnected from the
+  // tint. Preserve the entire composition unless the user asks for a matte.
+  if(autoTune && pigment?.tube) item.mode='original';
   const mode=item.mode;
   let rect=whole(c);
   let masked=false;
@@ -105,7 +117,10 @@ export function processPhoto(item,autoTune=false) {
     small.drawImage(c,0,0,72,72);
     item.colors=palette(small.getImageData(0,0,72,72).data);
   }
+  if(pigment) item.shape.pigment=pigment;
   if(!item.colors.length) throw Error('선택한 영역에서 상품을 찾지 못했습니다. 다른 영역을 선택하세요.');
+  // Keep the transform to the uncompressed input for colour picking.
+  item.sampleRect={x:x+rect.x*w/c.width,y:y+rect.y*h/c.height,w:rect.w*w/c.width,h:rect.h*h/c.height};
   item.src=cropPhoto(c,rect);
   item.masked=masked;
   item.info=mode==='original'?'배경 유지':!subject.ok?'경계가 불분명해 배경 유지':masked?'배경 제거':'제품 영역 자름';

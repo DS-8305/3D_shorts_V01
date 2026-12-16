@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "product": {
+    "id": "cosmetic",
+    "options": {
+      "container": "tint",
+      "widthMm": 24,
+      "depthMm": 24,
+      "heightMm": 84,
+      "color": "#c15a72",
+      "relief": 52,
+      "finish": "metal"
+    }
+  },
+  "brand": {
+    "name": "ROSA STUDIO",
+    "productName": "로즈 글로우",
+    "wordmark": "LIP TINT",
+    "tagline": "투명한 빛에 담은 로즈",
+    "color": "#f8dce4"
+  },
+  "output": {
+    "size": "fhd",
+    "aspect": "9:16",
+    "fps": 120,
+    "formats": [
+      "mp4",
+      "html",
+      "png"
+    ]
+  },
+  "direction": {
+    "style": "minimal",
+    "background": "gradient",
+    "duration": 20,
+    "overrides": []
+  },
+  "audio": {
+    "track": "pulse",
+    "musicGain": 0.65,
+    "fxGain": 0.8,
+    "muted": false
+  },
+  "seed": 20261214
+}

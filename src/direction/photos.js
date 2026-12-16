@@ -1,8 +1,9 @@
 // Assign images in the user's order, on cut boundaries where possible.
 // Shorter edits can fit multiple photos inside a cut. The end card uses the cover.
-export function planPhotos(cuts,story) {
+export function planPhotos(cuts,story,tint=false) {
   const count=story.items.length,body=cuts.slice(0,-1),hero=cuts.at(-1);
   const slots=body.length===6?[[0],[0,4],[0,2,4],[0,1,4,5],[0,1,2,4,5],[0,1,2,3,4,5]][count-1]:null;
+  if(tint && slots && !story.photosOnly && count===2) slots[1]=2;
   const spans=[];
   for (let i=0;i<count;i++){
     const part=slots?.[i]??Math.floor(i*body.length/count);

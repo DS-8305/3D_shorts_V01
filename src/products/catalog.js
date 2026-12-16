@@ -45,7 +45,20 @@ export const catalog={
     color('#317d9a'),tint('rimColor','휠 색상','#aebdc7'),{...select('drive','차량 동작','roll',{roll:'전진 후 정지',park:'정차'}),optional:false}]},
 };
 
-export function describeOptions(id) {
+// A tube is a cosmetics variant with its own proportions. Keep existing jar
+// defaults and project identities stable when the discriminator is absent.
+const tube=[
+  {key:'container',type:'select',label:'용기',choices:{tint:'투명 사각 틴트'},value:'tint'},
+  number('widthMm','폭',24,16,36),
+  {...number('depthMm','깊이',24,16,36),linked:'widthMm'},
+  number('heightMm','높이',84,55,132),color('#c45870'),
+  number('relief','표면 굴곡',52,0,100,'%',true),
+  select('finish','캡 마감','metal',{metal:'실버',matte:'무광'}),
+];
+export const tubeOptions=()=>Object.fromEntries(tube.map(s=>[s.key,s.value]));
+
+export function describeOptions(id,options) {
+  if(id==='cosmetic' && options?.container==='tint') return structuredClone(tube);
   if (!Object.hasOwn(catalog,id)) throw new RangeError('등록되지 않은 상품');
   return structuredClone(catalog[id].options);
 }
@@ -57,7 +70,7 @@ export function productOptions(id) {
 export function optionIssues(id,options) {
   const issues=[];
   const issue=(key,hint)=>issues.push({path:'product.options.'+key,reason:'상품 옵션을 확인하세요.',hint});
-  const specs=describeOptions(id);
+  const specs=describeOptions(id,options);
   for (const key of Object.keys(options)) {
     if (!specs.some(o=>o.key===key)) issue(key,catalog[id].name+'에서 쓸 수 없습니다. 이 항목을 지우거나 해당 상품 설정을 여세요.');
   }
@@ -69,6 +82,10 @@ export function optionIssues(id,options) {
     if (type==='number' && !(Number.isFinite(v) && v>=min && v<=max)) issue(key,min+'~'+max+' '+unit+' 범위로 입력하세요.');
     if (type==='select' && !(typeof v==='string' && Object.hasOwn(choices,v))) issue(key,Object.values(choices).join(' / '));
     if (linked && v!==options[linked]) issue(key,'원형 제품의 치수를 지름에 맞춰 주세요.');
+  }
+  if(id==='cosmetic' && options.container==='tint' &&
+    (options.heightMm<options.widthMm*2.5||options.heightMm>options.widthMm*5.5)) {
+    issue('heightMm','높이는 폭의 2.5~5.5배로 맞추세요.');
   }
   if (id==='can' && (options.heightMm<options.widthMm*1.5 || options.heightMm>options.widthMm*3.5)) {
     issue('heightMm','높이는 지름의 1.5~3.5배여야 합니다.');

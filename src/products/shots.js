@@ -77,11 +77,30 @@ function fragrance(w,h,d) {
   };
 }
 
+function lipTint(w,h,d) {
+  const body=bounds(w*1.04,h,d*1.04);
+  return {
+    tint:true,
+    anchors:{
+      full:{label:'전체'},
+      surface:target('투명 용기',[0,h*.43,d*.45],-18,9,w*1.06),
+      detail:target('실버 캡',[0,h*.87,d*.43],4,7,w*1.16),
+      parts:target('컬러와 굴곡',[w*.11,h*.30,d*.4],-15,4,w*.88),
+      feature:target('팁 질감',[0,h*.993,0],9,4,w*.64),
+      brand:target('캡 각인',[0,h*.87,d*.43],0,5,w*1.27),
+    },
+    actions:{lift:true,inspect:true},action:'lift',label:'어플리케이터 열기',
+    bounds:body,open:body,active:bounds(w*1.45,h*1.811,d*1.45),
+    heroAngle:7,heroYaw:-12,orbits:{action:[-26,14,8,8],orbit:[49,-26,11,4]},
+    color:[.75,.49,.63],
+  };
+}
+
 const definitions = {
   phone:handset,
   perfume:fragrance,
   can:(w,h,d) => packaging(w,h,d,false),
-  cosmetic:(w,h,d) => packaging(w,h,d,true),
+  cosmetic:(w,h,d,options) => options.container==='tint'?lipTint(w,h,d):packaging(w,h,d,true),
   macbook:laptop,
 };
 

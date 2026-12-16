@@ -52,7 +52,7 @@ export function compileFilm(project, product = describeProduct(project.product))
   events.push({ type:'title',cutId:cuts.at(-1).id,frame:titles[0].startFrame });
   return {
     profile, seed, look, product, cuts, titles, events, issues,
-    ...(project.story?{photos:planPhotos(cuts,project.story),photosOnly:project.story.photosOnly}:{}),
+    ...(project.story?{photos:planPhotos(cuts,project.story,product.tint),photosOnly:project.story.photosOnly}:{}),
     heroFrame:Math.floor((titles[0].readFrame+profile.frameCount-1)*.5),
   };
 }

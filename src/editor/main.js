@@ -12,7 +12,8 @@ import { createDirectionPanel } from './direction.js';
 import reference from '../../fixtures/projects/mac-reference.json';
 import { createEditorState } from './state.js';
 import { bindFiles } from './project-io.js';
-import { bindForm } from './form.js';
+import { productOptions,tubeOptions } from '../products/catalog.js';
+import { bindForm,tintCopy } from './form.js';
 import { bindAudio } from './audio-panel.js';
 import { bindExport } from './export-panel.js';
 import { aspects, sizes, rates, durations, resolveProfile } from '../project/profile.js';
@@ -154,11 +155,14 @@ function update(group) {
   panel.sync(project);
   showAudio(project.audio);
   el('dimensions').hidden=v2;
+  el('cosmeticChooser').hidden=id!=='cosmetic';
+  el('cosmeticShape').value=project.product.options.container??'jar';
   el('finish').disabled = v2;
   el('finish').value = project.product.options.color;
   el('stage').dataset.product = id;
   for (const button of el('products').children) pressed(button, button.dataset.product === id);
   el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
+    : project.product.options.container==='tint' ? '투명 사각 립 틴트 · 치수는 예시 비율입니다. 제품 색상은 내용물에, 브랜드는 캡에 표시됩니다.'
     : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
     : id==='sneaker' ? '배치에서 한 짝이나 한 켤레를 고르세요. 브랜드는 안창에 표시됩니다.'
     : id==='car' ? '차량 동작에서 정차를 고르면 카메라와 조명만 움직입니다.'
@@ -265,6 +269,21 @@ for (const item of listTemplates()) {
   };
   el('products').append(button);
 }
+el('cosmeticShape').onchange=()=>{
+  if(project.product.id!=='cosmetic') return;
+  const next=structuredClone(project);
+  const isTint=el('cosmeticShape').value==='tint';
+  const original=exampleFor('cosmetic');
+  const sample=project.product.options.container==='tint'?tintCopy:original.brand;
+  const untouched=Object.keys(sample).every(k=>sample[k]===next.brand[k]);
+  next.product.options=isTint?tubeOptions():productOptions('cosmetic');
+  if(untouched) next.brand=isTint?{...tintCopy}:original.brand;
+  else next.product.options.color=project.product.options.color;
+  if(isTint && next.photo?.mode==='surface') next.photo.mode='ending';
+  next.direction.overrides=[];
+  panel.forget('cosmetic');
+  loadProject(next,0);
+};
 el('v2').onclick = () => { if (project.direction.duration !== 'v2') loadProject(states.v2.current); };
 el('standard').onclick = () => { if (project.direction.duration === 'v2') changeProduct('macbook'); };
 for (const aspect of aspects) {

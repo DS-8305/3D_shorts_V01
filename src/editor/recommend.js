@@ -1,6 +1,7 @@
-import { catalog,productOptions } from '../products/catalog.js';
+import { catalog,productOptions,tubeOptions } from '../products/catalog.js';
 
 const types={
+  lipTint:/립틴트|틴트|립글로[스즈]|리퀴드립|립오일|아이시글로우|icyglow|lip(?:tint|gloss|oil)|liquidlip/,
   smartwatch:/스마트워치|스마트시계|smartwatch|갤럭시워치|애플워치/,
   earbuds:/버즈|이어폰|이어버드|이어팟|에어팟|earbuds?|airpods?/,
   macbook:/노트북|맥북|랩톱|macbook|laptop|notebook/,
@@ -19,6 +20,9 @@ export function suggestProduct(text,found) {
     return {id:'smartwatch',reason:'워치와 디지털 시각을 확인했습니다.'};
   }
   if(match) return {id:match,reason:'설명에서 ‘'+words.match(types[match])[0]+'’ 확인'};
+  if(found?.pigment?.tube) return {id:'lipTint',reason:found.pigment.repeated
+    ?'길쭉한 립 컬러 영역을 여러 개 감지했습니다. 용기를 확인하세요.'
+    :'색상 영역 양옆의 밝은 테두리를 보고 추정했습니다. 용기를 확인하세요.'};
   if(!found?.ok) return {id:null,reason:'윤곽이 불명확해 사진 중심으로 구성합니다.'};
   const {ratio:r,stripes:s,occupancy:fill}=found;
   const neck=(s[0]+s[1]+s[2])/3,mid=(s[4]+s[5]+s[6])/3;
@@ -38,6 +42,7 @@ export function suggestProduct(text,found) {
 }
 
 const phrases={
+  lipTint:['투명한 빛에 담은 컬러','한 번의 터치로 더하는 윤기','입술 위에 머무는 빛'],
   can:['한 모금의 즐거움','기분 전환이 필요한 순간','오늘의 한 모금'],
   phone:['손안에 펼치는 나의 하루','화면 속 작은 디테일','일상을 담는 한 장면'],
   macbook:['아이디어를 펼치는 순간','책상 위 나만의 공간','오늘의 작업을 시작하세요'],
@@ -52,13 +57,13 @@ const phrases={
 };
 const exclude=/할인|특가|배송|구매|쿠폰|적립|증정|최저|최고|보장|무료|의약|치료|완치|효능|인증|원산지|판매자|연락처|고객센터|[₩%$@]|https?|www\.|\d[,\d]*원|0\d{1,2}[- ]?\d{3,4}[- ]?\d{4}/i;
 export function composeCopy(text,id,variant=0) {
-  const lines=[...new Set(text.normalize('NFC').split(/[\n|•]/).map(v=>v.replace(/\s+/g,' ').trim())
+  const lines=[...new Set(text.normalize('NFC').replace(/([A-Z]{2,})\.([A-Z]{3,})/g,'$1$2').split(/[\n|•]/).map(v=>v.replace(/\s+/g,' ').trim())
     .filter(v=>v.length>=2 && v.length<=36 && !exclude.test(v)))];
-  const brand=lines.find(s=>/^[A-Z][A-Z0-9 &.-]{1,13}$/.test(s)&&!types[id]?.test(s.toLowerCase()));
+  const brand=lines.find(s=>/^[A-Z][A-Z0-9 &.-]{1,23}$/.test(s)&&!types[id]?.test(s.toLowerCase()));
   const spec=lines.join(' ').match(/\d{1,4}(?:\.\d+)?\s?(?:ml|kg|gb|tb|mm|인치|그램|리터|g\b)/i)?.[0];
   const candidate=lines.find(s=>s.length<=21 && types[id]?.test(s.replace(/\s/g,'').toLowerCase()))
     ??lines.find(s=>s!==brand && s.length<=18 && !s.includes(spec??'\0') && /[가-힣a-z]/i.test(s));
-  const productName=candidate||catalog[id]?.name||'오늘의 아이템';
+  const productName=candidate||catalog[id]?.name||(id==='lipTint'?'립 틴트':'오늘의 아이템');
   const hooks=phrases[id]??phrases.other;
   const feature=lines.find(s=>s!==candidate && s!==brand && s.length>=6 && s.length<=23 && /[가-힣]/.test(s));
   const flavor=productName.match(/유자|레몬|라임|사과|자몽|복숭아|청포도/)?.[0];
@@ -67,13 +72,14 @@ export function composeCopy(text,id,variant=0) {
     : material ? material+' 디테일을 가까이' : spec ? spec+' · '+hooks[0] : hooks[0];
   const choices=[hook,feature||hooks[1],hooks[2]];
   const word=lines.find(s=>s!==brand&&/^[A-Z][A-Z0-9 -]{1,11}$/.test(s));
-  return {name:brand||'PICK',productName,wordmark:word||spec||'DETAIL',tagline:choices[variant%3],color:'#f5d495'};
+  return {name:brand||'PICK',productName,wordmark:word||spec||(id==='lipTint'?'LIP TINT':'DETAIL'),tagline:choices[variant%3],color:'#f5d495'};
 }
 
 export function makeStory(base,{id,items,brand,color,fps=120,photosOnly=false}) {
-  const model=id||base.product.id;
-  const same=base.story && base.product.id===model;
-  const options=same?{...base.product.options}:productOptions(model);
+  const tint=id==='lipTint';
+  const model=tint?'cosmetic':id||base.product.id;
+  const same=base.story && base.product.id===model && (!id || (base.product.options.container==='tint')===tint);
+  const options=same?{...base.product.options}:tint?tubeOptions():productOptions(model);
   if(color) options.color=color;
   return {
     schemaVersion:1,product:{id:model,options},brand:{...brand},
