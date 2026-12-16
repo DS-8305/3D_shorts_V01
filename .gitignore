@@ -46,6 +46,7 @@ exports/
 !evidence/qa/videos/M8-car.mp4
 !evidence/photos/can.mp4
 !evidence/photos/phone.mp4
+!evidence/photos/story.mp4
 *.f32
 .env*
 *.log

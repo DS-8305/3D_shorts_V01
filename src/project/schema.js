@@ -29,7 +29,7 @@ export function parseProject(raw) {
     if (!valid) issue(path, '값이 없거나 형식이 잘못됐습니다.', hint);
   }
 
-  if (!fields('', raw, ['schemaVersion', 'product', 'brand', 'direction', 'audio', 'output', 'seed', 'photo'])) return issues;
+  if (!fields('', raw, ['schemaVersion', 'product', 'brand', 'direction', 'audio', 'output', 'seed', 'photo', 'story'])) return issues;
   const { schemaVersion, product, brand, direction, audio, output, seed } = raw;
   requireValue('schemaVersion', schemaVersion === 1, '버전 1의 설정을 사용하세요.');
   requireValue('seed', isUint32(seed), '0~4294967295 사이의 정수를 입력하세요.');
@@ -46,6 +46,22 @@ export function parseProject(raw) {
     requireValue('photo.src',validPhoto(src),'편집기에서 선택 영역을 다시 저장하세요.');
     requireValue('photo.mode',direction?.duration!=='v2' && (mode==='ending' ||
       (mode==='surface' && Object.hasOwn(surfaces,product?.id))),'일반 광고에서 지원하는 사진 위치를 선택하세요.');
+  }
+  if (Object.hasOwn(raw,'story') && fields('story',raw.story,['items','photosOnly'])) {
+    const {items,photosOnly}=raw.story;
+    requireValue('story',!Object.hasOwn(raw,'photo') && direction?.duration!=='v2' &&
+      typeof photosOnly==='boolean','일반 광고에서 사진 구성을 한 가지만 선택하세요.');
+    if (!Array.isArray(items) || items.length<1 || items.length>6) {
+      issue('story.items','사진 개수를 확인하세요.','사진 1~6장을 사용하세요.');
+    } else {
+      for(const [i,item] of items.entries()) {
+        const key='story.items.'+i;
+        if (!fields(key,item,['src','caption'])) continue;
+        requireValue(key+'.src',validPhoto(item.src),'상품 사진을 다시 선택하세요.');
+        requireValue(key+'.caption',typeof item.caption==='string' && item.caption.length<=36 &&
+          !/[\r\n]/.test(item.caption),'장면별 문구는 한 줄 36자 이내로 입력하세요.');
+      }
+    }
   }
   const labels = ['name', 'productName', 'tagline', 'wordmark'];
   if (fields('brand', brand, [...labels, 'color'])) {

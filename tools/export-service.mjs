@@ -1,3 +1,4 @@
+import { readText } from './read-text.mjs';
 import { failureHint } from '../src/export/messages.mjs';
 import { serveBatch } from './batch-service.mjs';
 import { randomUUID } from 'node:crypto';
@@ -115,7 +116,7 @@ async function payload(req) {
   const parts=[];
   for await (const chunk of req) {
     length+=chunk.length;
-    if (length>1024*1024) throw new Error('설정 파일이 너무 큽니다.');
+    if (length>5*1024*1024) throw new Error('설정 파일이 너무 큽니다.');
     parts.push(chunk);
   }
   return JSON.parse(Buffer.concat(parts).toString('utf8'));
@@ -132,6 +133,7 @@ export async function serveExport(session,req,res) {
   }
   try {
     const body=await payload(req);
+    if (req.url==='/api/read-text') return json(200,await readText(body.jpeg));
     if (req.url.startsWith('/api/batch/')) {
       return await serveBatch(session,req.url.slice('/api/batch/'.length),body,res,json,availableFormats);
     }

@@ -1,4 +1,5 @@
 import { copyIssues } from '../brand/preflight.js';
+import { bindStory } from './story-panel.js';
 import { bindPhotoPanel } from './photo-panel.js';
 import { isReady,preparePhoto } from '../brand/photo-image.js';
 import { bindLibrary } from './library.js';
@@ -136,6 +137,7 @@ function update(group) {
   const issues=state.apply(project,group);
   historyButtons();
   showPhoto(project);
+  storyPanel.sync(project);
   el('save').disabled=Boolean(issues.length);
   el('export').disabled=Boolean(issues.length) && !el('export').hasAttribute('data-busy');
   if (issues.length) {
@@ -211,9 +213,9 @@ function refresh(group,at,returning=false) {
 let loadId=0;
 function loadProject(next,at) {
   const request=++loadId;
-  if (!isReady(next.photo)) {
+  if (!isReady(next.story??next.photo)) {
     transport.cancel();
-    return preparePhoto(next.photo).then(()=>{
+    return preparePhoto(next.story??next.photo).then(()=>{
       if (request===loadId) loadProject(next,at);
     }).catch(error=>{
       if (request===loadId) displayIssues([{path:'photo',reason:error.message,hint:'사진을 다시 선택하세요.'}]);
@@ -295,7 +297,16 @@ const form=bindForm(()=>project,group=>{
   if (mode==='shot' || !group) return selectView('live');
   refresh(group);
 },finish);
+const storyPanel=bindStory({
+  read:()=>state.current,pause:transport.cancel,
+  load(next) {
+    panel.forget(next.product.id);
+    loadProject(next,0);
+  },
+  movie:()=>startMovie(),
+});
 const showPhoto=bindPhotoPanel({
+  multiple:storyPanel.open,
   read:()=>project,pause:transport.cancel,
   change(next) {
     state.finish();
@@ -356,7 +367,7 @@ const session={read:()=>state.current,pause:transport.pause,load(next) {
 }};
 bindLibrary(session);
 bindQueue(session);
-bindExport({read:()=>state.current,pause:transport.pause,offlinePlayer,worker});
+const startMovie=bindExport({read:()=>state.current,pause:transport.pause,offlinePlayer,worker});
 
 // A context loss invalidates every GPU resource. Leave the project/history
 // intact and rebuild the last valid frame only when the browser restores it.

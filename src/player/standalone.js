@@ -114,7 +114,7 @@ function mount(studio) {
 }
 
 async function start() {
-  if (project.photo) await preparePhoto(project.photo);
+  if (project.story||project.photo) await preparePhoto(project.story??project.photo);
   const studio=createStudio(canvas,project,capture ? 'output' : 'preview');
   if (capture) {
     controls.hidden=true;
@@ -124,6 +124,6 @@ async function start() {
 window.studioReady=start().catch(error=>{
   controls.hidden=false;
   status('3D 재생을 시작할 수 없습니다. WebGL 2와 그래픽 가속을 확인하세요.');
-  if (project.photo) status(error.message);
+  if (project.photo||project.story) status(error.message);
   console.error(error);
 });

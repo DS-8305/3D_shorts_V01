@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createPhotoSet } from './photo-set.js';
 import { photoImage } from '../brand/photo-image.js';
 import { createProduct } from '../products/index.js';
 import { resolveProfile } from '../project/profile.js';
@@ -21,7 +22,7 @@ export function createStudio(canvas, project, quality = 'preview') {
   const context = createContext(canvas, quality);
   const { renderer, scene, uniforms: u } = context;
   context.project = structuredClone(project);
-  let product, lights, lens, title, closed = false;
+  let product, lights, lens, title, photoSet, closed = false;
   try {
     const image=photoImage(project.photo);
     if (project.photo?.mode==='surface') context.artwork=image;
@@ -31,7 +32,8 @@ export function createStudio(canvas, project, quality = 'preview') {
     lights = lightStudio(context,look,product.support || product.bounds);
     lens = createLens(context);
     title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film,
-      project.photo?.mode==='ending' ? image : null);
+      project.story ? photoImage(project.story.items[0]) : project.photo?.mode==='ending' ? image : null);
+    if (project.story) photoSet=createPhotoSet(project,film);
   } catch (error) {
     dispose();
     throw error;
@@ -84,6 +86,12 @@ export function createStudio(canvas, project, quality = 'preview') {
     u.t.value = s.t;
     u.light.value = s.light;
     u.section.value = s.part;
+    const shot=film?.photos?.find(c=>s.frame>=c.startFrame && s.frame<c.endFrame);
+    if (shot && (!shot.cover || project.story.photosOnly)) {
+      photoSet.draw(renderer,shot,s.frame,!shot.cover && titleOpacity!==0);
+      title.draw(renderer,camera,titleOpacity??s.title);
+      return pose;
+    }
     product.prepare?.(camera);
     lights.renderReflection(camera, product.reflect?.(s, live) ?? true);
     renderer.setRenderTarget(lens.target);
@@ -98,6 +106,7 @@ export function createStudio(canvas, project, quality = 'preview') {
   function dispose() {
     if (closed) return;
     closed = true;
+    photoSet?.dispose();
     title?.dispose();
     lens?.dispose();
     lights?.dispose();

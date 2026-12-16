@@ -18,7 +18,7 @@ function colors(image) {
   return palette(g.getImageData(0,0,96,96).data);
 }
 
-async function openImage(file) {
+export async function openImage(file) {
   if (!file || file.size>25*1024*1024) throw Error('25 MiB 이하의 사진 한 장을 선택하세요.');
   const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
   const header=String.fromCharCode(...bytes);
@@ -38,7 +38,7 @@ async function openImage(file) {
   }
 }
 
-export function bindPhotoPanel({read,change,pause}) {
+export function bindPhotoPanel({read,change,pause,multiple}) {
   const panel=el('photoPanel'),dialog=el('photoDialog'),hint=el('photoHint'),file=el('photoInput');
   const crop=bindCrop();
   let source,last,revision=0;
@@ -66,24 +66,24 @@ export function bindPhotoPanel({read,change,pause}) {
     }
   }
   el('photoPick').onclick=()=>file.click();
+  const pick=files=>files.length>1 ? multiple([...files]) : files.length && choose(files[0]);
   file.onchange=()=>{
-    if (file.files.length) choose(file.files[0]);
+    pick(file.files);
     file.value='';
   };
   document.addEventListener('paste',event=>{
     if (panel.hidden || document.querySelector('dialog[open]')) return;
-    const image=[...(event.clipboardData?.files??[])].find(f=>f.type.startsWith('image/'));
-    if (!image) return;
+    const files=[...(event.clipboardData?.files??[])].filter(f=>f.type.startsWith('image/'));
+    if (!files.length) return;
     event.preventDefault();
-    choose(image);
+    pick(files);
   });
   panel.ondragover=e=>{e.preventDefault();panel.classList.add('drag');};
   panel.ondragleave=()=>panel.classList.remove('drag');
   panel.ondrop=e=>{
     e.preventDefault();
     panel.classList.remove('drag');
-    if (e.dataTransfer.files.length!==1) {hint.textContent='사진 한 장만 끌어 놓으세요.';return;}
-    choose(e.dataTransfer.files[0]);
+    pick(e.dataTransfer.files);
   };
   el('photoCancel').onclick=()=>dialog.close();
   dialog.onclose=()=>{
@@ -113,7 +113,7 @@ export function bindPhotoPanel({read,change,pause}) {
   el('photoRemove').onclick=()=>edit(next=>{delete next.photo;});
   return project=>{
     const {photo,product}=project;
-    panel.hidden=project.direction.duration==='v2';
+    panel.hidden=project.direction.duration==='v2' || !!project.story;
     el('photoRemove').hidden=el('photoTools').hidden=!photo;
     panel.classList.toggle('attached',!!photo);
     el('photoPickLabel').textContent=photo?'상품 사진 교체':'상품 사진 넣기';

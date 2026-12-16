@@ -410,6 +410,64 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 #cropStatus:empty{display:none}
 @media(max-width:420px){#photoDialog{padding:14px 10px}#photoDialog button{padding:8px;font-size:12px}#cropFrame{width:calc(100% - 30px)}}
 
+.storyRow { display:flex;align-items:center;gap:9px }
+.storyRow label { flex:1 }
+#storyStart { margin:16px 0 12px }
+#quickStory { width:100%;flex-direction:column;align-items:start;gap:1px;position:relative;
+  background:#232e20;border-color:#46563a;color:var(--green);padding:11px 16px }
+#quickStory::after { content:'›';font-size:22px;position:absolute;right:16px }
+#quickStory:enabled:hover,#storyPreview.drag { border-color:var(--green) }
+#quickStory small { color:#bac6b3;font-weight:400 }
+#storyRemove { padding:6px;font-size:12px }
+#storyDialog { width:min(900px,96vw);max-height:94dvh;padding:0;scrollbar-width:thin;
+  color:inherit;background:var(--surface);border-radius:16px;border:1px solid #42464c }
+#storyDialog::backdrop { background:#040609cb }
+#storyDialog .boardHead,#storyDialog footer { padding:12px 22px }
+#storyDialog button { padding:6px 10px;font-size:13px }
+#storyDialog button:not(.primary) { border-color:#45474c }
+#storyDialog button:disabled { opacity:.4 }
+#storyClose,#storyApply { margin-left:auto }
+#storyFields { display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:16px 22px 10px }
+#storyFields section { display:flex;flex-direction:column;min-width:0;gap:11px }
+#storyFields h3,#storyInfo { margin:0 auto 0 0 }
+#storyFields h3 { font-size:14px }
+#storyCount { margin-left:5px;color:var(--green);font-weight:500;font-size:12px }
+#storyDialog .note { font-size:12px;line-height:1.55;margin:0;overflow-wrap:anywhere }
+#storyDialog input,#storyDialog select,#storyDialog textarea { font-size:13px;padding:7px;margin-top:4px }
+#storyDialog .storyRow>select,#storyDialog textarea,#storyDialog input[type=range] { margin-top:0 }
+#storyFields label:has(#storyColor) { flex:0 0 76px }
+#storyDialog #storyColor { height:34px;padding:2px 5px;cursor:pointer }
+#storyPreview { display:grid;place-items:center;height:clamp(210px,31dvh,310px);overflow:hidden;
+  border:1px solid var(--border);border-radius:10px;background:repeating-conic-gradient(#24262a 0 25%,#292b2f 0 50%) 0 0/20px 20px }
+#storyPreview img,#storyPreview canvas { width:100%;height:clamp(208px,calc(31dvh - 2px),308px);object-fit:contain }
+#storyPreview canvas { cursor:crosshair;touch-action:none }
+#storyPreview #storyPick { height:100%;width:100%;color:var(--green);border:1px dashed #626d5d;
+  white-space:normal;flex-direction:column;padding:8px }
+#storyPick small { color:#c5c9d0;font-weight:400;font-size:12px;line-height:1.75 }
+#storyStrip { display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr)) }
+#storyStrip button { padding:3px;background:#101114 }
+#storyStrip img { width:100%;height:46px;object-fit:contain }
+#storyDialog button[aria-pressed=true] { border-color:var(--green);color:var(--green) }
+#storyTools { display:grid;gap:8px;min-width:0 }
+#storyControl { white-space:nowrap }
+#storyControl input { accent-color:var(--green) }
+#storyControl output { width:25px;text-align:right }
+#storyDialog #storyStatus { margin:0 22px 10px;color:var(--green) }
+#storyDialog #storyStatus.error { color:#ffbabc }
+#storyDialog footer { border-top:1px solid var(--border);background:#191b1f;position:sticky;bottom:0;font-size:13px }
+#storyDialog footer select { width:auto }
+#storyDialog footer button { padding:10px 16px }
+@media(max-width:720px){
+  #storyFields { grid-template-columns:minmax(0,1fr);padding:12px }
+  #storyDialog .boardHead,#storyDialog footer { padding:10px 12px;flex-wrap:wrap }
+  #storyDialog footer button { padding:8px;flex:1 }
+  #storyDialog #storyStatus { margin:0 12px 10px }
+  #storyDialog .storyRow { gap:6px }
+  #storyDialog #storyScan,#storyDialog #storySuggest { padding:6px 4px;font-size:12px }
+  #storyDialog h2 { font-size:16px }
+}
+@media(max-width:490px){ #storyDialog footer span { flex-basis:55% } #storySpeed { flex:1 } }
+
 /* Export dialog */
 #save { border-color:#3b3d42; }
 #exportDialog { width:min(510px,94vw); max-height:92dvh; padding:0; color:#f4f5f6;

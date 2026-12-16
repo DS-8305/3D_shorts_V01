@@ -139,7 +139,7 @@ export function bindQueue({read,pause,load}) {
     el('batchSetup').hidden=el('batchMonitor').hidden=false;
     showTracker(false);
     el('batchProfile').textContent=base.direction.duration+'초　'+base.output.fps+' fps　'+base.output.size.toUpperCase();
-    if (base.photo) el('batchProfile').textContent+=' · 사진은 현재 상품에만 적용';
+    if (base.photo || base.story) el('batchProfile').textContent+=' · 사진은 현재 상품에만 적용';
     for (const f of formats) f.checked=base.output.formats.includes(f.value);
     const entries=readEntries();
     el('batchRows').replaceChildren();

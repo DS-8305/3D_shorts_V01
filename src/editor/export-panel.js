@@ -209,4 +209,14 @@ export function bindExport({read,pause,offlinePlayer,worker}) {
   };
   el('export').onclick=open;
   el('closeExport').onclick=()=>dialog.close();
+  return async function startMovie() {
+    if (busy) return open();
+    el('exportFolder').value='';
+    await open();
+    if (!dialog.open || !info) return;
+    if (info.missing.mp4) return status('failed',info.missing.mp4);
+    for (const input of inputs) input.checked=input.value==='mp4';
+    refresh();
+    if (!start.disabled) await submit(false);
+  };
 }

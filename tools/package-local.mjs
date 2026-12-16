@@ -15,6 +15,7 @@ const legal={
 };
 const files=new Set([
   'package.json','package-lock.json','Start-3D-Shorts.cmd','start-studio.bat','preview/3D_shorts_V01.html',
+  'tools/read-text.ps1','tools/read-text.mjs','docs/story.md','examples/photo-story.json','evidence/photos/story.jpg','evidence/photos/editor.png',
   'docs/photos.md','examples/photo-can.json','examples/photo-phone.json','evidence/photos/can.jpg','evidence/photos/phone.jpg',
   'docs/first-ad.md','docs/windows.md','docs/licenses.md','docs/limitations.md','examples/first-ad.json',
   'fixtures/batch/korean.csv','fixtures/batch/sample.json','fixtures/catalog/index.json',

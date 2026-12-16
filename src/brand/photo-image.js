@@ -10,16 +10,21 @@ export function photoImage(photo) {
   return image;
 }
 export function isReady(photo) {
-  return !photo || images.has(photo.src);
+  return !photo || (photo.items ? photo.items.every(isReady) : images.has(photo.src));
 }
 export async function preparePhoto(photo) {
-  if (isReady(photo)) return photoImage(photo);
+  if (photo?.items) return Promise.all(photo.items.map(preparePhoto));
+  if (isReady(photo)) {
+    const image=photoImage(photo);
+    if (image) { images.delete(photo.src); images.set(photo.src,image); }
+    return image;
+  }
   if (!validPhoto(photo.src)) throw Error('상품 사진 형식을 확인하세요.');
   const image=new Image();
   image.src=photo.src;
   try {await image.decode();}
   catch {throw Error('저장한 상품 사진을 읽지 못했습니다. 원본을 다시 선택하세요.');}
   images.set(photo.src,image);
-  if (images.size>3) images.delete(images.keys().next().value);
+  if (images.size>18) images.delete(images.keys().next().value);
   return image;
 }

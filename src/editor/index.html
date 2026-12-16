@@ -116,6 +116,13 @@
       <label class="color">제품 색상<input type="color" id="finish"></label>
     </div>
     <div id="products" role="group" aria-label="상품 선택"></div>
+    <div class="storyRow" id="storyStart">
+      <button id="quickStory" aria-haspopup="dialog">
+        <strong>사진으로 20초 쇼츠</strong>
+        <small id="storySummary">1~6장 · 배경 제거와 문구 추천</small>
+      </button>
+      <button id="storyRemove" hidden>사진 빼기</button>
+    </div>
     <section id="photoPanel" aria-label="상품 이미지">
       <div class="photoLine">
         <button id="photoPick" aria-haspopup="dialog">
@@ -123,7 +130,7 @@
           <span id="photoPickLabel">상품 사진 넣기</span>
         </button>
         <button id="photoRemove" hidden>삭제</button>
-        <input type="file" id="photoInput" hidden accept="image/jpeg,image/png,image/webp">
+        <input type="file" id="photoInput" hidden multiple accept="image/jpeg,image/png,image/webp">
       </div>
       <p id="photoHint" class="note" role="status">JPG · PNG · WebP 선택, 끌어 놓기 또는 Ctrl+V</p>
       <div id="photoTools" hidden>
@@ -184,6 +191,65 @@
     <div id="spec"></div>
   </aside>
 </main>
+<dialog id="storyDialog" aria-labelledby="storyTitle">
+  <div class="boardHead"><h2 id="storyTitle">사진으로 20초 쇼츠</h2><button id="storyClose">닫기</button></div>
+  <fieldset id="storyFields">
+    <section>
+      <div class="storyRow"><h3>상품 사진 <span id="storyCount"></span></h3>
+        <button id="storyAdd">＋ 사진 추가</button>
+        <input id="storyFiles" type="file" hidden multiple accept="image/jpeg,image/png,image/webp">
+      </div>
+      <div id="storyPreview">
+        <button id="storyPick">여기에 사진을 끌어 놓거나 선택하세요<small>첫 장은 대표 사진, 다음은 각도별 사진과 접사<br>JPG · PNG · WebP / 장당 최대 25 MiB</small></button>
+        <img id="storyImage" hidden alt="선택한 사진의 적용 결과">
+        <canvas id="storyRegion" hidden aria-label="사용할 영역을 드래그하세요"></canvas>
+      </div>
+      <div id="storyStrip" aria-label="사진 순서"></div>
+      <div id="storyTools" hidden>
+        <div class="storyRow">
+          <span class="note" id="storyInfo"></span>
+          <button id="storyLeft" aria-label="앞으로 이동">←</button>
+          <button id="storyRight" aria-label="뒤로 이동">→</button>
+          <button id="storyDelete">삭제</button>
+        </div>
+        <div class="storyRow">
+          <select id="storyMask" aria-label="배경 처리"><option value="auto">배경 자동 제거</option><option value="trim">제품 영역만 자르기</option><option value="original">배경 유지</option></select>
+          <button id="storyCrop" aria-pressed="false">영역 지정</button><button id="storyWhole">전체</button>
+        </div>
+        <label id="storyControl" class="storyRow">감도 <input id="storySensitivity" type="range" min="8" max="120"><output id="storyValue"></output></label>
+        <label>이 장면의 문구<input id="storyCaption" type="text" maxlength="36" placeholder="비워 두면 대표 문구 사용"></label>
+      </div>
+    </section>
+    <section>
+      <div class="storyRow"><h3>상세페이지 문구</h3>
+        <button id="storyScan" title="영상에 넣지 않고 사진에서 문구만 읽습니다">글자만 읽기</button>
+        <input id="storyPage" hidden type="file" accept="image/jpeg,image/png,image/webp">
+        <button id="storySuggest">다시 분석</button>
+      </div>
+      <textarea id="storyText" maxlength="9000" rows="4" aria-label="상품 설명" placeholder="브랜드, 상품명, 특징을 한 줄씩 붙여 넣으세요"></textarea>
+      <p class="note" id="storyOcr"></p>
+      <div class="storyRow">
+        <label>3D 모델<select id="storyModel"><option value="">사진만 사용</option></select></label>
+        <label>제품 색상<input type="color" id="storyColor"></label>
+      </div>
+      <p class="note" id="storyReason"></p>
+      <div class="storyRow"><h3>영상에 표시할 문구</h3><button id="storyVariant">다른 문구</button></div>
+      <div class="storyRow">
+        <label>브랜드<input type="text" id="storyBrand"></label>
+        <label>제품 각인<input type="text" id="storyWord"></label>
+      </div>
+      <label>상품명<input type="text" id="storyName"></label>
+      <label>대표 문구<input type="text" id="storyTag"></label>
+      <p class="note">추정한 모델과 문구를 확인하세요. 저장 파일에는 편집된 사진과 표시할 문구가 들어갑니다.</p>
+    </section>
+  </fieldset>
+  <p class="note" id="storyStatus" role="status"></p>
+  <footer class="storyRow">
+    <span>9:16 · FHD · 20초</span>
+    <select id="storySpeed" aria-label="초당 프레임"></select>
+    <button id="storyApply">편집기에 적용</button><button id="storyMovie" class="primary">MP4 만들기</button>
+  </footer>
+</dialog>
 <dialog id="photoDialog" aria-labelledby="photoTitle">
   <div class="boardHead"><h2 id="photoTitle">상품 사진 선택</h2><button id="cropZoom" aria-pressed="false">크게 보기</button><button id="photoCancel" aria-label="사진 선택 닫기">닫기</button></div>
   <p class="note">광고에 쓸 영역을 드래그하세요. 전체 사진을 쓰려면 그대로 적용하세요.</p>

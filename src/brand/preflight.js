@@ -18,7 +18,7 @@ let measure;
 export function copyIssues(p) {
   if (p.direction.duration==='v2') return [];
   const profile=resolveProfile(p.output,p.direction.duration);
-  const box=p.photo?.mode==='ending' ? zones(profile).box : endBox(profile);
+  const box=p.story||p.photo?.mode==='ending' ? zones(profile).box : endBox(profile);
   const scale=Math.min(profile.width,profile.height)/1080;
   measure??=typeof document==='undefined' ? minimumWidth : canvasMetrics(document.createElement('canvas').getContext('2d'));
   return layoutBrand(p.brand,{width:box.width/scale,height:box.height/scale},measure).issues;

@@ -6,14 +6,14 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-16 KST · 0.11.0 · S100 이후 네 결함 수정 및 사진 편집 추가, 인수 보류 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `dc2d9ee` |
+| 기록 기준 | 2026-12-16 KST · 0.12.0 · 사진 쇼츠 자동 구성 5항목 구현, 인수 보류 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `28630d2` |
 | 완료 | **94/100** · S001–003, S005–009, S011–019, S021–093, S095–097, S099 |
 | 검증 대기 | 요청으로 연기한 S004와 연계된 S010·S020, S094 사람 검토, S098 신규 사용자 확인, S100 최종 판정 |
 | 다음 한 가지 | 사람 검토 시 [검수표](evidence/qa/review.html)를 로컬에서 열어 제품별 5개 항목과 두 기준 장면의 판정을 별도 JSON으로 보관한다. |
-| 실제 검사 | 108/108 통과 · [추가 회귀 시험과 사진 광고](evidence/photos/README.md) · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
+| 실제 검사 | 115/115 통과 · [사진 3장 20초 120fps](evidence/photos/story.mp4) · [추가 회귀 시험과 사진 광고](evidence/photos/README.md) · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · [사진 선택과 색상 추출](docs/photos.md), 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · [사진으로 20초 쇼츠](docs/story.md), [사진 선택과 색상 추출](docs/photos.md), 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
 | 인계 | [최종 판정](docs/acceptance.md) · [다음 담당자](docs/next-maintainer.md) · [첫 광고 안내서](docs/first-ad.md) |
 | 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
@@ -157,6 +157,12 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-16 KST · 회차 12 · 사진으로 20초 쇼츠
+
+- JPG·PNG·WebP 1~6장을 순서대로 구성하고 제품 영역과 배경, 감도, 사진별 문구를 편집한다. 설명과 윤곽으로 10종 중 모델을 추천한다. 사진만 사용할 수도 있다.
+- Windows에서 상품 사진이나 상세페이지의 글자를 로컬로 읽어 문구를 제안한다. 단독 HTML에서는 설명을 붙여 넣는다. [사용법](docs/story.md)과 [재현용 예제](examples/photo-story.json)를 함께 제공한다.
+- [시험 기록](evidence/photos/README.md)에 115개 자동 테스트, 10종 예시 추천, 직접 MP4 저장, 6장 오프라인 재생을 정리했다. 1080×1920 H.264와 AAC, 20초·120fps·2,400프레임을 확인했다. 100단계의 사람 판정은 그대로 유지한다.
 
 ### 2026-12-16 KST · 회차 11 · 검토 후 네 결함 수정과 상품 사진 활용
 

@@ -19,7 +19,8 @@ export function soundEvents(film,rate=48000) {
       events.push({type:'tick',cutId:film.cuts.find(c=>frame<c.endFrame).id,frame});
     }
   }
-  return events.map(e=>({...e,sample:Math.round(e.frame*rate/film.profile.fps)}))
+  const audible=film.photosOnly ? events.filter(e=>e.type==='cut'||e.type==='title') : events;
+  return audible.map(e=>({...e,sample:Math.round(e.frame*rate/film.profile.fps)}))
     .sort((a,b)=>a.sample-b.sample);
 }
 

@@ -7,6 +7,7 @@ export function switchProduct(project,id) {
   const next=structuredClone(project);
   if (id===project.product.id && project.direction.duration!=='v2') return next;
   delete next.photo;
+  delete next.story;
   next.product={id,options:productOptions(id)};
   if (next.direction.duration==='v2') next.direction.duration=5;
   next.direction.overrides=[];
