@@ -1,3 +1,6 @@
+import { copyIssues } from '../brand/preflight.js';
+import { bindPhotoPanel } from './photo-panel.js';
+import { isReady,preparePhoto } from '../brand/photo-image.js';
 import { bindLibrary } from './library.js';
 import { bindQueue } from './batch-panel.js';
 import { switchProduct } from './options.js';
@@ -132,6 +135,7 @@ function historyButtons() {
 function update(group) {
   const issues=state.apply(project,group);
   historyButtons();
+  showPhoto(project);
   el('save').disabled=Boolean(issues.length);
   el('export').disabled=Boolean(issues.length) && !el('export').hasAttribute('data-busy');
   if (issues.length) {
@@ -178,7 +182,9 @@ function update(group) {
   };
   const layout = layoutBrand(brand, box, canvasMetrics(ctx));
   paintBrand(ctx, layout);
-  displayIssues(layout.issues);
+  const overflow=copyIssues(project);
+  if (overflow.length) el('export').disabled=true;
+  displayIssues(overflow.length?overflow:layout.issues);
 }
 
 
@@ -193,13 +199,26 @@ function refresh(group,at,returning=false) {
   const showWarnings=issues=>{
     if (el('save').disabled) return;
     const warnings=issues.filter(i=>i.path.startsWith('brand.'));
-    if (warnings.length) displayIssues(warnings);
+    if (warnings.length) {
+      el('export').disabled=true;
+      displayIssues(warnings);
+    }
   };
   if (group) return transport.schedule(()=>state.current,showWarnings);
   showWarnings(transport.render(project,undefined,at));
 }
 
+let loadId=0;
 function loadProject(next,at) {
+  const request=++loadId;
+  if (!isReady(next.photo)) {
+    transport.cancel();
+    return preparePhoto(next.photo).then(()=>{
+      if (request===loadId) loadProject(next,at);
+    }).catch(error=>{
+      if (request===loadId) displayIssues([{path:'photo',reason:error.message,hint:'사진을 다시 선택하세요.'}]);
+    });
+  }
   el('switchNote').hidden=true;
   state=states[keyOf(next)];
   state.finish();
@@ -276,6 +295,15 @@ const form=bindForm(()=>project,group=>{
   if (mode==='shot' || !group) return selectView('live');
   refresh(group);
 },finish);
+const showPhoto=bindPhotoPanel({
+  read:()=>project,pause:transport.cancel,
+  change(next) {
+    state.finish();
+    project=next;
+    form.fill();
+    selectView('live');
+  },
+});
 const showAudio=bindAudio(()=>project.audio,(next,group)=>{
   const changed=next.track!==project.audio.track;
   project.audio=next;

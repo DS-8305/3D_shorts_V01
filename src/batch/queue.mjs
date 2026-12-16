@@ -3,9 +3,9 @@ import { runExport } from '../export/run.mjs';
 import { active,log,reason } from './states.mjs';
 
 export function renderJob(folder) {
-  return async (item,signal,progress)=>{
+  return async (item,signal,progress,beforePublish)=>{
     const formats=item.project.output.formats.filter(f=>!item.files.some(file=>file.format===f));
-    const job=await prepareExport(item.project,folder,{name:item.name,formats});
+    const job=await prepareExport(item.project,folder,{name:item.name,formats,beforePublish});
     return runExport(job,progress,signal);
   };
 }
@@ -38,12 +38,17 @@ export async function runQueue(queue,worker,signal,persist=async()=>{},only) {
       let result;
       try {
         controller.signal.throwIfAborted();
-        result=await worker(job,controller.signal,event=>{job.progress=event;});
+        result=await worker(job,controller.signal,event=>{job.progress=event;},async file=>{
+          (job.publishing??=[]).push(portable(file));
+          await persist(queue);
+          controller.signal.throwIfAborted();
+        });
         if (!['complete','failed','cancelled'].includes(result?.status)) throw Error('내보내기 상태를 확인하세요.');
       } catch (e) {
         result={status:controller.signal.aborted?'cancelled':'failed',code:e.code,error:e.message};
       }
       runtime.controller=null;
+      delete job.publishing;
       let error='';
       if (result.status==='complete') job.files.push(...result.files.map(portable));
       else if (result.status==='cancelled') error='현재 항목을 취소했습니다.';

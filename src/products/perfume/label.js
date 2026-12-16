@@ -1,13 +1,15 @@
 import * as T from 'three';
 import { mesh } from '../../engine/geometry.js';
+import { fitPhoto } from '../../brand/photo.js';
 import { print } from '../packaging/label.js';
 
-export function fragranceLabel(root,brand,{radius,h}) {
+export function fragranceLabel(root,brand,{radius,h},artwork) {
   const texture=print(1024,630,(g,text,w,height)=>{
     g.fillStyle='#fff7e7';
     g.fillRect(0,0,w,height);
     g.strokeStyle='#ae7b41';
     for (const d of [20,34]) {g.lineWidth=d===20?5:2; g.strokeRect(d,d,w-2*d,height-2*d);}
+    if (artwork) return fitPhoto(g,artwork,{x:54,y:54,width:w-108,height:height-108});
     text(brand.wordmark,155,52,805,'#86613b',500);
     text(brand.name,335,164,859,'#241617',400,'Georgia');
     g.fillStyle='#b17e49'; g.fillRect(430,389,164,4);

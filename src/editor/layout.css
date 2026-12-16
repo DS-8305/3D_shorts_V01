@@ -377,6 +377,39 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
   .logo svg { display:none; }
 }
 
+#photoPanel{border:1px dashed #50585e;border-radius:10px;padding:10px 12px;margin:12px 0 16px}
+#photoPanel.attached{border-style:solid;background:#17181b}
+#photoPanel.drag{border-color:var(--green);background:#273021}
+.photoLine{display:flex;align-items:center;gap:9px}
+.photoLine label{flex:1;min-width:0}
+#photoPick{color:var(--green);padding:4px 0}
+#photoRemove{color:#ffbca6;margin-left:auto;padding:4px 0;font-size:12px}
+#photoPanel .note,#photoDialog .note{margin:4px 0 0;font-size:12px;line-height:1.55}
+#photoPanel .photoLine:not(:first-child),#photoTools{margin-top:9px}
+#photoThumb{width:67px;height:67px;object-fit:contain;border-radius:6px;background:#26292d}
+#photoPanel select,#photoDialog select,#photoDialog input{font-size:12px;height:35px;padding:5px}
+#photoColors{display:flex;gap:5px;flex-wrap:wrap}
+#photoColors button{width:24px;height:24px;border-radius:50%;padding:0;border:1px solid #ffffff45}
+#photoColors button:hover{outline:2px solid white;outline-offset:1px}
+#paletteTarget{width:auto;margin:0}
+#photoDialog{background:var(--surface);color:inherit;border:1px solid #42474c;border-radius:14px;width:min(600px,95vw);padding:16px 20px;max-height:95dvh}
+#photoDialog::backdrop{background:#050608d9}
+#photoDialog .boardHead{padding:0 0 8px}
+#photoDialog .photoLine{margin-top:12px;justify-content:flex-end;gap:6px}
+#photoDialog .boardHead{gap:6px}
+#photoDialog h2{font-size:16px}
+#cropZoom{margin-left:auto;color:var(--green);font-size:12px}
+#cropMode{margin:0;width:auto;max-width:45%;margin-left:auto}
+#cropViewport{max-height:49dvh;overflow:auto;background:#101114;margin:12px 0;border-radius:8px}
+#cropFrame{position:relative;overflow:hidden;cursor:crosshair;user-select:none;margin:auto;max-width:100%;touch-action:none}
+#cropImage{width:100%;height:auto;display:block;pointer-events:none}
+#cropRect{position:absolute;box-shadow:0 0 0 100000px #06090bbd;outline:2px solid var(--green);outline-offset:-2px;pointer-events:none}
+#cropFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#cropFields label{min-width:0}
+#cropStatus,#exportWarning{color:#ffc19e}
+#cropStatus:empty{display:none}
+@media(max-width:420px){#photoDialog{padding:14px 10px}#photoDialog button{padding:8px;font-size:12px}#cropFrame{width:calc(100% - 30px)}}
+
 /* Export dialog */
 #save { border-color:#3b3d42; }
 #exportDialog { width:min(510px,94vw); max-height:92dvh; padding:0; color:#f4f5f6;

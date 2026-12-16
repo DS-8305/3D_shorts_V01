@@ -1,7 +1,8 @@
 import * as T from 'three';
+import { fitPhoto } from '../../brand/photo.js';
 import { print } from '../packaging/label.js';
 
-export function displayPanel({brand}) {
+export function displayPanel({brand},artwork) {
   const texture=print(960,2048,(g,text,w,h)=>{
     const sky=g.createLinearGradient(0,0,w,h);
     sky.addColorStop(0,'#040d22');
@@ -9,6 +10,7 @@ export function displayPanel({brand}) {
     sky.addColorStop(1,'#090e23');
     g.fillStyle=sky;
     g.fillRect(0,0,w,h);
+    if (artwork) return fitPhoto(g,artwork,{x:0,y:125,width:w,height:h-200});
     // Nested light trails drawn at native resolution, with a clear title area.
     for (let i=0;i<5;i++) {
       g.save();

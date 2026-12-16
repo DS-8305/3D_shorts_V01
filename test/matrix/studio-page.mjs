@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 
 export async function withStudioPage(task,channel=process.env.BROWSER||'chrome') {
   const {outputFiles}=await build({
-    stdin:{contents:"export { createStudio } from './src/engine/studio.js'; export { compileFilm } from './src/direction/compile.js';",
+    stdin:{contents:"export { createStudio } from './src/engine/studio.js'; export { preparePhoto } from './src/brand/photo-image.js'; export { compileFilm } from './src/direction/compile.js';",
       resolveDir:process.cwd()},
     bundle:true,write:false,target:'es2022',format:'iife',globalName:'studioTest',
   });

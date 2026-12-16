@@ -7,7 +7,7 @@ import { canLabel } from './label.js';
 import { dropLayout,addDrops } from './drops.js';
 
 export function decorateCan({root,context,options,r,h},brand,seed) {
-  const texture=canLabel(brand,options.color);
+  const texture=canLabel(brand,options.color,context.artwork);
   const drops=options.drops==='off'?null:addDrops(root,r,h,dropLayout(seed,context.quality));
   return {texture,drops};
 }

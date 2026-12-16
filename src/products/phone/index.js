@@ -6,7 +6,7 @@ import { buildBody } from './body.js';
 import { displayPanel } from './display.js';
 
 export const phone=productDefinition('phone',(context,options)=>{
-  const root=new T.Group(), {texture,material}=displayPanel(context.project);
+  const root=new T.Group(), {texture,material}=displayPanel(context.project,context.artwork);
   const parts=buildBody(root,options,(...args)=>coating(context,...args),material);
   const instance=upright(context,options,{
     root,back:parts.back,roundBase:false,textures:[texture],

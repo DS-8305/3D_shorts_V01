@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { photoImage } from '../brand/photo-image.js';
 import { createProduct } from '../products/index.js';
 import { resolveProfile } from '../project/profile.js';
 import { timeAt } from '../project/clock.js';
@@ -22,12 +23,15 @@ export function createStudio(canvas, project, quality = 'preview') {
   context.project = structuredClone(project);
   let product, lights, lens, title, closed = false;
   try {
+    const image=photoImage(project.photo);
+    if (project.photo?.mode==='surface') context.artwork=image;
     product = createProduct(project.product.id, context, project.product.options);
     if (reference && !product.referenceTitle) throw new Error('이 상품에는 V2 비교 규격이 없습니다.');
     const look = configureBackdrop(context,film,product.look);
     lights = lightStudio(context,look,product.support || product.bounds);
     lens = createLens(context);
-    title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film);
+    title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film,
+      project.photo?.mode==='ending' ? image : null);
   } catch (error) {
     dispose();
     throw error;

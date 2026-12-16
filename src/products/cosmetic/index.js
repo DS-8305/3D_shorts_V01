@@ -10,7 +10,7 @@ import { jarLabel } from './label.js';
 export const cosmetic=productDefinition('cosmetic',(context,options)=>{
   const root=new T.Group(),size=jarSize(options);
   const {radius:r,shoulder:s,neckRadius:n,lidInner:i,h}=size;
-  const {side,top}=jarLabel(context.project.brand,options.color);
+  const {side,top}=jarLabel(context.project.brand,options.color,context.artwork);
   const mat=jarMaterials(context,options,side,top,s);
   lathe(root,[[0,.004*h],[r*.82,0],[r*.93,.006*h],[r*.98,.024*h],[r,h*.06],[r,s-h*.03],
     [r*.99,s-h*.009],[r*.976,s],[n,s],[n,s+.076*h],[r*.777,s+.076*h],[r*.777,s-.04*h]],mat.label);

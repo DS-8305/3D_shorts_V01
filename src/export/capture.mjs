@@ -39,7 +39,7 @@ export async function withCapture(job,render,signal) {
     page.on('console',msg=>{if (msg.type()==='error') errors.push(msg.text());});
     page.on('request',req=>{if (/^https?:/i.test(req.url())) errors.push(req.url());});
     await page.goto(url);
-    if (errors.length || !await page.evaluate(()=>typeof window.captureFrame==='function')) {
+    if (errors.length || !await page.evaluate(async()=>{await window.studioReady;return typeof window.captureFrame==='function';})) {
       throw new Error('3D 캡처 준비 실패 · '+errors.join(' '));
     }
     async function get(index,options={}) {

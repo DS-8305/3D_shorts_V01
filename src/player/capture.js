@@ -1,3 +1,4 @@
+import { copyHint } from '../brand/preflight.js';
 import { zones } from '../direction/titles.js';
 
 function withGuides(source,profile) {
@@ -20,6 +21,8 @@ function withGuides(source,profile) {
 // Capture synchronously in the same task as WebGL rendering. No animation,
 // controls or playback clock participate in this mode.
 export function createFrameReader(studio,canvas) {
+  const overflow=studio.issues?.find(i=>i.path.startsWith('brand.'));
+  if (overflow) throw Error(copyHint(overflow));
   return ({index,png=false,title='auto',guides=false,automatic=false})=>{
     let opacity=title==='on' ? 1 : title==='off' ? 0 : undefined;
     if (automatic && title==='auto' && studio.film?.titles[0].dedicated) opacity=0;

@@ -1,3 +1,4 @@
+import { preparePhoto } from '../brand/photo-image.js';
 import { createStudio } from '../engine/studio.js';
 import { createTransport,silentClock } from './transport.js';
 import { createWebAudio } from './web-audio.js';
@@ -112,14 +113,17 @@ function mount(studio) {
   resize();
 }
 
-try {
+async function start() {
+  if (project.photo) await preparePhoto(project.photo);
   const studio=createStudio(canvas,project,capture ? 'output' : 'preview');
   if (capture) {
     controls.hidden=true;
     window.captureFrame=createFrameReader(studio,canvas);
   } else mount(studio);
-} catch (error) {
+}
+window.studioReady=start().catch(error=>{
   controls.hidden=false;
   status('3D 재생을 시작할 수 없습니다. WebGL 2와 그래픽 가속을 확인하세요.');
+  if (project.photo) status(error.message);
   console.error(error);
-}
+});

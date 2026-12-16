@@ -1,9 +1,15 @@
+import { fitPhoto } from '../../brand/photo.js';
 import { print,lightPaint } from '../packaging/label.js';
 
-export function canLabel(brand,color) {
+export function canLabel(brand,color,artwork) {
   const ink=lightPaint(color)?'#19372b':'#fff4df';
   return print(2048,1300,(g,text,w,h)=>{
     g.fillStyle=color; g.fillRect(0,0,w,h);
+    if (artwork) {
+      // Centre the print on the front-facing arc of the cylindrical UV map.
+      fitPhoto(g,artwork,{x:w/2-329,y:62,width:658,height:h-124});
+      return;
+    }
     for (let i=-1;i<=1;i++) {
       g.save();
       g.translate(w/2+i*637,867+120*(i%2));

@@ -2,6 +2,7 @@ import { aspects,sizes,rates,resolveProfile } from '../project/profile.js';
 import { createStudio } from '../engine/studio.js';
 import { createFrameReader } from '../player/capture.js';
 import { fillPlayer } from '../player/serialize.js';
+import { copyIssues,copyHint } from '../brand/preflight.js';
 import { timeAt } from '../project/clock.js';
 
 const el=id=>document.getElementById(id);
@@ -51,7 +52,7 @@ export function bindExport({read,pause,offlinePlayer,worker}) {
     return {project,profile,requested:{formats,folder:el('exportFolder').value.trim(),poster}};
   }
   function refresh() {
-    const {profile,requested}=settings();
+    const {project,profile,requested}=settings();
     const {width,height,frameCount,fps}=profile;
     const field=el('posterFrame'),mode=el('posterMode').value;
     field.disabled=mode!=='manual';
@@ -62,7 +63,10 @@ export function bindExport({read,pause,offlinePlayer,worker}) {
     el('posterSettings').hidden=!requested.formats.includes('png');
     el('estimateBox').hidden=!requested.formats.includes('mp4');
     el('exportSummary').textContent=snapshot.brand.productName+' · '+width+' × '+height+' · '+frameCount+'장';
-    start.disabled=busy || !info || !requested.formats.length;
+    const [issue]=copyIssues(project);
+    el('exportWarning').textContent=issue?copyHint(issue):'';
+    el('exportWarning').hidden=!issue;
+    start.disabled=busy || !info || !requested.formats.length || !!issue;
   }
   function measureReset() { el('estimateText').textContent='제작 시간 미측정'; }
   el('exportSettings').onchange=e=>{
@@ -154,6 +158,8 @@ export function bindExport({read,pause,offlinePlayer,worker}) {
   async function submit(measure) {
     if (busy || !info) return;
     const {project,profile,requested}=settings();
+    const [issue]=copyIssues(project);
+    if (issue) return status('failed',copyHint(issue));
     measuring=measure;
     jobId=null;
     pending(true);

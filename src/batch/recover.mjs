@@ -31,7 +31,8 @@ export async function restoreQueue(manifest,folder) {
       throw Error('저장된 프로젝트 또는 작업 키가 변경되었습니다.');
     }
     const good=[];
-    for (const file of j.files) {
+    const receipts=j.status==='running' && Array.isArray(j.publishing)?j.publishing:[];
+    for (const file of [...j.files,...receipts]) {
       try {
         await checkedPath(folder,j,file);
         if (!good.some(f=>f.format===file.format)) good.push(file);
@@ -40,7 +41,10 @@ export async function restoreQueue(manifest,folder) {
       }
     }
     j.files=good;
-    if (j.status==='running' || (j.status==='complete' && good.length!==j.project.output.formats.length)) {
+    delete j.publishing;
+    if (j.status==='running' && good.length===j.project.output.formats.length) {
+      log(j,'complete');
+    } else if (j.status==='running' || (j.status==='complete' && good.length!==j.project.output.formats.length)) {
       log(j,'pending',j.status==='running'?'이전 실행이 중단되었습니다.':'없거나 손상된 형식만 다시 만듭니다.');
     }
   }

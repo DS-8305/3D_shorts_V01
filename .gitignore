@@ -44,6 +44,8 @@ exports/
 !evidence/qa/videos/M6-earbuds.mp4
 !evidence/qa/videos/M7-watch.mp4
 !evidence/qa/videos/M8-car.mp4
+!evidence/photos/can.mp4
+!evidence/photos/phone.mp4
 *.f32
 .env*
 *.log

@@ -6,14 +6,14 @@
 
 | 항목 | 현재 기록 |
 | --- | --- |
-| 기록 기준 | 2026-12-15 KST · 0.10.0 · S100까지 진행, 인수 보류 |
-| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `fe50915` |
+| 기록 기준 | 2026-12-16 KST · 0.11.0 · S100 이후 네 결함 수정 및 사진 편집 추가, 인수 보류 |
+| 작업 폴더 | [3D_shorts_V01](README.md) · `main` · 이번 회차 시작 `dc2d9ee` |
 | 완료 | **94/100** · S001–003, S005–009, S011–019, S021–093, S095–097, S099 |
 | 검증 대기 | 요청으로 연기한 S004와 연계된 S010·S020, S094 사람 검토, S098 신규 사용자 확인, S100 최종 판정 |
 | 다음 한 가지 | 사람 검토 시 [검수표](evidence/qa/review.html)를 로컬에서 열어 제품별 5개 항목과 두 기준 장면의 판정을 별도 JSON으로 보관한다. |
-| 실제 검사 | 101/101 통과 · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
+| 실제 검사 | 108/108 통과 · [추가 회귀 시험과 사진 광고](evidence/photos/README.md) · [실파일 8편](evidence/qa/media.md) · [전달본](evidence/qa/bundle.json) · [일괄 제작 3건·모의 12건 복구](evidence/batch/recovery.md) · [10종 영상 11편과 마무리 컷 40장](evidence/products/ten.md) · [장면·효과음·안전 여백 측정](evidence/products/ten/report.json) · [20초 120fps 시계 광고](evidence/products/watch-20s-120.mp4) |
 | 확인한 자료 | 계획 ZIP 17/17, V2 ZIP 38/38 일치. [보관본 35개와 제외 목록](reference/manifest.json) |
-| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
+| 구현 범위 | [편집기](preview/3D_shorts_V01.html) · [사진 선택과 색상 추출](docs/photos.md), 열 상품의 전용 옵션, 공통 문구와 스타일 전환, 편집과 저장, [로컬 실행](Start-3D-Shorts.cmd), 독립 HTML·MP4·PNG 출력과 검사, 일괄 제작 및 복구 |
 | 인계 | [최종 판정](docs/acceptance.md) · [다음 담당자](docs/next-maintainer.md) · [첫 광고 안내서](docs/first-ad.md) |
 | 아직 정하지 않은 사항 | 최종 성능 목표, 검수용 PC와 결과 경로 |
 
@@ -157,6 +157,13 @@
 - [ ] [S100](docs/superpowers/plans/10-release.md#s100) 최종 시연과 종료 판정
 
 ## 회차 일지
+
+### 2026-12-16 KST · 회차 11 · 검토 후 네 결함 수정과 상품 사진 활용
+
+- 기존 100단계에 대한 검토에서 재현한 문구 누락, 다른 동시 요청의 결과 혼동, 파일 확정 직후 중단 시 중복, 검토자 변경을 먼저 수정했다. S009·027·045·046·048·083·085·087·089·090·094와 관련된 시험을 [재실행](evidence/photos/README.md)했다. S094의 사람 판정은 대기 상태다.
+- 사용자 요청으로 기존 이미지 입력 제한을 변경했다. 일반 광고의 선택 항목 `photo`에 사진 한 장의 가공된 선택 영역과 배치 방식을 저장한다. 템플릿 전환 시 새 상품에 사진을 자동 복사하지 않는다. 사진과 새 배치 방식이 없는 기존 프로젝트와 작업은 호환된다.
+- 형상 자동 생성과 사진에서의 문자 인식은 제공하지 않는다. 저장소의 기존 캔과 시계 JPG를 시험 자료로 사용했다. 별도 실물 원본은 제공되지 않았다. [사진 제작 안내](docs/photos.md), [Windows 전달본](evidence/qa/bundle.json), [재편집용 설정](examples/photo-can.json)을 참조한다.
+- 이번 추가 작업은 기존 100단계 완료 수에 합산하지 않는다. S004·010·020·094·098·100의 판정은 그대로 보류했다.
 
 ### 2026-12-15 KST · 회차 10 · S091–S100
 

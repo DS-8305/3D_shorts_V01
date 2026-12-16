@@ -2,6 +2,7 @@ import { constants,createReadStream } from 'node:fs';
 import { copyFile,realpath,stat,unlink,rmdir,writeFile } from 'node:fs/promises';
 import { basename,relative,sep } from 'node:path';
 import { createHash,randomUUID } from 'node:crypto';
+import { copyIssues,copyHint } from '../brand/preflight.js';
 import { parseProject } from '../project/schema.js';
 import { resolveProfile } from '../project/profile.js';
 import { child,createFolders,safeName } from './paths.mjs';
@@ -15,6 +16,8 @@ export async function hashFile(path) {
 export async function prepareExport(input,folder,requested={}) {
   const project=parseProject(input);
   if (Array.isArray(project)) throw new TypeError(project.map(i=>i.path+' '+i.hint).join('\n'));
+  const [issue]=copyIssues(project);
+  if (issue) throw new Error(copyHint(issue));
   const options=Array.isArray(requested) ? {formats:requested} : requested;
   const list=options.formats ?? project.output.formats;
   if (!Array.isArray(list) || !list.length || !list.every(k=>['html','mp4','png'].includes(k))
@@ -52,8 +55,10 @@ export async function prepareExport(input,folder,requested={}) {
     const {size}=await stat(file);
     if (!size) throw new Error('빈 파일은 결과로 저장할 수 없습니다.');
     const sha256=await hashFile(file);
-    await copyFile(file,dest,constants.COPYFILE_EXCL);
     const item={...details,format,path:relative(root,dest).split(sep).join('/'),bytes:size,sha256};
+    // A batch can reconcile this verified file even if the next checkpoint fails.
+    await options.beforePublish?.(item);
+    await copyFile(file,dest,constants.COPYFILE_EXCL);
     results.push(item);
     return item;
   }

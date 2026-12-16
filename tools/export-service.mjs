@@ -72,12 +72,16 @@ function validate(input,requested) {
 export function submitExport(session,input,requested={},measure=false) {
   if (session.closed) throw new Error('종료된 편집기입니다.');
   if (session.batch?.busy || session.changing) throw Error('일괄 제작이 멈춘 뒤 내보내세요.');
-  if (session.current?.busy) return session.current;
   const {project,formats,folder,poster,name}=validate(input,requested);
+  const key=createHash('sha256').update(JSON.stringify({project,formats,folder,poster,name,measure})).digest('hex');
+  if (session.current?.busy) {
+    if (session.current.key===key) return session.current;
+    throw Object.assign(Error('다른 작업이 진행 중입니다. 완료 후 다시 시도하세요.'),{code:'CONFLICT'});
+  }
   const controller=new AbortController();
   const {signal}=controller;
   const handle={
-    id:randomUUID(),busy:true,measure,cancel:()=>controller.abort(),
+    id:randomUUID(),key,busy:true,measure,cancel:()=>controller.abort(),
     progress:{phase:'prepare',percent:0},
   };
   // Reserve synchronously so repeated clicks cannot both reach the file system.
@@ -153,5 +157,5 @@ export async function serveExport(session,req,res) {
       return res.end(bytes);
     }
     json(404,{error:'알 수 없는 작업입니다.'});
-  } catch (e) { json(400,{error:failureHint(e)}); }
+  } catch (e) { json(e.code==='CONFLICT'?409:400,{error:failureHint(e)}); }
 }

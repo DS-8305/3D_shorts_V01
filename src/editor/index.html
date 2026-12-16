@@ -116,6 +116,28 @@
       <label class="color">제품 색상<input type="color" id="finish"></label>
     </div>
     <div id="products" role="group" aria-label="상품 선택"></div>
+    <section id="photoPanel" aria-label="상품 이미지">
+      <div class="photoLine">
+        <button id="photoPick" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 5-6 4 4"/></svg>
+          <span id="photoPickLabel">상품 사진 넣기</span>
+        </button>
+        <button id="photoRemove" hidden>삭제</button>
+        <input type="file" id="photoInput" hidden accept="image/jpeg,image/png,image/webp">
+      </div>
+      <p id="photoHint" class="note" role="status">JPG · PNG · WebP 선택, 끌어 놓기 또는 Ctrl+V</p>
+      <div id="photoTools" hidden>
+        <div class="photoLine">
+          <img alt="선택한 상품 사진" id="photoThumb">
+          <label>사진 위치<select id="photoMode"><option value="ending">마지막 장면</option><option value="surface">상품 표면</option></select></label>
+        </div>
+        <div class="photoLine">
+          <select id="paletteTarget" aria-label="사진에서 고른 색 적용 위치"><option value="product">제품 색상</option><option value="brand">브랜드 색상</option></select>
+          <div id="photoColors" role="group" aria-label="사진의 대표 색상"></div>
+        </div>
+        <p class="note">색을 누르면 선택한 위치에 적용됩니다. 사진은 이 상품의 설정과 광고에 포함됩니다.</p>
+      </div>
+    </section>
     <p id="switchNote" class="note" role="status" hidden></p>
     <div class="mode" id="mode" hidden><button id="standard">일반 광고</button><button id="v2">V2 기준</button></div>
     <div class="brandHeading"><h2>브랜드 문구</h2><button id="example">문구 예시</button><label class="color"><input id="color" type="color"><span id="hex"></span></label></div>
@@ -162,6 +184,23 @@
     <div id="spec"></div>
   </aside>
 </main>
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <div class="boardHead"><h2 id="photoTitle">상품 사진 선택</h2><button id="cropZoom" aria-pressed="false">크게 보기</button><button id="photoCancel" aria-label="사진 선택 닫기">닫기</button></div>
+  <p class="note">광고에 쓸 영역을 드래그하세요. 전체 사진을 쓰려면 그대로 적용하세요.</p>
+  <div id="cropViewport"><div id="cropFrame"><img alt="영역을 선택할 원본 사진" id="cropImage" draggable="false"><div id="cropRect"></div></div></div>
+  <div id="cropFields">
+    <label>왼쪽<input id="cropX" type="number" min="0" step="1"></label>
+    <label>위쪽<input id="cropY" type="number" min="0" step="1"></label>
+    <label>너비<input id="cropW" type="number" min="1" step="1"></label>
+    <label>높이<input id="cropH" type="number" min="1" step="1"></label>
+  </div>
+  <p class="note" id="cropStatus" role="status"></p>
+  <div class="photoLine">
+    <button id="photoReset">전체 선택</button>
+    <select id="cropMode" aria-label="사진 적용 위치"><option value="ending">마지막 장면</option><option value="surface">상품 표면</option></select>
+    <button class="primary" id="photoApply">적용</button>
+  </div>
+</dialog>
 <dialog id="batchDialog" aria-labelledby="batchTitle">
   <div class="boardHead">
     <h2 id="batchTitle">일괄 제작</h2>
@@ -228,6 +267,7 @@
   <div class="boardHead"><h2 id="exportTitle">광고 내보내기</h2><button id="closeExport" aria-label="내보내기 창 닫기">닫기</button></div>
   <div id="exportBody">
     <p id="exportSummary"></p>
+    <p id="exportWarning" role="alert" hidden></p>
     <fieldset id="exportSettings">
       <legend>저장할 파일</legend>
       <div class="exportTypes">

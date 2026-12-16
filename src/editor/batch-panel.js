@@ -1,3 +1,4 @@
+import { copyIssues,copyHint } from '../brand/preflight.js';
 import { parseBatch } from '../batch/import.mjs';
 import { addEntry,readEntries,showPreview } from './batch-preview.js';
 import { showResults,viewFile } from './results.js';
@@ -44,8 +45,19 @@ export function bindQueue({read,pause,load}) {
     reset();
     const request=revision;
     try {
-      const v=await api('preview',input());
+      const batch=input();
+      const v=await api('preview',batch);
       if (request!==revision) return;
+      if (!v.issues.length) {
+        const {rows}=parseBatch(batch.text,batch.format,batch.base);
+        const byLine=new Map(rows.map(r=>[r.line,r.project]));
+        for (const item of v.items) {
+          const p=byLine.get(item.lines[0]);
+          for (const issue of copyIssues({...p,output:{...p.output,aspect:item.aspect}})) {
+            v.issues.push({lines:item.lines,message:copyHint(issue)});
+          }
+        }
+      }
       showPreview(v);
       if (v.issues.length || !v.ads) {
         el('batchHint').textContent='표시된 행을 고치고 다시 확인하세요.';
@@ -127,6 +139,7 @@ export function bindQueue({read,pause,load}) {
     el('batchSetup').hidden=el('batchMonitor').hidden=false;
     showTracker(false);
     el('batchProfile').textContent=base.direction.duration+'초　'+base.output.fps+' fps　'+base.output.size.toUpperCase();
+    if (base.photo) el('batchProfile').textContent+=' · 사진은 현재 상품에만 적용';
     for (const f of formats) f.checked=base.output.formats.includes(f.value);
     const entries=readEntries();
     el('batchRows').replaceChildren();

@@ -1,3 +1,4 @@
+import { surfaces, validPhoto } from '../brand/photo.js';
 import { overrideIssues } from '../direction/overrides.js';
 import { styles, backgrounds } from '../direction/looks.js';
 import { profileIssues } from './profile.js';
@@ -28,7 +29,7 @@ export function parseProject(raw) {
     if (!valid) issue(path, '값이 없거나 형식이 잘못됐습니다.', hint);
   }
 
-  if (!fields('', raw, ['schemaVersion', 'product', 'brand', 'direction', 'audio', 'output', 'seed'])) return issues;
+  if (!fields('', raw, ['schemaVersion', 'product', 'brand', 'direction', 'audio', 'output', 'seed', 'photo'])) return issues;
   const { schemaVersion, product, brand, direction, audio, output, seed } = raw;
   requireValue('schemaVersion', schemaVersion === 1, '버전 1의 설정을 사용하세요.');
   requireValue('seed', isUint32(seed), '0~4294967295 사이의 정수를 입력하세요.');
@@ -39,6 +40,12 @@ export function parseProject(raw) {
       if (object(product.options)) issues.push(...optionIssues(product.id,product.options));
       else issue('product.options','상품 옵션이 없습니다.','상품별 치수와 색상을 확인하세요.');
     }
+  }
+  if (Object.hasOwn(raw,'photo') && fields('photo',raw.photo,['mode','src'])) {
+    const {src,mode}=raw.photo;
+    requireValue('photo.src',validPhoto(src),'편집기에서 선택 영역을 다시 저장하세요.');
+    requireValue('photo.mode',direction?.duration!=='v2' && (mode==='ending' ||
+      (mode==='surface' && Object.hasOwn(surfaces,product?.id))),'일반 광고에서 지원하는 사진 위치를 선택하세요.');
   }
   const labels = ['name', 'productName', 'tagline', 'wordmark'];
   if (fields('brand', brand, [...labels, 'color'])) {

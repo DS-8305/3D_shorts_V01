@@ -3,7 +3,8 @@ import { layoutBrand } from '../brand/layout.js';
 import { canvasMetrics, paintBrand } from '../brand/paint.js';
 import { pass } from './pass.js';
 import { disposeTree } from './context.js';
-import { endBox } from '../direction/titles.js';
+import { photoBox } from '../brand/photo.js';
+import { endBox,zones } from '../direction/titles.js';
 
 const card=`
 varying vec2 uv0;uniform sampler2D letters;uniform float reveal;
@@ -42,7 +43,24 @@ function paintCue(ctx,layout,light) {
   paintBrand(ctx,layout);
 }
 
-export function createTitle(profile, brand, referenceTitle, film) {
+function paintPhoto(ctx,image,area,w,h,light,tint) {
+  ctx.save();
+  ctx.fillStyle=light?'#f7f7f6':'#10131b';
+  ctx.fillRect(0,0,w,h);
+  const {x,y,width,height}=photoBox(area,image.width,image.height);
+  const gradient=ctx.createRadialGradient(x+width/2,y+height/2,0,x+width/2,y+height/2,Math.max(width,height)*.87);
+  gradient.addColorStop(0,tint+(light?'44':'50'));
+  gradient.addColorStop(1,tint+'00');
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,w,h);
+  ctx.shadowColor=light?'#191c232f':'#0007';
+  ctx.shadowBlur=36*ctx.getTransform().a;
+  ctx.shadowOffsetY=12*ctx.getTransform().a;
+  ctx.drawImage(image,x,y,width,height);
+  ctx.restore();
+}
+
+export function createTitle(profile, brand, referenceTitle, film, image) {
   let texture, issues = [];
   if (referenceTitle) {
     texture = referenceTitle();
@@ -62,18 +80,21 @@ export function createTitle(profile, brand, referenceTitle, film) {
     const cap=Math.max(Math.floor(1080*.036),Math.floor(limit));
     let layout=layoutBrand(brand,scaled(cue.box),metrics,Math.min(96,cap));
     const minimum=1080*.018;
-    if (layout.issues.length || layout.lines.some(l=>l.size<minimum)) {
+    if (!image && (layout.issues.length || layout.lines.some(l=>l.size<minimum))) {
       cue.dedicated=true;
       cue.box=endBox(profile);
       layout=layoutBrand(brand,scaled(cue.box),metrics);
     }
     const light=film.look.background==='white';
-    if (cue.dedicated) {
+    if (cue.dedicated && !layout.issues.length) {
       ctx.fillStyle=light ? '#f4f5f8' : '#10131b';
       ctx.fillRect(0,0,width/scale,height/scale);
     }
     issues=layout.issues;
-    if (!issues.length) paintCue(ctx,layout,light);
+    if (!issues.length) {
+      if (image) paintPhoto(ctx,image,scaled(zones(profile).reserved),width/scale,height/scale,light,brand.color);
+      paintCue(ctx,layout,light);
+    }
     texture = new T.CanvasTexture(canvas);
     texture.anisotropy = 4;
   }

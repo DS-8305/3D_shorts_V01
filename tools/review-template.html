@@ -36,12 +36,13 @@ function update(){
   const values=all();
   el('count').textContent=values.filter(r=>r.verdict!=='미확인').length+' / '+values.length+'개 판정';
 }
+const changed=new Set();
 function field(item){
   const select=node('select');
   select.setAttribute('aria-label',item.criterion||item.name);
   options.forEach(v=>select.add(new Option(v,v)));
   select.value=item.verdict;
-  select.onchange=()=>{item.verdict=select.value;update();};
+  select.onchange=()=>{item.verdict=select.value;changed.add(item);update();};
   return select;
 }
 function show(p){
@@ -80,7 +81,8 @@ for (const p of data.products) {
 el('save').onclick=()=>{
   const who=el('reviewer').value.trim();
   if (!who) {el('message').textContent='검토자 별칭을 입력하세요.';el('reviewer').focus();return;}
-  for (const item of all()) item.reviewer=item.verdict==='미확인'?null:who;
+  for (const item of changed) item.reviewer=item.verdict==='미확인'?null:who;
+  changed.clear();
   const a=node('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,reviewer:who},null,2)],{type:'application/json'}));
   a.download='shorts-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
@@ -92,7 +94,12 @@ el('file').onchange=async e=>{
     const records=[...saved.items,...saved.reference];
     if (records.length!==all().length || !all().every((r,i)=>r.id===records[i].id && r.criterion===records[i].criterion && r.frame===records[i].frame && options.includes(records[i].verdict))
       || !data.products.every((p,i)=>p.sha256===saved.products[i].sha256)) throw Error();
-    all().forEach((r,i)=>r.verdict=records[i].verdict);
+    changed.clear();
+    all().forEach((r,i)=>{
+      const record=records[i];
+      r.verdict=record.verdict;
+      r.reviewer=r.verdict==='미확인'?null:record.reviewer||saved.reviewer||null;
+    });
     data.products.forEach((p,i)=>p.note=saved.products[i].note||'');
     el('reviewer').value=saved.reviewer||'';
     show(current);compare();update();el('message').textContent='저장한 판정을 불러왔습니다.';

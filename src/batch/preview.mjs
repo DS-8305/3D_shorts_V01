@@ -1,3 +1,4 @@
+import { copyIssues,copyHint } from '../brand/preflight.js';
 import { statfs } from 'node:fs/promises';
 import { dirname,resolve } from 'node:path';
 import { safeName } from '../export/paths.mjs';
@@ -30,6 +31,7 @@ export function previewBatch(plan,{freeBytes,missing={},secondsPerFrame=0.125}={
     const {width,height,frameCount,duration}=resolveProfile(p.output,p.direction.duration);
     const ratio=width*height/(1920*1080);
     const fail=message=>issues.push({lines,message});
+    for (const issue of copyIssues(p)) fail(copyHint(issue));
     if (!validName(name)) fail('파일 경로와 이름을 확인하세요. 특수 기호 없이 46자 이내로 입력하세요.');
     const names=p.output.formats.map(f=>{
       counts[f]++;
