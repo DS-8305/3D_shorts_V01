@@ -41,7 +41,7 @@ export async function openImage(file) {
 export function bindPhotoPanel({read,change,pause,multiple}) {
   const panel=el('photoPanel'),dialog=el('photoDialog'),hint=el('photoHint'),file=el('photoInput');
   const crop=bindCrop();
-  let source,last,revision=0;
+  let source,last,original,revision=0;
   function edit(fn) {
     const next=structuredClone(read());
     fn(next);
@@ -57,6 +57,7 @@ export function bindPhotoPanel({read,change,pause,multiple}) {
         return;
       }
       pause();
+      original=file;
       source=image;
       dialog.showModal();
       placement(el('cropMode'),read().product.options.container==='tint'?null:id,read().photo?.mode??'ending');
@@ -85,12 +86,18 @@ export function bindPhotoPanel({read,change,pause,multiple}) {
     panel.classList.remove('drag');
     pick(e.dataTransfer.files);
   };
+  el('photoLift').onclick=()=>{
+    if(!original) return;
+    const file=original;
+    dialog.close();
+    multiple([file]);
+  };
   el('photoCancel').onclick=()=>dialog.close();
   dialog.onclose=()=>{
     revision++;
     el('cropImage').removeAttribute('src');
     if (source) URL.revokeObjectURL(source.src);
-    source=null;
+    source=original=null;
   };
   el('photoApply').onclick=async()=>{
     const rect=crop.read();

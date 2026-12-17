@@ -1,9 +1,11 @@
 {
   "name": "3d-shorts-v01",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test test/plan/*.test.mjs",
     "preflight": "node tools/preflight.mjs",
@@ -39,8 +41,18 @@
     "check:batch": "npm run review && node test/flows/batch.mjs && node test/flows/batch-editor.mjs",
     "check:catalog": "node test/flows/catalog.mjs",
     "check:wearables": "node test/flows/eight-products.mjs",
-    "check:review": "npm run review && node test/review.mjs"
+    "check:review": "npm run review && node test/review.mjs",
+    "setup:vision": "node tools/vision-models.mjs",
+    "check:relief": "npm run review && node test/flows/relief.mjs"
   },
-  "dependencies": { "three": "0.180.0" },
-  "devDependencies": { "esbuild": "0.25.12", "playwright-core": "1.61.1" }
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.1"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "1.22.0"
+  }
 }

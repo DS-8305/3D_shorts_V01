@@ -1,3 +1,4 @@
+import { finishes,validRange } from '../brand/view.js';
 import { surfaces, validPhoto } from '../brand/photo.js';
 import { overrideIssues } from '../direction/overrides.js';
 import { styles, backgrounds } from '../direction/looks.js';
@@ -47,8 +48,14 @@ export function parseProject(raw) {
     requireValue('photo.mode',direction?.duration!=='v2' && (mode==='ending' ||
       (mode==='surface' && product?.options?.container!=='tint' && Object.hasOwn(surfaces,product?.id))),'일반 광고에서 지원하는 사진 위치를 선택하세요.');
   }
-  if (Object.hasOwn(raw,'story') && fields('story',raw.story,['items','photosOnly'])) {
-    const {items,photosOnly}=raw.story;
+  if (Object.hasOwn(raw,'story') && fields('story',raw.story,['items','photosOnly','relief'])) {
+    const {items,photosOnly,relief}=raw.story;
+    if(Object.hasOwn(raw.story,'relief') && fields('story.relief',relief,['depth','amount','finish'])) {
+      requireValue('story.relief',photosOnly===true && items?.length===1,'사진 한 장을 선택하세요.');
+      requireValue('story.relief.amount',Number.isInteger(relief.amount) && relief.amount>=0 && relief.amount<=100,'입체감은 0~100 사이의 정수입니다.');
+      requireValue('story.relief.finish',finishes.includes(relief.finish),'표면 재질을 확인하세요.');
+      if(Object.hasOwn(relief,'depth')) requireValue('story.relief.depth',validRange(relief.depth),'사진을 다시 분석하세요.');
+    }
     requireValue('story',!Object.hasOwn(raw,'photo') && direction?.duration!=='v2' &&
       typeof photosOnly==='boolean','일반 광고에서 사진 구성을 한 가지만 선택하세요.');
     if (!Array.isArray(items) || items.length<1 || items.length>6) {
@@ -57,7 +64,7 @@ export function parseProject(raw) {
       for(const [i,item] of items.entries()) {
         const key='story.items.'+i;
         if (!fields(key,item,['src','caption'])) continue;
-        requireValue(key+'.src',validPhoto(item.src),'상품 사진을 다시 선택하세요.');
+        requireValue(key+'.src',validPhoto(item.src,!!relief),'상품 사진을 다시 선택하세요.');
         requireValue(key+'.caption',typeof item.caption==='string' && item.caption.length<=36 &&
           !/[\r\n]/.test(item.caption),'장면별 문구는 한 줄 36자 이내로 입력하세요.');
       }

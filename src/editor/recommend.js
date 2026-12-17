@@ -75,15 +75,15 @@ export function composeCopy(text,id,variant=0) {
   return {name:brand||'PICK',productName,wordmark:word||spec||(id==='lipTint'?'LIP TINT':'DETAIL'),tagline:choices[variant%3],color:'#f5d495'};
 }
 
-export function makeStory(base,{id,items,brand,color,fps=120,photosOnly=false}) {
+export function makeStory(base,{id,items,brand,color,fps=120,photosOnly=false,relief}) {
   const tint=id==='lipTint';
   const model=tint?'cosmetic':id||base.product.id;
-  const same=base.story && base.product.id===model && (!id || (base.product.options.container==='tint')===tint);
+  const same=base.story && !!base.story.relief===!!relief && base.product.id===model && (!id || (base.product.options.container==='tint')===tint);
   const options=same?{...base.product.options}:tint?tubeOptions():productOptions(model);
   if(color) options.color=color;
   return {
     schemaVersion:1,product:{id:model,options},brand:{...brand},
-    story:{items:items.map(({src,caption})=>({src,caption})),photosOnly:photosOnly||!id},
+    story:{items:items.map(({src,caption})=>({src,caption})),photosOnly:!!relief||photosOnly||!id,...(relief?{relief}:{})},
     output:{size:'fhd',aspect:'9:16',fps,formats:['mp4','html','png']},
     direction:{style:base.direction.style,background:base.direction.background,duration:20,
       overrides:same && base.direction.duration===20 ? structuredClone(base.direction.overrides) : []},

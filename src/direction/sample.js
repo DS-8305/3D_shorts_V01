@@ -1,3 +1,4 @@
+import { sampleRelief } from './relief.js';
 import { sampleAction } from './actions.js';
 import { sampleCamera } from './camera.js';
 import { frameMove } from './moves.js';
@@ -5,6 +6,7 @@ import { frameMove } from './moves.js';
 export function sampleFilm(film,frame) {
   const { profile, cuts, titles:[cue], look, product }=film;
   if (!Number.isFinite(frame) || frame<0 || frame>=profile.frameCount) throw new RangeError('시간표 범위를 확인하세요.');
+  if(product.relief) return sampleRelief(film,frame);
   const part=cuts.findIndex(c=>frame<c.endFrame);
   const cut=cuts[part];
   const phase=Math.min(1,(frame-cut.startFrame)/(cut.endFrame-cut.startFrame-1));

@@ -1,3 +1,4 @@
+import { reliefFilm } from './relief.js';
 import { planPhotos } from './photos.js';
 import { seedFor } from '../project/seed.js';
 import { resolveProfile } from '../project/profile.js';
@@ -8,7 +9,7 @@ import { makeMove, boxFor } from './moves.js';
 import { planTitles } from './titles.js';
 import { applyKeys, overrideIssues } from './overrides.js';
 
-export function compileFilm(project, product = describeProduct(project.product)) {
+export function compileFilm(project, product) {
   const { output, direction, brand, seed }=project;
   const { duration, style, background, overrides }=direction;
   if (duration==='v2') throw new TypeError('V2는 보관한 전용 시간표를 사용합니다.');
@@ -16,6 +17,8 @@ export function compileFilm(project, product = describeProduct(project.product))
   const look=resolveLook(style,background);
   const issues=overrideIssues(overrides,false);
   if (issues.length) throw new TypeError(issues[0].reason);
+  if(project.story?.relief) return reliefFilm(project,profile,look);
+  product??=describeProduct(project.product);
   const cuts=planCuts(product,profile,style);
   const events=[];
   let opened=false;

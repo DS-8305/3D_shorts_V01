@@ -11,3 +11,11 @@
 Node.js와 npm, Chrome 또는 Edge, FFmpeg와 FFprobe는 사용 환경에서 별도로 준비합니다. 브라우저, 인코더와 설치된 패키지 폴더는 ZIP에 포함하지 않습니다. FFmpeg는 이 PC에서 사용자 도구로 실행했습니다. 별도의 실행 파일을 재배포할 때는 해당 빌드의 고지를 별도로 확인하세요.
 
 제품은 코드로 제작한 시연용 모델입니다. MORU 등 예시 문구와 MacBook Pro / M6 Pro 콘셉트 표시는 광고 제작 기능을 보여 주기 위한 것입니다. 공식 제품 사양이나 제조사의 추천을 의미하지 않습니다. 기준 V2는 사용자가 공유를 허용한 자료입니다. 배경음악과 효과음은 프로그램이 합성합니다.
+
+## 로컬 사진 분석
+
+Windows 배포본에는 아래의 ONNX 가중치와 고지가 들어 있습니다. 소스에서 설치하면 `tools/vision-models.mjs`가 같은 파일을 받고 해시를 검사합니다.
+
+- [BiRefNet Lite](https://huggingface.co/onnx-community/BiRefNet_lite-ONNX) · ZhengPeng 및 ONNX Community · [MIT](../models/birefnet.txt)
+- [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) · Depth Anything 및 ONNX Community · [Apache 2.0](../models/depth-anything.txt)
+- [ONNX Runtime](https://github.com/microsoft/onnxruntime) · Microsoft · [MIT](../models/onnxruntime.txt) · 로컬 실행 시 선택 의존성으로 설치됩니다.

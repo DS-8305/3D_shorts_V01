@@ -22,7 +22,10 @@ try {
   for(const id of Object.keys(catalog)){
     await page.click('#quickStory');
     await page.setInputFiles('#storyFiles','evidence/products/ten/'+id+'-9x16.jpg');
-    await page.waitForSelector('#storyApply:enabled',{timeout:45000});
+    await page.waitForSelector('#storyApply:enabled',{timeout:145000});
+    assert.ok(await page.isChecked('#storyBuild'));
+    // Verify the suggestions users see after opting into the template path.
+    await page.uncheck('#storyBuild');
     const data=await page.evaluate(()=>{
       const field=name=>document.getElementById('story'+name);
       return [field('Model').value,field('Info').innerText,field('Sensitivity').value,

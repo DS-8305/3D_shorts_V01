@@ -150,18 +150,20 @@ function update(group) {
   pressed(el('standard'), !v2);
   pressed(el('v2'), v2);
   const id = project.product.id;
-  el('mode').hidden = id !== 'macbook';
+  const relief=!!project.story?.relief;
+  el('mode').hidden = relief || id !== 'macbook';
   el('profile').disabled = v2;
   panel.sync(project);
   showAudio(project.audio);
-  el('dimensions').hidden=v2;
-  el('cosmeticChooser').hidden=id!=='cosmetic';
+  el('dimensions').hidden=v2||relief;
+  el('cosmeticChooser').hidden=relief||id!=='cosmetic';
   el('cosmeticShape').value=project.product.options.container??'jar';
   el('finish').disabled = v2;
+  el('finish').parentElement.firstChild.textContent=relief?'배경 색조':'제품 색상';
   el('finish').value = project.product.options.color;
   el('stage').dataset.product = id;
-  for (const button of el('products').children) pressed(button, button.dataset.product === id);
-  el('hint').textContent = v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
+  for (const button of el('products').children) pressed(button, !relief && button.dataset.product === id);
+  el('hint').textContent = relief ? '사진 속 색상과 인쇄를 유지합니다. 사진 구성에서 입체감과 표면 반사를 조절하세요.' : v2 ? 'V2 재생은 원본의 고정 타이틀을 사용합니다.'
     : project.product.options.container==='tint' ? '투명 사각 립 틴트 · 치수는 예시 비율입니다. 제품 색상은 내용물에, 브랜드는 캡에 표시됩니다.'
     : id === 'macbook' ? '문구를 바꾸면 제품 소개 장면에 반영됩니다.'
     : id==='sneaker' ? '배치에서 한 짝이나 한 켤레를 고르세요. 브랜드는 안창에 표시됩니다.'
@@ -237,7 +239,7 @@ function changeProduct(id) {
   // V2 has a separate, fixed timeline. Return to the regular project before
   // changing products, so its reference copy and frame rate cannot leak.
   const previous=states.standard.current;
-  if (id===previous.product.id) return loadProject(previous);
+  if (id===previous.product.id && !previous.story?.relief) return loadProject(previous);
   const next=switchProduct(previous,id);
   const example=exampleFor(previous.product.id).brand;
   const untouched=Object.keys(example).every(k=>example[k]===previous.brand[k]);

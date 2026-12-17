@@ -628,3 +628,26 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
   #export svg { display:block; }
 }
 @media (max-width:380px) { .logo svg { display:none; } .actions button { padding-inline:3px; } }
+
+#storyDialog #storyMethod {display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;cursor:pointer}
+#storyMethod:has(:checked) {background:#283024;color:var(--green)}
+#storyDialog #storyBuild {width:16px;height:16px;accent-color:var(--green);margin:0}
+#storyDepth {white-space:nowrap}
+#storyDepth input {flex:1;min-width:0;accent-color:var(--green)}
+#storyAmountValue {min-width:26px;text-align:right}
+#storyFields #storyAnalysis {color:#b7c6ad}
+#storyFields #storyAnalysis.warning {color:#f5cc9a}
+
+#photoDialog .photoLine,#touchDialog .storyRow {flex-wrap:wrap}
+#photoLift {margin-right:auto;color:var(--green)}
+#touchDialog {background:var(--surface);color:inherit;border:1px solid #42474c;border-radius:14px;width:min(780px,96vw);max-height:96dvh;padding:16px}
+#touchDialog::backdrop {background:#070913d9}
+#touchDialog .boardHead {padding:0;justify-content:space-between}
+#touchDialog button[aria-pressed=true] {color:var(--green);border-color:var(--green)}
+#touchDialog label {min-width:96px}
+#touchDialog input {width:100%;accent-color:var(--green)}
+#touchArea {display:grid;place-items:center;background:#22252b;margin:12px auto}
+#touchCanvas {width:auto;height:auto;max-width:100%;max-height:62dvh;cursor:crosshair;touch-action:none}
+
+#storyDialog #storySkip {margin:6px 22px 8px;color:var(--green)}
+#storyDialog:has(#storySkip:not([hidden])) #storyStatus {padding-left:14px;border-left:2px solid var(--green)}

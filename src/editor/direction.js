@@ -56,6 +56,10 @@ export function createDirectionPanel({read,change}) {
     el('direction').hidden=v2;
     el('live').classList.toggle('editing',!v2 && el('keyEditor').open);
     if (v2) return;
+    const relief=!!project.story?.relief;
+    el('yaw').min=relief?-24:keyLimits.yaw[0];
+    el('yaw').max=relief?24:keyLimits.yaw[1];
+    el('el').max=relief?18:keyLimits.el[1];
     const config=settings(project);
     el('style').value=config.style;
     el('background').value=config.background;

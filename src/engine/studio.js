@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createRelief } from './relief.js';
 import { createPhotoSet } from './photo-set.js';
 import { photoImage } from '../brand/photo-image.js';
 import { createProduct } from '../products/index.js';
@@ -24,16 +25,21 @@ export function createStudio(canvas, project, quality = 'preview') {
   context.project = structuredClone(project);
   let product, lights, lens, title, photoSet, closed = false;
   try {
-    const image=photoImage(project.photo);
-    if (project.photo?.mode==='surface') context.artwork=image;
-    product = createProduct(project.product.id, context, project.product.options);
-    if (reference && !product.referenceTitle) throw new Error('이 상품에는 V2 비교 규격이 없습니다.');
-    const look = configureBackdrop(context,film,product.look);
-    lights = lightStudio(context,look,product.support || product.bounds);
-    lens = createLens(context);
-    title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film,
-      project.story && (!film.product.tint || project.story.photosOnly) ? photoImage(project.story.items[0]) : project.photo?.mode==='ending' ? image : null);
-    if (project.story) photoSet=createPhotoSet(project,film);
+    if(project.story?.relief) {
+      product=createRelief({project,film,context});
+      title=createTitle(profile,project.brand,null,film,null);
+    } else {
+      const image=photoImage(project.photo);
+      if (project.photo?.mode==='surface') context.artwork=image;
+      product = createProduct(project.product.id, context, project.product.options);
+      if (reference && !product.referenceTitle) throw new Error('이 상품에는 V2 비교 규격이 없습니다.');
+      const look = configureBackdrop(context,film,product.look);
+      lights = lightStudio(context,look,product.support || product.bounds);
+      lens = createLens(context);
+      title = createTitle(profile, project.brand, reference ? product.referenceTitle : null, film,
+        project.story && (!film.product.tint || project.story.photosOnly) ? photoImage(project.story.items[0]) : project.photo?.mode==='ending' ? image : null);
+      if (project.story) photoSet=createPhotoSet(project,film);
+    }
   } catch (error) {
     dispose();
     throw error;
@@ -50,8 +56,8 @@ export function createStudio(canvas, project, quality = 'preview') {
     if (u.viewport.value.equals(new T.Vector2(size.width, size.height))) return size;
     renderer.setSize(size.width, size.height, false);
     u.viewport.value.set(size.width, size.height);
-    lights.resize(size.width, size.height);
-    lens.resize(size.width, size.height);
+    lights?.resize(size.width, size.height);
+    lens?.resize(size.width, size.height);
     product.displayPass?.resize(size.width, size.height);
     return size;
   }
@@ -73,6 +79,11 @@ export function createStudio(canvas, project, quality = 'preview') {
     const seconds = timeAt(frame,profile);
     if (reference) return drawAt(seconds,titleOpacity);
     const s = sampleFilm(timeline,frame);
+    if(project.story?.relief) {
+      product.draw(s,titleOpacity!==0);
+      title.draw(renderer,product.camera,titleOpacity??s.title);
+      return s;
+    }
     const { startFrame:start, endFrame:end } = timeline.cuts[s.part];
     const { other, sign } = shutterRange({t:frame},{start,end},exposure);
     return draw(s,sampleFilm(timeline,other),sign,titleOpacity);
@@ -116,7 +127,7 @@ export function createStudio(canvas, project, quality = 'preview') {
 
   resize(live ? canvas.clientWidth || 960 : profile.width, live ? canvas.clientHeight || 540 : profile.height);
   return {
-    context, product, lights, profile, film, issues: [...(film?.issues || []),...title.issues], camera,
+    context, product, lights, profile, film, issues: [...(film?.issues || []),...title.issues], camera:project.story?.relief?product.camera:camera,
     drawFrame, drawAt, resize, dispose,
     heroFrame: reference ? Math.round(sequence.hero * profile.fps) : film.heroFrame,
     markers: reference ? [...sequence.markers] : film.cuts.map(c => c.startFrame/profile.fps),

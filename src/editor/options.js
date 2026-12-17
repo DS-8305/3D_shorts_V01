@@ -5,7 +5,7 @@ export { describeOptions };
 // particular model and cannot safely be converted to another model's axes.
 export function switchProduct(project,id) {
   const next=structuredClone(project);
-  if (id===project.product.id && project.direction.duration!=='v2') return next;
+  if (id===project.product.id && !project.story?.relief && project.direction.duration!=='v2') return next;
   delete next.photo;
   delete next.story;
   next.product={id,options:productOptions(id)};

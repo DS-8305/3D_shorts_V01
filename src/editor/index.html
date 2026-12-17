@@ -122,7 +122,7 @@
     <div class="storyRow" id="storyStart">
       <button id="quickStory" aria-haspopup="dialog">
         <strong>사진으로 20초 쇼츠</strong>
-        <small id="storySummary">1~6장 · 배경 제거와 문구 추천</small>
+        <small id="storySummary">한 장으로 입체화 · 최대 6장</small>
       </button>
       <button id="storyRemove" hidden>사진 빼기</button>
     </div>
@@ -203,7 +203,7 @@
         <input id="storyFiles" type="file" hidden multiple accept="image/jpeg,image/png,image/webp">
       </div>
       <div id="storyPreview">
-        <button id="storyPick">여기에 사진을 끌어 놓거나 선택하세요<small>첫 장은 대표 사진, 다음은 각도별 사진과 접사<br>JPG · PNG · WebP / 장당 최대 25 MiB</small></button>
+        <button id="storyPick">여기에 사진을 끌어 놓거나 선택하세요<small>한 장은 사진 입체화, 여러 장은 장면별 구성<br>JPG · PNG · WebP / 장당 최대 25 MiB</small></button>
         <img id="storyImage" hidden alt="선택한 사진의 적용 결과">
         <canvas id="storyRegion" hidden aria-label="사용할 영역을 드래그하세요"></canvas>
       </div>
@@ -220,9 +220,10 @@
           <button id="storyDelete">삭제</button>
         </div>
         <div class="storyRow">
-          <select id="storyMask" aria-label="배경 처리"><option value="auto">배경 자동 제거</option><option value="trim">제품 영역만 자르기</option><option value="original">배경 유지</option></select>
+          <select id="storyMask" aria-label="배경 처리"><option value="smart" hidden>AI 배경 제거</option><option value="auto">윤곽으로 제거</option><option value="trim">제품 영역만 자르기</option><option value="original">배경 유지</option></select>
           <button id="storyCrop" aria-pressed="false">영역 지정</button><button id="storyWhole">전체</button>
         </div>
+        <button id="storyRetouch" hidden>윤곽 직접 보정</button>
         <label id="storyControl" class="storyRow">감도 <input id="storySensitivity" type="range" min="8" max="120"><output id="storyValue"></output></label>
         <label>이 장면의 문구<input id="storyCaption" type="text" maxlength="36" placeholder="비워 두면 대표 문구 사용"></label>
       </div>
@@ -236,9 +237,19 @@
       <textarea id="storyText" maxlength="9000" rows="4" aria-label="상품 설명" placeholder="브랜드, 상품명, 특징을 한 줄씩 붙여 넣으세요"></textarea>
       <p class="note" id="storyOcr"></p>
       <div class="storyRow">
-        <label>3D 모델<select id="storyModel"><option value="">사진만 사용</option></select></label>
-        <label>제품 색상<input type="color" id="storyColor"></label>
+        <label id="storyMethod" hidden><input type="checkbox" id="storyBuild" checked>사진 한 장 입체화</label>
       </div>
+      <div class="storyRow">
+        <label id="storyTemplate">3D 모델<select id="storyModel"><option value="">사진만 사용</option></select></label>
+        <label id="storyMaterial" hidden>표면 반사<select id="storyFinish">
+          <option value="auto">사진에 맞춤</option><option value="matte">무광</option>
+          <option value="fabric">직물</option><option value="gloss">유광</option>
+          <option value="metal">금속</option><option value="glass">유리 광택</option>
+        </select></label>
+        <label><span id="storyColorLabel">제품 색상</span><input type="color" id="storyColor"></label>
+      </div>
+      <label class="storyRow" id="storyDepth" hidden>입체감 <input id="storyAmount" type="range" min="0" max="100" value="60"><output id="storyAmountValue">60</output></label>
+      <p class="note" id="storyAnalysis" hidden></p>
       <p class="note" id="storyReason"></p>
       <div class="storyRow"><h3>영상에 표시할 문구</h3><button id="storyVariant">다른 문구</button></div>
       <div class="storyRow">
@@ -250,6 +261,7 @@
       <p class="note">추정한 모델과 문구를 확인하세요. 저장 파일에는 편집된 사진과 표시할 문구가 들어갑니다.</p>
     </section>
   </fieldset>
+  <button id="storySkip" hidden>AI 분석을 건너뛰고 윤곽 사용</button>
   <p class="note" id="storyStatus" role="status"></p>
   <footer class="storyRow">
     <span>9:16 · FHD · 20초</span>
@@ -269,9 +281,21 @@
   </div>
   <p class="note" id="cropStatus" role="status"></p>
   <div class="photoLine">
+    <button id="photoLift" title="원본을 사진 쇼츠에서 엽니다">원본 입체화</button>
     <button id="photoReset">전체 선택</button>
     <select id="cropMode" aria-label="사진 적용 위치"><option value="ending">마지막 장면</option><option value="surface">상품 표면</option></select>
     <button class="primary" id="photoApply">적용</button>
+  </div>
+</dialog>
+<dialog id="touchDialog" aria-labelledby="touchTitle">
+  <div class="boardHead"><h2 id="touchTitle">윤곽 직접 보정</h2><button id="touchClose">취소</button></div>
+  <p class="note">흐리게 보이는 곳은 영상에서 제외됩니다. 원본이 남아 있는 부분을 드래그해 복원하세요.</p>
+  <div id="touchArea"><canvas id="touchCanvas" aria-label="지우거나 복원할 곳을 드래그하세요"></canvas></div>
+  <div class="storyRow">
+    <button id="touchErase">지우기</button><button id="touchRestore">복원</button>
+    <label>크기<input id="touchSize" type="range" min="3" max="75" value="22"></label>
+    <button id="touchUndo">한 획 취소</button>
+    <button id="touchApply" class="primary">보정 적용</button>
   </div>
 </dialog>
 <dialog id="batchDialog" aria-labelledby="batchTitle">

@@ -23,7 +23,7 @@ export function bindFiles({read,load,errors}) {
     const data=new Blob([encodeProject(project)],{type:'application/json'});
     const link=document.createElement('a');
     link.href=URL.createObjectURL(data);
-    link.download=project.direction.duration==='v2' ? 'mac-reference.json' : project.product.id+'-project.json';
+    link.download=project.story?.relief?'photo-3d-project.json':project.direction.duration==='v2' ? 'mac-reference.json' : project.product.id+'-project.json';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),15000);
   };

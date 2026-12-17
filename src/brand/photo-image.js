@@ -12,14 +12,14 @@ export function photoImage(photo) {
 export function isReady(photo) {
   return !photo || (photo.items ? photo.items.every(isReady) : images.has(photo.src));
 }
-export async function preparePhoto(photo) {
-  if (photo?.items) return Promise.all(photo.items.map(preparePhoto));
+export async function preparePhoto(photo,large=false) {
+  if (photo?.items) return Promise.all(photo.items.map(item=>preparePhoto(item,!!photo.relief)));
   if (isReady(photo)) {
     const image=photoImage(photo);
     if (image) { images.delete(photo.src); images.set(photo.src,image); }
     return image;
   }
-  if (!validPhoto(photo.src)) throw Error('상품 사진 형식을 확인하세요.');
+  if (!validPhoto(photo.src,large)) throw Error('상품 사진 형식을 확인하세요.');
   const image=new Image();
   image.src=photo.src;
   try {await image.decode();}

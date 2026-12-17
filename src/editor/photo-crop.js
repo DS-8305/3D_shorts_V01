@@ -1,19 +1,19 @@
-import { maxPhotoLength,maxSide,validPhoto } from '../brand/photo.js';
+import { maxPhotoLength,maxSide,validPhoto,reliefLimit } from '../brand/photo.js';
 
 const el=id=>document.getElementById(id);
 
-export function cropPhoto(image,rect) {
+export function cropPhoto(image,rect,large=false) {
   const {x,y,w,h}=rect;
   const canvas=document.createElement('canvas');
   const g=canvas.getContext('2d');
-  let scale=Math.min(1,maxSide/Math.max(w,h));
+  let scale=Math.min(1,(large?reliefLimit.side:maxSide)/Math.max(w,h));
   for (let i=0;i<6;i++,scale*=.77) {
     canvas.width=Math.max(1,Math.round(w*scale));
     canvas.height=Math.max(1,Math.round(h*scale));
     g.imageSmoothingQuality='high';
     g.drawImage(image,x,y,w,h,0,0,canvas.width,canvas.height);
-    const src=canvas.toDataURL('image/webp',.93);
-    if (src.length<=maxPhotoLength && validPhoto(src)) return src;
+    const src=canvas.toDataURL('image/webp',large?.987:.93);
+    if (src.length<=(large?reliefLimit.length:maxPhotoLength) && validPhoto(src,large)) return src;
   }
   throw Error('선택 영역을 줄이거나 다른 사진을 선택하세요.');
 }

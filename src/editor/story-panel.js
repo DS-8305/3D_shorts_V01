@@ -1,3 +1,7 @@
+import { cropPhoto } from './photo-crop.js';
+import { validPhoto } from '../brand/photo.js';
+import { bindRetouch } from './retouch.js';
+import { buildView,inferView } from './relief-view.js';
 import { preparePhoto,photoImage } from '../brand/photo-image.js';
 import { copyIssues,copyHint } from '../brand/preflight.js';
 import { catalog } from '../products/catalog.js';
@@ -24,7 +28,8 @@ function reopen(photo) {
   const image=photoImage(photo);
   const source=Object.assign(document.createElement('canvas'),{width:image.width,height:image.height});
   source.getContext('2d').drawImage(image,0,0);
-  return {...photo,source,rect:full(source),mode:'original',tolerance:62,info:'저장된 사진'};
+  const src=validPhoto(photo.src)?photo.src:cropPhoto(source,full(source));
+  return {...photo,src,source,rect:full(source),mode:'original',tolerance:62,info:'저장된 사진'};
 }
 
 // Map pointer positions through letterboxing to the working raster.
@@ -97,8 +102,12 @@ function bindRegion(canvas,commit) {
 export function bindStory({read,pause,load,movie}) {
   const dialog=el('Dialog'),files=el('Files'),preview=el('Preview'),image=el('Image');
   const model=el('Model'),description=el('Text'),region=el('Region'),speed=el('Speed');
+  const build=el('Build'),amount=el('Amount'),finish=el('Finish');
+  const raised=()=>items.length===1 && build.checked;
   const inputs={name:el('Brand'),productName:el('Name'),wordmark:el('Word'),tagline:el('Tag')};
   let items=[],index=0,revision=0,variant=0,busy=false,custom=false,ink;
+  const touch=bindRetouch(strokes=>change({strokes}));
+  el('Retouch').onclick=()=>touch(...buildView(items[index],true));
   const chooseRegion=bindRegion(region,rect=>change({rect}));
   const quick=document.getElementById('quickStory');
   for(const [id,product] of Object.entries(catalog)) model.add(new Option(product.name,id));
@@ -106,6 +115,46 @@ export function bindStory({read,pause,load,movie}) {
   for(const rate of rates) speed.add(new Option(rate+' fps',rate));
   el('Movie').hidden=el('Scan').hidden=!token;
 
+  let inference;
+  el('Skip').onclick=()=>inference?.abort();
+  async function analyze(item) {
+    if(!token || item.page && item.rect.h>item.rect.w*3) return;
+    note('PC에서 제품 경계와 깊이를 분석하고 있습니다…');
+    const controller=inference=new AbortController();
+    el('Skip').hidden=false;
+    try { item.vision=await inferView(item,token,controller.signal); }
+    catch { item.vision=undefined;item.skipped=controller.signal.aborted; }
+    finally {
+      if(inference===controller){
+        inference=undefined;
+        el('Skip').hidden=true;
+      }
+    }
+  }
+  function view(item) {
+    if(!item || !raised()) return item;
+    return item.view??=buildView(item);
+  }
+  function method(item) {
+    const enabled=raised(),active=view(item);
+    el('Method').hidden=items.length!==1;
+    el('Template').hidden=el('Reason').hidden=enabled;
+    el('Retouch').hidden=!enabled;
+    el('Material').hidden=el('Depth').hidden=el('Analysis').hidden=!enabled;
+    el('Caption').placeholder=enabled?'도입 장면에 표시할 한 줄':'비워 두면 대표 문구 사용';
+    el('ColorLabel').textContent=enabled?'배경 색조':'제품 색상';
+    el('Mask').options[0].disabled=el('Mask').options[0].hidden=!enabled||!item?.vision;
+    el('AmountValue').value=amount.value;
+    if(enabled){
+      const text=active.depth?'AI가 추정한 깊이':'윤곽으로 추정한 깊이';
+      el('Analysis').classList.toggle('warning',!active.cut);
+      el('Analysis').textContent=(active.cut?'': '배경도 함께 보입니다. 영역 지정 또는 감도를 조정하세요. ')+
+        text+'와 사진의 색·무늬를 사용합니다. 보이지 않는 뒷면은 회전 범위에서 제외합니다.'+
+        (!active.depth&&token&&!item.page&&!item.skipped?' AI 분석을 사용하려면 모델 설치를 확인하세요.':'');
+    }
+  }
+  build.onchange=()=>{if(!custom) suggest();show(index);};
+  amount.oninput=()=>{el('AmountValue').value=amount.value;};
   function note(message='',error=false) {
     el('Status').classList.toggle('error',error);
     el('Status').textContent=message;
@@ -137,7 +186,7 @@ export function bindStory({read,pause,load,movie}) {
     g.drawImage(image,2-x,2-y);
     const alpha=g.getImageData(0,0,5,5).data;
     if(alpha[51]<128) return note('투명한 영역입니다. 다른 지점을 선택하세요.');
-    const item=items[index],rect=item.sampleRect??item.rect;
+    const item=items[index],rect=view(item).sampleRect??item.rect;
     const sx=Math.floor(rect.x+(x+.5)*rect.w/w),sy=Math.floor(rect.y+(y+.5)*rect.h/h);
     g.clearRect(0,0,5,5);
     g.drawImage(item.source,2-sx,2-sy);
@@ -156,19 +205,21 @@ export function bindStory({read,pause,load,movie}) {
   };
   function crop(on) {
     sampling(false);
-    el('Sample').disabled=on;
+    el('Sample').disabled=el('Retouch').disabled=on;
     region.hidden=!on;
     image.hidden=on || !items.length;
     el('Crop').setAttribute('aria-pressed',String(on));
     el('Crop').textContent=on?'선택 취소':'영역 지정';
     chooseRegion(on?items[index]:null);
-    el('Info').textContent=on?'사용할 영역을 드래그하세요.':items[index]?.info??'';
+    el('Info').textContent=on?'사용할 영역을 드래그하세요.':view(items[index])?.info??'';
   }
   function show(i) {
     index=Math.max(0,Math.min(items.length-1,i));
     const item=items[index];
+    method(item);
     crop(false);
-    el('Strip').replaceChildren(...items.map(({src},n)=>{
+    el('Strip').replaceChildren(...items.map((photo,n)=>{
+      const {src}=view(photo);
       const b=document.createElement('button');
       b.setAttribute('aria-pressed',String(n===index));
       const thumb=new Image();
@@ -189,21 +240,37 @@ export function bindStory({read,pause,load,movie}) {
       image.removeAttribute('src');
       return;
     }
-    image.src=item.src;
-    el('Mask').value=item.mode;
-    el('Control').hidden=item.mode==='original';
+    const active=view(item);
+    image.src=active.src;
+    el('Mask').value=active.mode;
+    el('Control').hidden=active.mode==='original';
     el('Sensitivity').value=el('Value').value=item.tolerance;
     el('Caption').value=item.caption;
   }
-  function change(patch) {
-    const item={...items[index],...patch};
+  async function change(patch) {
+    if(busy) return;
+    const item={...items[index],...patch,view:undefined};
+    const ticket=revision;
     note();
     try {
+      if(patch.rect) {
+        item.strokes=undefined;
+        item.vision=undefined;
+        item.viewMode=undefined;
+        if(raised() && token) {
+          lock(true);
+          await analyze(item);
+          if(ticket!==revision) return;
+          note();
+        }
+      }
       processPhoto(item);
+      if(raised()) view(item);
       items[index]=item;
       if(index===0&&!custom) suggest();
     } catch(e) {note(e.message,true);}
-    show(index);
+    finally {if(ticket===revision) lock(false);}
+    if(ticket===revision) show(index);
   }
   function fill(brand) {
     ink=brand.color;
@@ -217,7 +284,9 @@ export function bindStory({read,pause,load,movie}) {
     if(cover?.colors) el('Color').value=(id==='lipTint' && cover.shape?.pigment?.color)||cover.colors[0];
     if(id==='lipTint') el('Reason').textContent+=' · 내용물 색상 '+el('Color').value.toUpperCase();
     variant=0;
-    fill(composeCopy(description.value,id));
+    // A silhouette alone is not evidence for a semantic product name.
+    const copyId=raised()?suggestProduct(description.value,null).id:id;
+    fill(composeCopy(description.value,copyId));
   }
   function mergeText(lines) {
     description.value=[...new Set(lines.join('\n').split('\n').filter(Boolean))].join('\n').slice(0,9000);
@@ -262,6 +331,11 @@ export function bindStory({read,pause,load,movie}) {
         note('사진 분석 중 · '+(i+1)+' / '+incoming.length);
         const item=await importPhoto(file);
         if(ticket!==revision) return;
+        if(!items.length && incoming.length===1){
+          await analyze(item);
+          if(ticket!==revision) return;
+          item.view=buildView(item);
+        }
         added.push(item);
         if(token) {
           note('PC에서 글자 인식 중 · '+(i+1)+' / '+incoming.length);
@@ -289,13 +363,22 @@ export function bindStory({read,pause,load,movie}) {
     const base=read();
     revision++;
     items=base.story?.items.map(reopen)??[];
+    const relief=base.story?.relief;
+    build.checked=!base.story||!!relief;
+    amount.value=relief?.amount??60;
+    finish.value=relief?.finish??'auto';
+    if(relief) {
+      items[0].savedDepth=relief.depth;
+      items[0].viewMode='original';
+      items[0].view={src:base.story.items[0].src,depth:relief.depth,mode:'original',cut:true,info:'저장된 사진'};
+    }
     description.value='';
     el('Ocr').textContent=token?'추가한 사진에서 Windows가 글자를 읽습니다.':'상품 설명을 붙여 넣고 다시 분석하세요. 자동 인식은 Windows 편집기에서 지원합니다.';
     speed.value=base.story?base.output.fps:120;
     custom=!!base.story;
     variant=0;
     if(custom){
-      model.value=base.story.photosOnly?'':base.product.options.container==='tint'?'lipTint':base.product.id;
+      model.value=base.story.photosOnly&&!relief?'':base.product.options.container==='tint'?'lipTint':base.product.id;
       el('Color').value=base.product.options.color;
       fill(base.brand);
       el('Reason').textContent='저장한 설정입니다. 원본부터 다시 자르려면 사진을 교체하세요.';
@@ -314,7 +397,11 @@ export function bindStory({read,pause,load,movie}) {
     if(busy || !items.length) return;
     const brand={color:ink};
     for(const [key,input] of Object.entries(inputs)) brand[key]=input.value.trim();
-    const next=parseProject(makeStory(read(),{id:model.value,items,brand,color:el('Color').value,fps:Number(speed.value)}));
+    const active=view(items[0]);
+    const relief=raised()?{amount:amount.valueAsNumber,finish:finish.value,
+      ...(active.depth?{depth:active.depth}:{})}:undefined;
+    const photos=relief?[{src:active.src,caption:items[0].caption}]:items;
+    const next=parseProject(makeStory(read(),{id:model.value,items:photos,relief,brand,color:el('Color').value,fps:Number(speed.value)}));
     const issue=Array.isArray(next)?next[0]:copyIssues(next)[0];
     if(issue) return note(copyHint(issue),true);
     const ticket=revision;
@@ -338,6 +425,7 @@ export function bindStory({read,pause,load,movie}) {
   dialog.onclose=()=>{
     if(dialog.open) return;
     revision++;
+    inference?.abort();
     items=[];
     description.value='';
     show(0);
@@ -368,13 +456,13 @@ export function bindStory({read,pause,load,movie}) {
   el('Right').onclick=()=>move(index+1);
   el('Crop').onclick=()=>crop(region.hidden);
   el('Whole').onclick=()=>change({rect:full(items[index].source)});
-  el('Mask').onchange=e=>change({mode:e.target.value});
+  el('Mask').onchange=e=>change(raised()?{viewMode:e.target.value}:{mode:e.target.value});
   el('Sensitivity').oninput=e=>{el('Value').value=e.target.value;};
   el('Sensitivity').onchange=e=>change({tolerance:e.target.valueAsNumber});
   el('Caption').oninput=e=>{items[index].caption=e.target.value;};
   el('Suggest').onclick=()=>{custom=false;note();suggest();};
   el('Variant').onclick=()=>{
-    inputs.tagline.value=composeCopy(description.value,model.value,++variant).tagline;
+    inputs.tagline.value=composeCopy(description.value,raised()?suggestProduct(description.value,null).id:model.value,++variant).tagline;
     custom=true;
   };
   for(const input of [...Object.values(inputs),el('Color')]) input.oninput=()=>{custom=true;};
@@ -398,7 +486,7 @@ export function bindStory({read,pause,load,movie}) {
     const count=project.story?.items.length;
     el('Start').hidden=project.direction.duration==='v2';
     el('Remove').hidden=!count;
-    el('Summary').textContent=count?'사진 '+count+'장 · 구성 편집':'1~6장 · 배경 제거와 문구 추천';
+    el('Summary').textContent=project.story?.relief?'사진 입체화 · 구성 편집':count?'사진 '+count+'장 · 구성 편집':'한 장으로 입체화 · 최대 6장';
   }
   return {open,sync};
 }

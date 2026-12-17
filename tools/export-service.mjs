@@ -1,3 +1,4 @@
+import { analyzeView } from './vision.mjs';
 import { readText } from './read-text.mjs';
 import { failureHint } from '../src/export/messages.mjs';
 import { serveBatch } from './batch-service.mjs';
@@ -133,6 +134,13 @@ export async function serveExport(session,req,res) {
   }
   try {
     const body=await payload(req);
+    if (req.url==='/api/vision') {
+      if(session.analyzing) return json(409,{error:'사진 분석이 진행 중입니다.'});
+      session.analyzing=true;
+      try { return json(200,await analyzeView(body.rgb)); }
+      catch { return json(422,{error:'로컬 모델을 사용할 수 없습니다.'}); }
+      finally { session.analyzing=false; }
+    }
     if (req.url==='/api/read-text') return json(200,await readText(body.jpeg));
     if (req.url.startsWith('/api/batch/')) {
       return await serveBatch(session,req.url.slice('/api/batch/'.length),body,res,json,availableFormats);

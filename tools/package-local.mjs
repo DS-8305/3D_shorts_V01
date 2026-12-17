@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { resolve,dirname,join } from 'node:path';
 import { verifyLocal } from './verify-local.mjs';
 import { readFileSync } from 'node:fs';
+import { models, modelBytes } from './vision-models.mjs';
 import { catalog } from '../src/products/catalog.js';
 
 const version=JSON.parse(readFileSync('package.json','utf8')).version;
@@ -15,6 +16,9 @@ const legal={
 };
 const files=new Set([
   'package.json','package-lock.json','Start-3D-Shorts.cmd','start-studio.bat','preview/3D_shorts_V01.html',
+  'docs/relief.md','examples/relief.json','evidence/photos/relief.jpg',
+  'tools/vision.mjs','tools/vision-models.mjs','models/birefnet.txt','models/depth-anything.txt','models/onnxruntime.txt',
+  ...Object.keys(models).map(name=>'models/'+name+'.onnx'),
   'docs/tint.md','examples/tint.json','evidence/photos/tint.jpg',
   'tools/read-text.ps1','tools/read-text.mjs','docs/story.md','examples/photo-story.json','evidence/photos/story.jpg','evidence/photos/editor.png',
   'docs/photos.md','examples/photo-can.json','examples/photo-phone.json','evidence/photos/can.jpg','evidence/photos/phone.jpg',
@@ -47,13 +51,13 @@ export async function packageLocal() {
     if (!allowed(path)) throw Error('허용되지 않은 경로 '+path);
     const src=join(root,legal[path]??path);
     if (!(await lstat(src)).isFile() || await realpath(src)!==src) throw Error('연결된 파일 제외 '+path);
-    let data=await readFile(src);
+    let data=path.endsWith('.onnx')?await modelBytes(path.slice(7,-5)):await readFile(src);
     if (path==='package.json') {
       const pkg=JSON.parse(data);
-      pkg.scripts={start:'node tools/doctor.mjs --launch',doctor:'node tools/doctor.mjs',export:'node tools/export.mjs',verify:'node tools/verify-local.mjs'};
+      pkg.scripts={'setup:vision':'node tools/vision-models.mjs',start:'node tools/doctor.mjs --launch',doctor:'node tools/doctor.mjs',export:'node tools/export.mjs',verify:'node tools/verify-local.mjs'};
       data=Buffer.from(JSON.stringify(pkg,null,2)+'\n');
     }
-    if (!/\.(mp4|jpg)$/.test(path)) {
+    if (!/\.(mp4|jpg|onnx)$/.test(path)) {
       if (blocked.test(data.toString('utf8'))) throw Error('개인 경로 또는 인증 정보 확인 '+path);
       if (/\.(cmd|bat)$/.test(path)) data=Buffer.from(data.toString('utf8').replace(/\r?\n/g,'\r\n'));
     }

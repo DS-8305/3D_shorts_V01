@@ -2,10 +2,12 @@
 export const surfaces={can:'캔 인쇄면',perfume:'향수 라벨',cosmetic:'크림 뚜껑',phone:'스마트폰 화면'};
 export const maxPhotoLength=640000;
 export const maxSide=1440;
+export const reliefLimit={length:2100000,side:2160};
 export const prefix='data:image/webp;base64,';
 
-export function validPhoto(src) {
-  if (typeof src!=='string' || src.length>maxPhotoLength || !src.startsWith(prefix)) return false;
+export function validPhoto(src,large=false) {
+  const side=large?reliefLimit.side:maxSide;
+  if (typeof src!=='string' || src.length>(large?reliefLimit.length:maxPhotoLength) || !src.startsWith(prefix)) return false;
   const body=src.slice(prefix.length);
   if (body.length<40 || body.length%4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body)) return false;
   const header=atob(body.slice(0,40));
@@ -29,7 +31,7 @@ export function validPhoto(src) {
       break;
     default:return false;
   }
-  return w>0 && h>0 && w<=maxSide && h<=maxSide;
+  return w>0 && h>0 && w<=side && h<=side;
 }
 
 export function photoBox(box,w,h) {

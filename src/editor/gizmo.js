@@ -58,8 +58,8 @@ export function bindGizmo({snapshot,edit,commit}) {
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     const key={...drag.key};
     if (tool==='rotate') {
-      key.yaw=bound('yaw',key.yaw+dx*.3);
-      key.el=bound('el',key.el-dy*.2);
+      key.yaw=Math.max(+el('yaw').min,Math.min(+el('yaw').max,bound('yaw',key.yaw+dx*.3)));
+      key.el=Math.min(+el('el').max,bound('el',key.el-dy*.2));
     } else if (tool==='pan') {
       const box=guideRect(drag.profile,canvas.clientWidth,canvas.clientHeight);
       key.panX=bound('panX',key.panX+dx/box.width);
