@@ -55,10 +55,12 @@ export function createDirectionPanel({read,change}) {
     const v2=project.direction.duration==='v2';
     el('direction').hidden=v2;
     el('live').classList.toggle('editing',!v2 && el('keyEditor').open);
+    const solid=!!project.story?.relief?.solid;
+    el('spinPanel').hidden=!solid || v2;
     if (v2) return;
     const relief=!!project.story?.relief;
-    el('yaw').min=relief?-24:keyLimits.yaw[0];
-    el('yaw').max=relief?24:keyLimits.yaw[1];
+    el('yaw').min=relief&&!solid?-24:keyLimits.yaw[0];
+    el('yaw').max=relief&&!solid?24:keyLimits.yaw[1];
     el('el').max=relief?18:keyLimits.el[1];
     const config=settings(project);
     el('style').value=config.style;
@@ -128,6 +130,16 @@ export function createDirectionPanel({read,change}) {
     el('notice').textContent=film.issues.map(i=>i.reason+' '+i.hint).join('\n');
   }
 
+  const spinButtons=[...el('spinPanel').querySelectorAll('button')];
+  const spinFrame=(c,degrees)=>c.startFrame+Math.round(degrees*(c.endFrame-1-c.startFrame)/360);
+  function spinJump(degree){
+    const c=film?.cuts.find(c=>c.id==='action');
+    if(!c) return;
+    jump(spinFrame(c,degree));
+  }
+  el('spinSeek').oninput=e=>spinJump(e.target.valueAsNumber);
+  spinButtons.forEach((b,i)=>{b.onclick=()=>spinJump(90*i);});
+
   onFrame((next,sample)=>{
     const changed=film!==next;
     pose=sample;
@@ -137,6 +149,14 @@ export function createDirectionPanel({read,change}) {
       cut=film.cuts[pose.part];
       for (const b of el('cuts').children) b.setAttribute('aria-pressed',b.dataset.cut===cut.id);
       el('unpin').disabled=!overrides().some(k=>k.cutId===cut.id);
+    }
+    if(!el('spinPanel').hidden){
+      const turn=cut.id==='action';
+      el('spinSeek').value=turn?Math.round(pose.phase*360):0;
+      el('spinAngle').value=Math.round(pose.yaw)+'°';
+      for(const [i,b] of spinButtons.entries()){
+        b.setAttribute('aria-pressed',turn && pose.frame===spinFrame(cut,i*90));
+      }
     }
     el('cutInfo').textContent=cut.target.label+' · '+moves[cut.move]+' · #'+pose.frame;
     el('keyError').hidden=true;

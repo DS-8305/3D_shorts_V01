@@ -27,8 +27,8 @@ export async function inferView(item,token,skip) {
     headers:{'Content-Type':'application/json','X-Studio-Token':token},
     body:JSON.stringify({rgb:encodeBytes(bytes)})});
   if(!response.ok) throw Error('사진 분석 불가');
-  const {matte,range}=await response.json();
-  return {matte:decodeBytes(matte),range:decodeBytes(range)};
+  const {matte,range,turn}=await response.json();
+  return {turn,matte:decodeBytes(matte),range:decodeBytes(range)};
 }
 
 export function buildView(item,editing=false) {
@@ -78,4 +78,43 @@ export function buildView(item,editing=false) {
     depth=cropDepth(decodeBytes(item.savedDepth),sampleRect,item.source.width,item.source.height,fieldSize);
   }
   return {src:cropPhoto(c,crop,true),sampleRect,depth,mode,info,cut};
+}
+
+export async function inferSolid(image,token,signal){
+  const side=512;
+  const c=Object.assign(document.createElement('canvas'),{width:side,height:side});
+  const g=c.getContext('2d',{willReadFrequently:true});
+  const scale=side*.88/Math.max(image.width,image.height);
+  const w=image.width*scale,h=image.height*scale;
+  g.imageSmoothingQuality='high';
+  g.drawImage(image,(side-w)/2,(side-h)/2,w,h);
+  let raster=g.getImageData(0,0,side,side);
+  const box=alphaBox(raster);
+  if(!box) throw Error('제품이 보이는 영역을 선택하세요.');
+  // Native transparent images may be padded or off-centre. Normalize only
+  // the inference input. The original image remains the project texture.
+  const zoom=side*.88/Math.max(box.w,box.h);
+  if(zoom>1.1 || Math.abs(box.x+box.w/2-side/2)>16 || Math.abs(box.y+box.h/2-side/2)>16){
+    g.clearRect(0,0,side,side);
+    const left=(side-box.w*zoom)/2+((side-w)/2-box.x)*zoom;
+    const top=(side-box.h*zoom)/2+((side-h)/2-box.y)*zoom;
+    g.drawImage(image,left,top,w*zoom,h*zoom);
+    raster=g.getImageData(0,0,side,side);
+  }
+  const {data}=raster;
+  const rgb=new Uint8Array(side*side*3);
+  let count=0;
+  for(let i=0;i<side*side;i++){
+    const alpha=data[i*4+3]/255;
+    if(alpha>.45) count++;
+    for(let k=0;k<3;k++) rgb[i*3+k]=Math.round(128+(data[i*4+k]-128)*alpha);
+  }
+  if(count<side*side*.006 || (zoom<=1.1 && count>.99*w*h)){
+    throw Error('제품 경계를 확인하세요. 배경을 제거하거나 윤곽을 보정한 뒤 다시 시도하세요.');
+  }
+  const response=await fetch('/api/reconstruct',{method:'POST',signal:AbortSignal.any([signal,AbortSignal.timeout(180000)]),
+    headers:{'Content-Type':'application/json','X-Studio-Token':token},body:JSON.stringify({rgb:encodeBytes(rgb)})});
+  if(!response.ok) throw Error(response.status===409?'이전 분석이 끝나면 다시 시도하세요.':
+    '360° 생성 실패. 제품 한 개가 보이도록 영역을 조정하고 로컬 3D 모델 설치를 확인하세요. 회전을 끄면 일반 입체화로 진행합니다.');
+  return (await response.json()).solid;
 }

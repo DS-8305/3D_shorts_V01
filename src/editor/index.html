@@ -69,6 +69,11 @@
         <label>효과음<input type="range" id="fxGain" min="0" max="100"><output id="fxGainValue"></output></label>
         <button id="mute" aria-pressed="false">음소거</button>
       </div>
+      <section id="spinPanel" hidden aria-label="360도 회전 컷 살펴보기">
+        <label>AI 360° <input id="spinSeek" type="range" aria-label="회전 컷 위치" min="0" max="360" value="0"><output id="spinAngle"></output></label>
+        <div><button>정면</button><button>90°</button><button>뒷면</button><button>270°</button><button>360°</button></div>
+        <small>옆면과 뒷면은 AI 추정입니다. 실제 제품과 비교하세요.</small>
+      </section>
       <details id="keyEditor">
         <summary>카메라 편집 <span id="cutInfo"></span></summary>
         <div id="tools">
@@ -238,6 +243,7 @@
       <p class="note" id="storyOcr"></p>
       <div class="storyRow">
         <label id="storyMethod" hidden><input type="checkbox" id="storyBuild" checked>사진 한 장 입체화</label>
+        <label id="storyTurn" hidden><input type="checkbox" id="storySpin">AI 360° 회전</label>
       </div>
       <div class="storyRow">
         <label id="storyTemplate">3D 모델<select id="storyModel"><option value="">사진만 사용</option></select></label>
@@ -289,10 +295,10 @@
 </dialog>
 <dialog id="touchDialog" aria-labelledby="touchTitle">
   <div class="boardHead"><h2 id="touchTitle">윤곽 직접 보정</h2><button id="touchClose">취소</button></div>
-  <p class="note">흐리게 보이는 곳은 영상에서 제외됩니다. 원본이 남아 있는 부분을 드래그해 복원하세요.</p>
+  <p id="touchHint" class="note">흐리게 보이는 곳은 영상에서 제외됩니다. 원본이 남아 있는 부분을 드래그해 복원하세요.</p>
   <div id="touchArea"><canvas id="touchCanvas" aria-label="지우거나 복원할 곳을 드래그하세요"></canvas></div>
   <div class="storyRow">
-    <button id="touchErase">지우기</button><button id="touchRestore">복원</button>
+    <button id="touchOutline">한 제품 선택</button><button id="touchErase">지우기</button><button id="touchRestore">복원</button>
     <label>크기<input id="touchSize" type="range" min="3" max="75" value="22"></label>
     <button id="touchUndo">한 획 취소</button>
     <button id="touchApply" class="primary">보정 적용</button>

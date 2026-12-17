@@ -1,6 +1,6 @@
 {
   "name": "3d-shorts-v01",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -43,6 +43,7 @@
     "check:wearables": "node test/flows/eight-products.mjs",
     "check:review": "npm run review && node test/review.mjs",
     "setup:vision": "node tools/vision-models.mjs",
+    "check:turntable": "npm run review && node test/flows/turntable.mjs",
     "check:relief": "npm run review && node test/flows/relief.mjs"
   },
   "dependencies": {

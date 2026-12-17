@@ -1,14 +1,14 @@
 {
-  "archive": "3D-Shorts-Windows-0.14.0.zip",
-  "version": "0.14.0",
-  "sha256": "8066399eb4db1abd45b66fb947d0d87c722b8621dd6185744d62a52277c95c7f",
-  "bytes": 183381699,
-  "files": 282,
+  "archive": "3D-Shorts-Windows-0.15.0.zip",
+  "version": "0.15.0",
+  "sha256": "2e4903d4f799b35ef01dae7a949b9f789f9e4281e1d9af7a6cc4381a12685a83",
+  "bytes": 506585290,
+  "files": 293,
   "checked": true,
   "reopened": true,
   "launcher": "start-studio.bat",
   "shutdown": true,
   "frames": 150,
   "browser": "158.0.8127.108",
-  "seconds": 36.3
+  "seconds": 34
 }

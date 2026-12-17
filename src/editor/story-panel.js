@@ -1,7 +1,7 @@
 import { cropPhoto } from './photo-crop.js';
 import { validPhoto } from '../brand/photo.js';
 import { bindRetouch } from './retouch.js';
-import { buildView,inferView } from './relief-view.js';
+import { buildView,inferView,inferSolid } from './relief-view.js';
 import { preparePhoto,photoImage } from '../brand/photo-image.js';
 import { copyIssues,copyHint } from '../brand/preflight.js';
 import { catalog } from '../products/catalog.js';
@@ -103,6 +103,7 @@ export function bindStory({read,pause,load,movie}) {
   const dialog=el('Dialog'),files=el('Files'),preview=el('Preview'),image=el('Image');
   const model=el('Model'),description=el('Text'),region=el('Region'),speed=el('Speed');
   const build=el('Build'),amount=el('Amount'),finish=el('Finish');
+  const spin=el('Spin');
   const raised=()=>items.length===1 && build.checked;
   const inputs={name:el('Brand'),productName:el('Name'),wordmark:el('Word'),tagline:el('Tag')};
   let items=[],index=0,revision=0,variant=0,busy=false,custom=false,ink;
@@ -119,6 +120,7 @@ export function bindStory({read,pause,load,movie}) {
   el('Skip').onclick=()=>inference?.abort();
   async function analyze(item) {
     if(!token || item.page && item.rect.h>item.rect.w*3) return;
+    el('Skip').textContent='AI 분석을 건너뛰고 윤곽 사용';
     note('PC에서 제품 경계와 깊이를 분석하고 있습니다…');
     const controller=inference=new AbortController();
     el('Skip').hidden=false;
@@ -138,6 +140,9 @@ export function bindStory({read,pause,load,movie}) {
   function method(item) {
     const enabled=raised(),active=view(item);
     el('Method').hidden=items.length!==1;
+    el('Turn').hidden=!enabled;
+    spin.disabled=!active?.cut || !(token || active?.solid);
+    if(enabled && spin.disabled) spin.checked=false;
     el('Template').hidden=el('Reason').hidden=enabled;
     el('Retouch').hidden=!enabled;
     el('Material').hidden=el('Depth').hidden=el('Analysis').hidden=!enabled;
@@ -146,13 +151,22 @@ export function bindStory({read,pause,load,movie}) {
     el('Mask').options[0].disabled=el('Mask').options[0].hidden=!enabled||!item?.vision;
     el('AmountValue').value=amount.value;
     if(enabled){
+      if(spin.checked){
+        el('Analysis').classList.remove('warning');
+        el('Analysis').textContent=(active.solid?'저장된 3D 모델 사용. ':'적용할 때 이 PC에서 3D 모델을 만듭니다. ')+
+          '옆면과 뒷면의 형태와 무늬는 AI 추정입니다. 상품 한 개만 남기면 더 정확합니다. 입체감 60이 추정 두께입니다.';
+        return;
+      }
       const text=active.depth?'AI가 추정한 깊이':'윤곽으로 추정한 깊이';
       el('Analysis').classList.toggle('warning',!active.cut);
       el('Analysis').textContent=(active.cut?'': '배경도 함께 보입니다. 영역 지정 또는 감도를 조정하세요. ')+
         text+'와 사진의 색·무늬를 사용합니다. 보이지 않는 뒷면은 회전 범위에서 제외합니다.'+
+        (!token&&!active.solid?' 새 360° 모델은 Windows 실행기로 만들 수 있습니다.':'')+
+        (item.vision && !item.vision.turn?' 360°를 만들려면 npm run setup:vision으로 모델을 설치하세요.':'')+
         (!active.depth&&token&&!item.page&&!item.skipped?' AI 분석을 사용하려면 모델 설치를 확인하세요.':'');
     }
   }
+  spin.onchange=()=>method(items[index]);
   build.onchange=()=>{if(!custom) suggest();show(index);};
   amount.oninput=()=>{el('AmountValue').value=amount.value;};
   function note(message='',error=false) {
@@ -335,6 +349,7 @@ export function bindStory({read,pause,load,movie}) {
           await analyze(item);
           if(ticket!==revision) return;
           item.view=buildView(item);
+          spin.checked=!!(item.vision?.turn && item.view.cut);
         }
         added.push(item);
         if(token) {
@@ -364,13 +379,14 @@ export function bindStory({read,pause,load,movie}) {
     revision++;
     items=base.story?.items.map(reopen)??[];
     const relief=base.story?.relief;
+    spin.checked=!!relief?.solid;
     build.checked=!base.story||!!relief;
     amount.value=relief?.amount??60;
     finish.value=relief?.finish??'auto';
     if(relief) {
       items[0].savedDepth=relief.depth;
       items[0].viewMode='original';
-      items[0].view={src:base.story.items[0].src,depth:relief.depth,mode:'original',cut:true,info:'저장된 사진'};
+      items[0].view={src:base.story.items[0].src,depth:relief.depth,solid:relief.solid,mode:'original',cut:true,info:'저장된 사진'};
     }
     description.value='';
     el('Ocr').textContent=token?'추가한 사진에서 Windows가 글자를 읽습니다.':'상품 설명을 붙여 넣고 다시 분석하세요. 자동 인식은 Windows 편집기에서 지원합니다.';
@@ -400,8 +416,11 @@ export function bindStory({read,pause,load,movie}) {
     const active=view(items[0]);
     const relief=raised()?{amount:amount.valueAsNumber,finish:finish.value,
       ...(active.depth?{depth:active.depth}:{})}:undefined;
+    const turn=relief && spin.checked && !spin.disabled;
+    if(turn && active.solid) relief.solid=active.solid;
     const photos=relief?[{src:active.src,caption:items[0].caption}]:items;
     const next=parseProject(makeStory(read(),{id:model.value,items:photos,relief,brand,color:el('Color').value,fps:Number(speed.value)}));
+    if(turn && !active.solid && !Array.isArray(next)) next.direction.overrides=[];
     const issue=Array.isArray(next)?next[0]:copyIssues(next)[0];
     if(issue) return note(copyHint(issue),true);
     const ticket=revision;
@@ -409,6 +428,31 @@ export function bindStory({read,pause,load,movie}) {
     try {
       await preparePhoto(next.story);
       if(ticket!==revision) return;
+      if(turn && !active.solid){
+        const controller=inference=new AbortController();
+        note('이 PC에서 옆면과 뒷면을 추정하고 있습니다. 잠시 기다려 주세요…');
+        el('Skip').textContent='360° 생성 취소';
+        el('Skip').hidden=false;
+        try {
+          const solid=await inferSolid(photoImage(next.story.items[0]),token,controller.signal);
+          if(ticket!==revision || controller.signal.aborted) return;
+          next.story.relief.solid=solid;
+          if(Array.isArray(parseProject(next))) throw Error('360° 모델이 올바르지 않습니다. 윤곽을 확인하세요.');
+          active.solid=solid;
+        } catch(e) {
+          if(controller.signal.aborted){
+            if(ticket===revision) note('360° 생성을 취소했습니다. 설정을 바꾼 뒤 다시 적용하세요.');
+            return;
+          }
+          throw e;
+        } finally {
+          if(inference===controller) {
+            inference=undefined;
+            el('Skip').hidden=true;
+            el('Skip').textContent='AI 분석을 건너뛰고 윤곽 사용';
+          }
+        }
+      }
       load(next);
       dialog.close();
       if(exportNow) await movie();
@@ -426,6 +470,8 @@ export function bindStory({read,pause,load,movie}) {
     if(dialog.open) return;
     revision++;
     inference?.abort();
+    inference=undefined;
+    el('Skip').hidden=true;
     items=[];
     description.value='';
     show(0);
@@ -486,7 +532,7 @@ export function bindStory({read,pause,load,movie}) {
     const count=project.story?.items.length;
     el('Start').hidden=project.direction.duration==='v2';
     el('Remove').hidden=!count;
-    el('Summary').textContent=project.story?.relief?'사진 입체화 · 구성 편집':count?'사진 '+count+'장 · 구성 편집':'한 장으로 입체화 · 최대 6장';
+    el('Summary').textContent=project.story?.relief?.solid?'AI 360° · 구성 편집':project.story?.relief?'사진 입체화 · 구성 편집':count?'사진 '+count+'장 · 구성 편집':'한 장으로 입체화 · 최대 6장';
   }
   return {open,sync};
 }

@@ -1,3 +1,4 @@
+import { solidGeometry } from './solid-mesh.js';
 import * as T from 'three';
 import { photoImage } from '../brand/photo-image.js';
 import { zones } from '../direction/titles.js';
@@ -11,12 +12,14 @@ const vertexShader=`
 attribute float rim;
 attribute vec4 edgeColor;
 varying vec2 st;
+varying vec2 radial;
 varying vec3 N;
 varying float wall;
 varying vec4 sideColor;
 varying float worldY;
 void main(){
   st=uv;
+  radial=position.xz;
   wall=rim;
   sideColor=edgeColor;
   N=normalMatrix*normal;
@@ -26,11 +29,13 @@ void main(){
 
 const fragmentShader=`
 uniform sampler2D photo;
+uniform bool solid;
 uniform vec2 texel;
 uniform vec3 finish;
 uniform vec3 tone;
 uniform float movement, lamp, mirror, floorY, focus;
 varying vec2 st;
+varying vec2 radial;
 varying vec3 N;
 varying float wall;
 varying vec4 sideColor;
@@ -39,6 +44,36 @@ vec3 rgb(vec4 p){return p.rgb/max(.005,p.a);}
 float luma(vec3 c){return dot(c,vec3(.22,.68,.10));}
 void main(){
   vec4 src=texture2D(photo,st);
+  if(solid){
+    vec3 n=normalize(N);
+    float front=sideColor.a*smoothstep(.1,.91,src.a);
+    vec3 base=mix(sideColor.rgb,rgb(src),front);
+    if(abs(focus)>.001 && front>.0){
+      vec2 blur=texel*abs(focus)*2.;
+      vec3 b=rgb(texture2D(photo,st+blur)+texture2D(photo,st-blur)+
+        texture2D(photo,st+vec2(-blur.x,blur.y))+texture2D(photo,st+vec2(blur.x,-blur.y)));
+      base=mix(base,b,front*clamp(abs(focus)*.21,0.,.64));
+    }
+    float gloss=finish.x<0.?.39:finish.x;
+    vec3 key=normalize(vec3(lamp,.57,.85));
+    float diffuse=clamp(dot(n,key),-.4,1.);
+    float rimLight=pow(1.-clamp(n.z,0.,1.),3.);
+    vec3 ref=reflect(vec3(0.,0.,-1.),n);
+    float strip=exp(-pow(abs(ref.x-lamp*.80)*mix(3.,8.,gloss),2.))*smoothstep(-.2,.85,ref.z);
+    float shine=pow(max(0.,dot(n,normalize(key+vec3(0.,0.,1.)))),mix(8.,64.,gloss));
+    if(wall>1. && length(radial)>.001){
+      float angle=atan(radial.x,radial.y)*wall;
+      float fade=1.-smoothstep(1.6,3.4,fwidth(angle));
+      float flute=.72*cos(angle)+.28*sin(2.*angle);
+      base*=1.+(1.-front)*fade*flute*.29;
+    }
+    float relight=1.-front*(1.-movement*.48);
+    vec3 lit=base*(1.+relight*(diffuse-.55)*.28);
+    lit+=relight*mix(tone,base,finish.y)*gloss*(.15*strip+.095*shine+.19*rimLight);
+    float fade=mirror>.5?.16*exp(-max(0.,floorY-worldY)*20.):1.;
+    gl_FragColor=vec4(lit,fade);
+    return;
+  }
   if(wall>.00001){
     float shading=.98-.24*wall+.055*lamp;
     float fade=mirror>.5?.16*exp(-max(0.,floorY-worldY)*20.):1.;
@@ -128,13 +163,14 @@ export function createRelief({project,film,context}) {
   const {relief,items:[item]}=project.story;
   const image=photoImage(item);
   const sample=document.createElement('canvas');
-  const k=Math.min(1,288/Math.max(image.width,image.height));
+  const k=Math.min(1,(relief.solid?448:288)/Math.max(image.width,image.height));
   sample.width=Math.max(2,Math.round(image.width*k));
   sample.height=Math.max(2,Math.round(image.height*k));
   const g=sample.getContext('2d');
   g.imageSmoothingQuality='high';
   g.drawImage(image,0,0,sample.width,sample.height);
-  const geo=reliefGeometry(g.getImageData(0,0,sample.width,sample.height),relief);
+  const build=relief.solid?solidGeometry:reliefGeometry;
+  const geo=build(g.getImageData(0,0,sample.width,sample.height),relief);
   const {full,anchors}=geo.userData;
   const extent=geo.boundingBox.getSize(new T.Vector3());
   const scene=new T.Scene();
@@ -145,7 +181,7 @@ export function createRelief({project,film,context}) {
   photo.anisotropy=4;
   photo.needsUpdate=true;
   const floorY={value:0};
-  const uniforms={photo:{value:photo},texel:{value:new T.Vector2(1/image.width,1/image.height)},
+  const uniforms={solid:{value:!!relief.solid},photo:{value:photo},texel:{value:new T.Vector2(1/image.width,1/image.height)},
     tone:{value:new T.Vector3(...film.look.tint)},finish:{value:new T.Vector3(...finishes[relief.finish])},
     mirror:{value:0},floorY,movement:{value:0},lamp:{value:0},focus:{value:0}};
   function mesh(reflection){
@@ -178,10 +214,16 @@ export function createRelief({project,film,context}) {
       const y=end?.5-(reserved.y+reserved.height/2)/height:0;
       const w=end?reserved.width/height:aspect*.855;
       const h=end?reserved.height/height:.765;
-      const scale=Math.min(w/extent.x,h/extent.y)*pose.zoom*Math.tan(15*rad)/Math.tan(pose.fov*.5*rad);
-      const yaw=T.MathUtils.clamp(pose.yaw,-24,24)*rad*(full?.23:1);
+      const turn=relief.solid && name==='action';
+      const span=turn?2*geo.userData.radius:extent.x;
+      const rise=turn?2*geo.userData.halfHeight:extent.y;
+      const scale=Math.min(w/span,h/rise)*pose.zoom*Math.tan(15*rad)/Math.tan(pose.fov*.5*rad);
+      const yaw=(relief.solid?pose.yaw%360:T.MathUtils.clamp(pose.yaw,-24,24))*rad*(full?.23:1);
       const pitch=Math.min(18,pose.el)*rad*(full?.24:1);
-      body.rotation.set(pitch,-yaw,0,'YXZ');
+      if(geo.userData.axis){
+        body.quaternion.setFromAxisAngle(geo.userData.axis,-yaw);
+        body.rotateX(pitch);
+      } else body.rotation.set(pitch,-yaw,0,'YXZ');
       body.scale.setScalar(scale);
       if(detail) {
         const i=name==='detail'?0:name==='feature'?1:2;
@@ -189,17 +231,17 @@ export function createRelief({project,film,context}) {
       } else offset.set(0,0,0);
       body.position.set(x-offset.x+pose.panX*aspect,y-offset.y+pose.panY,0);
       body.updateMatrix();
-      floorY.value=body.position.y-extent.y*scale*.5-.027;
+      floorY.value=body.position.y-rise*scale*.5-.027;
       mirror.visible=!full&&!detail;
       mirror.matrix.multiplyMatrices(mirrorY,body.matrix);
       mirror.matrix.elements[13]+=2*floorY.value;
       mirror.matrixWorldNeedsUpdate=true;
       stage.cx.value=body.position.x;
-      stage.radius.value=extent.x*scale*.57;
-      stage.phase.value=Math.sin(pose.t*.85);
+      stage.radius.value=span*scale*.57;
+      stage.phase.value=turn?0:Math.sin(pose.t*.85);
       stage.shadow.value=detail||full?0:1;
-      uniforms.movement.value=Math.min(1,Math.hypot(yaw,pitch)*4.8);
-      uniforms.lamp.value=Math.sin((phase-.45)*3+pose.part*2.15)*.86;
+      uniforms.movement.value=Math.min(1,Math.hypot(relief.solid?2*Math.sin(yaw/2):yaw,pitch)*4.8);
+      uniforms.lamp.value=turn?-.54:Math.sin((phase-.45)*3+pose.part*2.15)*.86;
       uniforms.focus.value=pose.focusOffset;
       renderer.setRenderTarget(null);
       renderer.clear();

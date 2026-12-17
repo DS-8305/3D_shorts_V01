@@ -1,3 +1,4 @@
+import { validSolid } from '../brand/solid.js';
 import { finishes,validRange } from '../brand/view.js';
 import { surfaces, validPhoto } from '../brand/photo.js';
 import { overrideIssues } from '../direction/overrides.js';
@@ -50,10 +51,11 @@ export function parseProject(raw) {
   }
   if (Object.hasOwn(raw,'story') && fields('story',raw.story,['items','photosOnly','relief'])) {
     const {items,photosOnly,relief}=raw.story;
-    if(Object.hasOwn(raw.story,'relief') && fields('story.relief',relief,['depth','amount','finish'])) {
+    if(Object.hasOwn(raw.story,'relief') && fields('story.relief',relief,['depth','amount','finish','solid'])) {
       requireValue('story.relief',photosOnly===true && items?.length===1,'사진 한 장을 선택하세요.');
       requireValue('story.relief.amount',Number.isInteger(relief.amount) && relief.amount>=0 && relief.amount<=100,'입체감은 0~100 사이의 정수입니다.');
       requireValue('story.relief.finish',finishes.includes(relief.finish),'표면 재질을 확인하세요.');
+      if(Object.hasOwn(relief,'solid')) requireValue('story.relief.solid',validSolid(relief.solid),'360° 모델을 다시 만드세요.');
       if(Object.hasOwn(relief,'depth')) requireValue('story.relief.depth',validRange(relief.depth),'사진을 다시 분석하세요.');
     }
     requireValue('story',!Object.hasOwn(raw,'photo') && direction?.duration!=='v2' &&

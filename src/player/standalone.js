@@ -13,6 +13,7 @@ const capture=new URLSearchParams(location.search).get('capture')==='1';
 
 function mount(studio) {
   const {profile,film}=studio;
+  const turn=project.story?.relief?.solid && film?.cuts.find(c=>c.id==='action');
   const audio=film ? createWebAudio(worker,status) : silentClock;
   let player=createTransport(profile,audio);
   let frame=studio.heroFrame,initial=true,raf,hide,revision=0;
@@ -21,7 +22,11 @@ function mount(studio) {
   el('mute').hidden=!film;
   function draw(index) {
     frame=index;
-    studio.drawFrame(frame);
+    const pose=studio.drawFrame(frame);
+    if(turn){
+      el('turnAngle').value=pose.name==='action'?Math.round(pose.phase*360):0;
+      el('turnValue').value=Math.round(pose.yaw)+'°';
+    }
     seek.value=frame;
     el('time').textContent=(frame/profile.fps).toFixed(2)+' / '+profile.duration.toFixed(2)+' s';
   }
@@ -78,6 +83,36 @@ function mount(studio) {
   }
   changeMute();
   button.onclick=canvas.onclick=toggle;
+  if(turn){
+    el('turn').hidden=false;
+    canvas.classList.add('spin');
+    canvas.setAttribute('aria-label','3D 상품 영상 · 좌우로 드래그하여 AI가 추정한 면 확인');
+    const angle=el('turnAngle');
+    function inspect(degrees){
+      pause();
+      initial=false;
+      draw(turn.startFrame+Math.round(degrees*(turn.endFrame-turn.startFrame-1)/360));
+    }
+    angle.oninput=()=>inspect(angle.valueAsNumber);
+    let start,dragged=false;
+    canvas.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0) return;
+      dragged=false;
+      start={x:e.clientX,angle:angle.valueAsNumber};
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove=e=>{
+      if(!start||!canvas.hasPointerCapture(e.pointerId)) return;
+      const distance=e.clientX-start.x;
+      if(!dragged&&Math.abs(distance)<4) return;
+      dragged=true;
+      const width=Math.min(canvas.clientWidth,canvas.clientHeight*profile.width/profile.height);
+      const degrees=start.angle+360*distance/Math.max(1,width);
+      inspect((degrees%360+360)%360);
+    };
+    canvas.onlostpointercapture=()=>{start=null;};
+    canvas.onclick=()=>{if(!dragged) toggle();dragged=false;};
+  }
   el('mute').onclick=()=>changeMute(true);
   seek.oninput=()=>{
     initial=false;
@@ -88,7 +123,7 @@ function mount(studio) {
   el('full').onclick=()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   document.addEventListener('pointermove',wake);
   document.addEventListener('keydown',e=>{
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target===el('turnAngle')) return;
     wake();
     if (e.code==='Space') { e.preventDefault(); toggle(); }
     if (e.code==='KeyM') changeMute(true);

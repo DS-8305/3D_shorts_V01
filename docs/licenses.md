@@ -16,6 +16,7 @@ Node.js와 npm, Chrome 또는 Edge, FFmpeg와 FFprobe는 사용 환경에서 별
 
 Windows 배포본에는 아래의 ONNX 가중치와 고지가 들어 있습니다. 소스에서 설치하면 `tools/vision-models.mjs`가 같은 파일을 받고 해시를 검사합니다.
 
+- [TripoSR](https://github.com/VAST-AI-Research/TripoSR) · Tripo AI 및 Stability AI · [MIT](../models/triposr.txt) · [ONNX 인코더와 디코더](https://huggingface.co/fernandotonon/QtMeshEditor-triposr-onnx/tree/01b2f1add36601f964a89fd8a3159919ced4aa40)
 - [BiRefNet Lite](https://huggingface.co/onnx-community/BiRefNet_lite-ONNX) · ZhengPeng 및 ONNX Community · [MIT](../models/birefnet.txt)
 - [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) · Depth Anything 및 ONNX Community · [Apache 2.0](../models/depth-anything.txt)
 - [ONNX Runtime](https://github.com/microsoft/onnxruntime) · Microsoft · [MIT](../models/onnxruntime.txt) · 로컬 실행 시 선택 의존성으로 설치됩니다.

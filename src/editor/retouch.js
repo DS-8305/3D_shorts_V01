@@ -10,7 +10,17 @@ export function brushMask(g,source,strokes) {
   const ctx=mask.getContext('2d');
   ctx.drawImage(g.canvas,0,0);
   ctx.lineCap=ctx.lineJoin='round';
-  for(const {points,size,restore} of strokes){
+  for(const {points,size,restore,polygon} of strokes){
+    if(polygon){
+      // Replace the predicted mask with the user's outline. This also
+      // recovers clear packaging the automatic segmentation omitted.
+      ctx.globalCompositeOperation='copy';
+      ctx.beginPath();
+      for(const [x,y] of points) ctx.lineTo(x*width,y*height);
+      ctx.closePath();
+      ctx.fill();
+      continue;
+    }
     ctx.globalCompositeOperation=restore?'source-over':'destination-out';
     ctx.lineWidth=size;
     ctx.beginPath();
@@ -28,11 +38,25 @@ export function brushMask(g,source,strokes) {
 export function bindRetouch(commit) {
   const dialog=el('Dialog'),canvas=el('Canvas'),g=canvas.getContext('2d');
   const slider=el('Size');
-  let source,base,strokes,stroke,restore;
+  let source,base,strokes,stroke,restore,polygon;
+  function finish(){
+    if(!polygon) return true;
+    if(polygon.length && polygon.length<3) return false;
+    if(polygon.length) strokes.push({polygon:true,points:polygon});
+    polygon=null;
+    return true;
+  }
   function tool(value){
+    if(!finish()) return;
     restore=value;
+    if(value==='outline') polygon=[];
+    el('Outline').setAttribute('aria-pressed',String(!!polygon));
+    el('Hint').textContent=polygon?'원하는 제품의 테두리를 따라 점을 3개 이상 찍으세요. 보정 적용을 누르면 그 안쪽만 원본에서 가져옵니다.':
+      '흐리게 보이는 곳은 영상에서 제외됩니다. 원본이 남아 있는 부분을 드래그해 복원하세요.';
+    slider.disabled=!!polygon;
     el('Erase').setAttribute('aria-pressed',String(!value));
-    el('Restore').setAttribute('aria-pressed',String(value));
+    el('Restore').setAttribute('aria-pressed',String(value===true));
+    draw();
   }
   function draw(){
     const {width,height}=canvas;
@@ -44,7 +68,26 @@ export function bindRetouch(commit) {
     g.drawImage(source,0,0);
     g.globalAlpha=1;
     g.globalCompositeOperation='source-over';
-    el('Undo').disabled=!strokes.length;
+    if(polygon?.length){
+      g.save();
+      const k=Math.max(1,width/560);
+      g.lineWidth=1.7*k;
+      g.strokeStyle='#c0f584';
+      g.shadowColor='#101115';g.shadowBlur=3*k;
+      g.beginPath();
+      for(const [x,y] of polygon) g.lineTo(x*width,y*height);
+      g.stroke();
+      g.setLineDash([4*k,4*k]);
+      g.closePath();g.stroke();
+      g.fillStyle='#c0f584';
+      for(const [x,y] of polygon){
+        g.beginPath();g.arc(x*width,y*height,k*3,0,Math.PI*2);g.fill();
+      }
+      g.restore();
+    }
+    el('Undo').disabled=!strokes.length && !polygon?.length;
+    el('Undo').textContent=polygon?.length?'한 점 취소':'한 획 취소';
+    el('Erase').disabled=el('Restore').disabled=el('Apply').disabled=!!polygon?.length && polygon.length<3;
   }
   function point(e){
     const box=canvas.getBoundingClientRect();
@@ -52,6 +95,11 @@ export function bindRetouch(commit) {
   }
   canvas.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0) return;
+    if(polygon){
+      polygon.push(point(e));
+      draw();
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
     const size=slider.valueAsNumber*canvas.width/canvas.getBoundingClientRect().width;
     stroke={points:[point(e)],size,restore};
@@ -65,19 +113,19 @@ export function bindRetouch(commit) {
     }
   };
   canvas.onlostpointercapture=()=>{stroke=null;};
+  el('Outline').onclick=()=>{if(!polygon) tool('outline');};
   el('Erase').onclick=()=>tool(false);
   el('Restore').onclick=()=>tool(true);
-  el('Undo').onclick=()=>{strokes.pop();draw();};
+  el('Undo').onclick=()=>{(polygon?.length?polygon:strokes).pop();draw();};
   el('Close').onclick=()=>dialog.close();
-  el('Apply').onclick=()=>{dialog.close();commit(strokes);};
-  dialog.onclose=()=>{source=base=strokes=stroke=null;canvas.width=canvas.height=1;};
+  el('Apply').onclick=()=>{if(finish()){dialog.close();commit(strokes);}};
+  dialog.onclose=()=>{source=base=strokes=stroke=polygon=null;canvas.width=canvas.height=1;};
   return (original,masked,edits=[])=>{
     source=original;
     base=masked;
     strokes=edits.slice();
     canvas.width=source.width;canvas.height=source.height;
     tool(false);
-    draw();
     dialog.showModal();
   };
 }

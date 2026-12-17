@@ -16,7 +16,9 @@ const legal={
 };
 const files=new Set([
   'package.json','package-lock.json','Start-3D-Shorts.cmd','start-studio.bat','preview/3D_shorts_V01.html',
+  'examples/turntable.json','evidence/photos/turntable.jpg',
   'docs/relief.md','examples/relief.json','evidence/photos/relief.jpg',
+  'tools/reconstruct.mjs','tools/surface-nets.mjs','models/triposr.txt',
   'tools/vision.mjs','tools/vision-models.mjs','models/birefnet.txt','models/depth-anything.txt','models/onnxruntime.txt',
   ...Object.keys(models).map(name=>'models/'+name+'.onnx'),
   'docs/tint.md','examples/tint.json','evidence/photos/tint.jpg',

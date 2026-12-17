@@ -1,4 +1,4 @@
-import { modelBytes } from './vision-models.mjs';
+import { hasTurnModels,modelBytes } from './vision-models.mjs';
 
 // Fixed-size RGB from the local canvas. No image codecs, file paths or URLs
 // from a project are passed to the native runtime.
@@ -45,5 +45,5 @@ export async function analyzeView(rgb) {
   const {ort,mask,depth}=await loading;
   const matte=await predict(mask,tensor(ort,bytes,size));
   const range=await predict(depth,tensor(ort,bytes,518));
-  return {matte,range};
+  return {matte,range,turn:await hasTurnModels()};
 }

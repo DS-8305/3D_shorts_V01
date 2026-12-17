@@ -26,6 +26,13 @@ button:hover{background:#fff2}
 button:focus-visible,input:focus-visible{outline:2px solid #bff386;outline-offset:2px}
 svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
 input{min-width:0;flex:1;accent-color:#bff386;cursor:pointer}
+#turn{border-top:1px solid #ffffff21;margin-top:8px;padding:10px 0 0;color:#bff386;font-size:13px}
+#turn output{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+#turn label{cursor:ew-resize}
+#turn .hint{font-size:12px;color:#b4babe}
+#screen.spin{touch-action:none;cursor:grab}
+#screen.spin:active{cursor:grabbing}
+@media(max-width:540px){#turn .hint{display:none}}
 #status{font-size:12px;color:#f4da9d}
 #status:empty{display:none}
 #controls.idle:not(:focus-within){opacity:0;pointer-events:none}
@@ -45,6 +52,12 @@ input{min-width:0;flex:1;accent-color:#bff386;cursor:pointer}
       <button id="mute" aria-label="음소거"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="sound" d="M17 9q3 3 0 6M20 6q5 6 0 12"/></svg></button>
       <button id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
     </nav>
+    <div id="turn" class="row" hidden>
+      <label for="turnAngle">AI 360°</label>
+      <input type="range" id="turnAngle" min="0" max="360" step="1" value="0" aria-label="회전 컷 탐색">
+      <output id="turnValue" for="turnAngle"></output>
+      <span class="hint">좌우로 드래그 · 옆면과 뒷면은 AI 추정</span>
+    </div>
     <div role="status" id="status"></div>
   </div>
 </main>

@@ -651,3 +651,22 @@ aside small { display:block; color:#ffbb98; margin-top:5px; font-size:11px; }
 
 #storyDialog #storySkip {margin:6px 22px 8px;color:var(--green)}
 #storyDialog:has(#storySkip:not([hidden])) #storyStatus {padding-left:14px;border-left:2px solid var(--green)}
+
+#storyDialog #storyTurn {display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;cursor:pointer}
+#storyTurn:has(:checked) {background:#283024;color:var(--green)}
+#storyTurn:has(:disabled) {opacity:.56}
+#spinPanel {margin-top:10px;padding:12px 14px;background:#1c211d;border:1px solid #49553f;border-radius:10px}
+#spinPanel label,#spinPanel>div {display:flex;align-items:center;gap:7px}
+#spinPanel label {color:var(--green);font-size:13px}
+#spinPanel output {min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+#spinPanel #spinSeek {accent-color:var(--green);flex:1;width:auto;min-width:30px;margin:0}
+#spinPanel>div {margin:8px 0;gap:5px}
+#spinPanel button {flex:1;font-size:12px;padding:5px 0}
+#spinPanel button[aria-pressed=true] {color:var(--green);background:#303e28}
+@media(min-width:930px){
+  #spinPanel {display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center;padding:6px 12px 9px}
+  #spinPanel small {grid-column:1/-1}
+  #spinPanel>div {margin:2px 0 4px}
+}
+#spinPanel small {color:#c2cabf;font-size:12px}
+@media(max-width:490px){#storyDialog .storyRow:has(#storyMethod){flex-direction:column;align-items:stretch}}

@@ -78,7 +78,7 @@ export function composeCopy(text,id,variant=0) {
 export function makeStory(base,{id,items,brand,color,fps=120,photosOnly=false,relief}) {
   const tint=id==='lipTint';
   const model=tint?'cosmetic':id||base.product.id;
-  const same=base.story && !!base.story.relief===!!relief && base.product.id===model && (!id || (base.product.options.container==='tint')===tint);
+  const same=base.story && !!base.story.relief===!!relief && !!base.story.relief?.solid===!!relief?.solid && base.product.id===model && (!id || (base.product.options.container==='tint')===tint);
   const options=same?{...base.product.options}:tint?tubeOptions():productOptions(model);
   if(color) options.color=color;
   return {

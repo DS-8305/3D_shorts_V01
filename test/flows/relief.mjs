@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core';
 import { startEditor } from '../../tools/start.mjs';
 import { createExportSession } from '../../tools/export-service.mjs';
 import { playerBytes } from '../../src/export/html.mjs';
+import { validSolid } from '../../src/brand/solid.js';
 import { validRange } from '../../src/brand/view.js';
 
 const root=await mkdtemp(resolve('dist/relief-'));
@@ -137,10 +138,12 @@ try {
       return img.naturalWidth/img.naturalHeight;
     });
     assert.ok(ratio>.50&&ratio<.63,'Check cropped watch edges and title remnants '+ratio);
+    assert.ok(await page.isChecked('#storySpin'));
     await click('storyApply');
-    await page.waitForSelector('#storyRemove');
+    await page.waitForSelector('#storyRemove',{timeout:190000});
     const ai=await save();
     assert.ok(validRange(ai.story.relief.depth));
+    assert.ok(validSolid(ai.story.relief.solid));
     await writeFile(join(root,'watch.json'),JSON.stringify(ai));
     await page.context().setOffline(true);
     await page.goto(pathToFileURL(file).href);
